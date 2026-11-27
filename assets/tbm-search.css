@@ -113,7 +113,7 @@
   transition: transform .1s, box-shadow .1s, background .12s;
 }
 :is(#offcanvas-search, #offcanvas-wishlist) .search-empty .btn:hover { background: #ffdc66; transform: translateY(-2px); box-shadow: 0 5px 0 var(--tbm-ink); }
-:is(#offcanvas-search, #offcanvas-wishlist) .search-empty .btn:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--tbm-ink); }
+:is(#offcanvas-search, #offcanvas-wishlist) .search-empty .btn:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--tbm-ink); }
 
 /* ---------- Results ---------- */
 :is(#offcanvas-search, #offcanvas-wishlist) .predictive-search-results { padding-top: 18px !important; }
@@ -252,7 +252,7 @@
   transition: transform .1s, box-shadow .1s, background .12s;
 }
 #offcanvas-wishlist .wishlist-empty .btn:hover { background: #ffdc66; transform: translateY(-2px); box-shadow: 0 5px 0 var(--tbm-ink); }
-#offcanvas-wishlist .wishlist-empty .btn:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--tbm-ink); }
+#offcanvas-wishlist .wishlist-empty .btn:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--tbm-ink); }
 
 /* items */
 #offcanvas-wishlist .wishlist-product-list { display: flex; flex-direction: column; gap: 12px; margin-bottom: 22px !important; }

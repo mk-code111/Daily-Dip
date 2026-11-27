@@ -325,7 +325,7 @@
 }
 #offcanvas-cart .btn-checkout:hover { background: var(--tbm-green-h); transform: translateY(-2px); box-shadow: 0 6px 0 var(--tbm-ink); }
 #offcanvas-cart .btn-checkout:hover::after { left: 120%; }
-#offcanvas-cart .btn-checkout:active { transform: translateY(5px); box-shadow: 0 1px 0 var(--tbm-ink); }
+#offcanvas-cart .btn-checkout:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--tbm-ink); }
 #offcanvas-cart .offcanvas-footer .btn-link { color: var(--tbm-green); font: 600 14px var(--tbm-font-head); text-decoration: underline; }
 #offcanvas-cart .offcanvas-footer .small.fst-italic { color: var(--tbm-mute); font-style: normal !important; }
 
