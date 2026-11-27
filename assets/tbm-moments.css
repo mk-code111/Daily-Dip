@@ -166,7 +166,7 @@ a.tbm-mo__moment:focus-visible .tbm-mo__icon { outline: 3px solid var(--tbm-gree
   display: grid; grid-template-columns: 1fr;
   background: var(--tbm-card);
   border: 3px solid var(--tbm-ink); border-radius: 24px;
-  box-shadow: 0 6px 0 var(--tbm-ink);
+  box-shadow: 0 4px 0 var(--tbm-ink);
 }
 .tbm-mo__feature { display: flex; align-items: center; gap: 16px; padding: 14px 4px; min-width: 0; }
 .tbm-mo__feature + .tbm-mo__feature { border-top: 2px dashed color-mix(in srgb, var(--tbm-green) 35%, transparent); }

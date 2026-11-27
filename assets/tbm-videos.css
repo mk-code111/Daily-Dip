@@ -196,7 +196,7 @@
   background: var(--tbm-yellow); border: 2px solid var(--tbm-ink); border-radius: 99px; white-space: nowrap;
 }
 .tbm-sv__was { font: 600 12px var(--tbm-font-head); color: var(--tbm-red); }
-.tbm-pdp .tbm-sv__btn { flex: none; width: 100%; padding: 11px 12px; font-size: 16px; border-radius: 14px; box-shadow: 0 4px 0 var(--tbm-ink); text-decoration: none; }
+.tbm-pdp .tbm-sv__btn { flex: none; width: 100%; padding: 11px 12px; font-size: 16px; border-radius: 14px; box-shadow: 0 3px 0 var(--tbm-ink); text-decoration: none; }
 .tbm-sv__btn.is-added { animation: tbm-sv-pop .45s ease; }
 
 /* ---------- Story player ---------- */

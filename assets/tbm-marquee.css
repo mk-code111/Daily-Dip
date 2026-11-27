@@ -12,7 +12,7 @@
   padding: calc(var(--tbm-mq-size, 40px) * .32) 0;
   background: var(--tbm-mq-band, #1f7a35); color: var(--tbm-mq-text, #fff);
   border-top: 2.5px solid var(--tbm-ink, #1c1c1c); border-bottom: 2.5px solid var(--tbm-ink, #1c1c1c);
-  box-shadow: 0 6px 0 var(--tbm-ink, #1c1c1c);
+  box-shadow: 0 4px 0 var(--tbm-ink, #1c1c1c);
   transform: rotate(var(--tbm-mq-tilt, -2deg));
 }
 .tbm-mq--flat .tbm-mq__band { transform: none; width: 100%; margin-left: 0; box-shadow: none; }
