@@ -22,7 +22,7 @@
   background: #fff; color: var(--tbm-ink);
   font-family: var(--tbm-font-body);
   border: 3px solid var(--tbm-ink); border-radius: 26px;
-  box-shadow: -6px 6px 0 var(--tbm-ink);
+  box-shadow: -4px 4px 0 var(--tbm-ink);
   overflow: hidden;
 }
 /* slide fully off-screen (the panel is inset from the edge) */
@@ -53,13 +53,13 @@
   display: grid; place-items: center;
   background: var(--tbm-chip); color: var(--tbm-ink);
   border: 2.5px solid var(--tbm-ink); border-radius: 14px;
-  box-shadow: 2px 3px 0 var(--tbm-ink);
+  box-shadow: 2px 2px 0 var(--tbm-ink);
   transition: transform .12s, box-shadow .12s, background .12s;
 }
 :is(#offcanvas-search, #offcanvas-wishlist) .btn-close svg { width: 20px; height: 20px; stroke-width: 2.4; }
 :is(#offcanvas-search, #offcanvas-wishlist) .btn-close:hover { background: var(--tbm-lime); transform: rotate(90deg); }
 :is(#offcanvas-search, #offcanvas-wishlist) .btn-close:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--tbm-ink); }
-:is(#offcanvas-search, #offcanvas-wishlist) .btn-close:focus-visible { outline: 3px solid var(--tbm-green); outline-offset: 2px; box-shadow: 2px 3px 0 var(--tbm-ink); }
+:is(#offcanvas-search, #offcanvas-wishlist) .btn-close:focus-visible { outline: 3px solid var(--tbm-green); outline-offset: 2px; box-shadow: 2px 2px 0 var(--tbm-ink); }
 
 /* ---------- Body + input ---------- */
 :is(#offcanvas-search, #offcanvas-wishlist) .offcanvas-body { padding: 20px 18px 24px; }
@@ -99,7 +99,7 @@
 :is(#offcanvas-search, #offcanvas-wishlist) .search-empty::before {
   content: ""; width: 92px; height: 92px; margin-bottom: 10px; border-radius: 50%;
   background: var(--tbm-chip) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231f7a35' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 11h12v3.5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V11z'/%3E%3Cpath d='M16 12h1.5a2.5 2.5 0 0 1 0 5H16'/%3E%3Cpath d='M8 4c-.8 1 .8 2 0 3M11 3.5c-.8 1 .8 2 0 3M14 4c-.8 1 .8 2 0 3'/%3E%3C/svg%3E") center / 50px no-repeat;
-  border: 3px solid var(--tbm-ink); box-shadow: 3px 4px 0 var(--tbm-ink);
+  border: 3px solid var(--tbm-ink); box-shadow: 2px 3px 0 var(--tbm-ink);
   animation: tbm-search-bob 3s ease-in-out infinite;
 }
 :is(#offcanvas-search, #offcanvas-wishlist) .search-empty p { margin: 0 0 14px; font: 600 18px/1.3 var(--tbm-font-head); color: var(--tbm-ink); }
@@ -238,7 +238,7 @@
 #offcanvas-wishlist .wishlist-empty::before {
   content: ""; width: 92px; height: 92px; margin-bottom: 10px; border-radius: 50%;
   background: #ffe3df url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23ff5a4d' stroke='%231c1c1c' stroke-width='1.6' stroke-linejoin='round'%3E%3Cpath d='M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z'/%3E%3C/svg%3E") center / 46px no-repeat;
-  border: 3px solid var(--tbm-ink); box-shadow: 3px 4px 0 var(--tbm-ink);
+  border: 3px solid var(--tbm-ink); box-shadow: 2px 3px 0 var(--tbm-ink);
   animation: tbm-wish-beat 1.8s ease-in-out infinite;
 }
 #offcanvas-wishlist .wishlist-empty p { margin: 0 0 14px; font: 600 18px/1.3 var(--tbm-font-head); color: var(--tbm-ink); }

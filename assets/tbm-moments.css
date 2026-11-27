@@ -128,7 +128,7 @@
 .tbm-mo__icon {
   width: 100%; height: 100%; display: grid; place-items: center;
   background: #fff; border: 3px solid var(--tbm-ink); border-radius: 50%;
-  box-shadow: 2px 4px 0 var(--tbm-ink);
+  box-shadow: 2px 3px 0 var(--tbm-ink);
   animation: tbm-mo-top var(--tbm-mo-dur) linear infinite;
   animation-delay: calc(var(--tbm-mo-dur) * var(--an, 0) / -360);
   transition: transform .15s;
@@ -174,7 +174,7 @@ a.tbm-mo__moment:focus-visible .tbm-mo__icon { outline: 3px solid var(--tbm-gree
   flex: none; width: 56px; height: 56px; display: grid; place-items: center;
   background: var(--tbm-chip); color: var(--tbm-green);
   border: 2.5px solid var(--tbm-ink); border-radius: 50%;
-  box-shadow: 2px 3px 0 var(--tbm-ink);
+  box-shadow: 2px 2px 0 var(--tbm-ink);
   transition: transform .2s;
 }
 .tbm-mo__ficon .tbm-icon { width: 27px; height: 27px; }
@@ -197,8 +197,8 @@ a.tbm-mo__moment:focus-visible .tbm-mo__icon { outline: 3px solid var(--tbm-gree
 @keyframes tbm-mo-spin-ccw { to { transform: rotate(-360deg); } }
 /* highlighted while passing the top of the orbit */
 @keyframes tbm-mo-top {
-  0%, 100% { background: var(--tbm-lime); transform: scale(1.12); box-shadow: 3px 6px 0 var(--tbm-ink); }
-  9%, 91%  { background: #fff; transform: scale(1); box-shadow: 2px 4px 0 var(--tbm-ink); }
+  0%, 100% { background: var(--tbm-lime); transform: scale(1.12); box-shadow: 2px 4px 0 var(--tbm-ink); }
+  9%, 91%  { background: #fff; transform: scale(1); box-shadow: 2px 3px 0 var(--tbm-ink); }
 }
 @keyframes tbm-mo-top-text {
   0%, 100% { color: var(--tbm-green); }

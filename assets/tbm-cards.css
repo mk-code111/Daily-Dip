@@ -51,7 +51,7 @@
   display: grid; place-items: center;
   background: var(--tbm-card); color: var(--tbm-ink);
   border: 3px solid var(--tbm-ink); border-radius: 14px;
-  box-shadow: 2px 3px 0 var(--tbm-ink);
+  box-shadow: 2px 2px 0 var(--tbm-ink);
   transform: translateY(-50%);
   transition: transform .12s, box-shadow .12s, background .12s;
 }
@@ -60,7 +60,7 @@
 .tbm-car__arrow--next { right: -6px; }
 @media (max-width: 767px) { .tbm-car__arrow { top: var(--tbm-arrow-y, 50%); } }
 @media (min-width: 768px) {
-  .tbm-car__arrow { width: 46px; height: 46px; box-shadow: 3px 4px 0 var(--tbm-ink); }
+  .tbm-car__arrow { width: 46px; height: 46px; box-shadow: 2px 3px 0 var(--tbm-ink); }
   .tbm-car__arrow svg { width: 22px; height: 22px; }
   .tbm-car__arrow--prev { left: -21px; }
   .tbm-car__arrow--next { right: -21px; }

@@ -19,7 +19,7 @@
   position: relative; overflow: hidden; isolation: isolate;
   margin: 0 0 22px; padding: 34px 22px 30px; text-align: center;
   background: #1f7a35; color: #fbf8ef;
-  border: 3px solid #1c1c1c; border-radius: 28px; box-shadow: 6px 6px 0 #1c1c1c;
+  border: 3px solid #1c1c1c; border-radius: 28px; box-shadow: 4px 4px 0 #1c1c1c;
 }
 .page-type-policy .shopify-policy__title::before {
   content: ""; position: absolute; inset: 0; z-index: -1;
@@ -38,13 +38,13 @@
   content: "DailyDip policies"; display: table; margin: 0 auto 14px; padding: 5px 14px;
   font: 600 12.5px/1 "Fredoka", system-ui, sans-serif; letter-spacing: .12em; text-transform: uppercase;
   color: #1c1c1c; background: #c8f169; border: 2.5px solid #1c1c1c; border-radius: 99px;
-  box-shadow: 3px 3px 0 #1c1c1c; transform: rotate(-2deg);
+  box-shadow: 2px 2px 0 #1c1c1c; transform: rotate(-2deg);
 }
 
 /* body card */
 .page-type-policy .shopify-policy__body {
   padding: 30px 26px; background: #fff;
-  border: 3px solid #1c1c1c; border-radius: 26px; box-shadow: 6px 6px 0 #1c1c1c;
+  border: 3px solid #1c1c1c; border-radius: 26px; box-shadow: 4px 4px 0 #1c1c1c;
   font: 400 15.5px/1.75 "Poppins", system-ui, sans-serif; color: #2b2b2b;
   overflow-wrap: anywhere;
 }
@@ -76,7 +76,7 @@
 .page-type-policy .shopify-policy__body hr { border: 0; border-top: 2px dashed rgba(28, 28, 28, .25); margin: 2em 0; }
 .page-type-policy .shopify-policy__body blockquote {
   margin: 1.2em 0; padding: 14px 18px; background: #e9f7d0;
-  border: 2px solid #1c1c1c; border-radius: 16px; box-shadow: 3px 3px 0 #1c1c1c;
+  border: 2px solid #1c1c1c; border-radius: 16px; box-shadow: 2px 2px 0 #1c1c1c;
 }
 .page-type-policy .shopify-policy__body table {
   width: 100%; margin: 1em 0 1.4em; border-collapse: separate; border-spacing: 0; font-size: 14.5px;
@@ -93,6 +93,6 @@
 
 @media (max-width: 749px) {
   .page-type-policy #main { padding: 18px 14px 48px; }
-  .page-type-policy .shopify-policy__title { padding: 26px 16px 22px; border-radius: 22px; box-shadow: 5px 5px 0 #1c1c1c; }
-  .page-type-policy .shopify-policy__body { border-radius: 20px; box-shadow: 5px 5px 0 #1c1c1c; font-size: 15px; line-height: 1.7; }
+  .page-type-policy .shopify-policy__title { padding: 26px 16px 22px; border-radius: 22px; box-shadow: 4px 4px 0 #1c1c1c; }
+  .page-type-policy .shopify-policy__body { border-radius: 20px; box-shadow: 4px 4px 0 #1c1c1c; font-size: 15px; line-height: 1.7; }
 }

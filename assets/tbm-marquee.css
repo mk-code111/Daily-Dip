@@ -42,7 +42,7 @@
 .tbm-mq__item--sticker {
   padding: .08em .5em .12em; border-radius: 99px;
   background: var(--tbm-lime, #c8f169); color: var(--tbm-ink, #1c1c1c);
-  border: 2px solid var(--tbm-ink, #1c1c1c); box-shadow: 3px 3px 0 var(--tbm-ink, #1c1c1c);
+  border: 2px solid var(--tbm-ink, #1c1c1c); box-shadow: 2px 2px 0 var(--tbm-ink, #1c1c1c);
   transform: rotate(-2deg); font-size: calc(var(--tbm-mq-size, 40px) * .78);
 }
 .tbm-mq__band--2 .tbm-mq__item--sticker { background: #fff; }
