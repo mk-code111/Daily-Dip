@@ -1,0 +1,452 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "tbm-pdp-main",
+      "blocks": {
+        "title": {
+          "type": "title",
+          "settings": {}
+        },
+        "ag_stars": {
+          "type": "shopify://apps/ag-product-reviews/blocks/app-summary-block/c4e1e9ca-4d46-4e76-bc39-7e42417cb327",
+          "settings": {}
+        },
+        "rating": {
+          "type": "rating",
+          "disabled": true,
+          "settings": {
+            "reviews_label": "reviews"
+          }
+        },
+        "price": {
+          "type": "price",
+          "settings": {
+            "tax_note": "Inclusive of all taxes"
+          }
+        },
+        "stock": {
+          "type": "stock",
+          "settings": {
+            "threshold": 20,
+            "text": "Only <b>[count] items</b> are in stock!"
+          }
+        },
+        "chips": {
+          "type": "chips",
+          "settings": {
+            "items": "Supports Healthy Digestion\nZero Caffeine\nNo Added Sugar\nPlastic-Free Teabags"
+          }
+        },
+        "description": {
+          "type": "description",
+          "settings": {
+            "text": "<p><strong>Dailydip® Cleanse</strong> Herbal Infusion is a daily wellness tea crafted with <strong>5 powerful botanicals</strong> – Blue Pea Flower, Ginger, Cinnamon, Fennel and Dandelion Root.</p>"
+          }
+        },
+        "packs": {
+          "type": "packs",
+          "settings": {
+            "title": "Choose your pack",
+            "columns": 3,
+            "show_images": true,
+            "icons": "📦,🎁,🍃",
+            "mrp_label": "MRP",
+            "show_per_serving": true,
+            "serving_label": "serving"
+          }
+        },
+        "buy": {
+          "type": "buy",
+          "settings": {
+            "show_qty": true,
+            "atc_label": "Add to cart",
+            "soldout_label": "Sold out",
+            "show_buy_now": true,
+            "buy_now_label": "Buy it now",
+            "jump_buy_now": true
+          }
+        },
+        "ship": {
+          "type": "ship",
+          "settings": {
+            "text": "🚚 Free shipping above ₹499 + 3% prepaid bonus"
+          }
+        },
+        "trust": {
+          "type": "trust",
+          "settings": {
+            "items": "🍃 | Tastes Fresh & Light\n☕ | Zero Caffeine\n🫖 | Plastic Free Teabags\n🚫 | No Added Sugar",
+            "style": "circles",
+            "tints": "#c8f169,#ffd23f,#bfe6ff,#ffc2b8"
+          }
+        },
+        "tabs": {
+          "type": "tabs",
+          "settings": {
+            "tab1_title": "Nutritional info",
+            "tab1_content": "<ul><li>Zero caffeine</li><li>No added sugar</li><li>Per-serving values: add from lab report</li></ul>",
+            "tab2_title": "Ingredients",
+            "tab2_content": "<ul><li>Blue Pea Flower</li><li>Ginger</li><li>Cinnamon</li><li>Fennel</li><li>Dandelion Root</li></ul>",
+            "tab3_title": "",
+            "tab3_content": ""
+          }
+        }
+      },
+      "block_order": [
+        "title",
+        "ag_stars",
+        "rating",
+        "price",
+        "stock",
+        "chips",
+        "description",
+        "packs",
+        "buy",
+        "ship",
+        "trust",
+        "tabs"
+      ],
+      "settings": {
+        "tag": "NEW",
+        "img_ratio": "square",
+        "img_fit": "cover",
+        "after_add": "drawer",
+        "added_label": "ADDED ✓",
+        "sticky": "all",
+        "sticky_buttons": "both",
+        "sticky_label": "Add to cart",
+        "sticky_buy_label": "Buy now",
+        "sticky_jump": true,
+        "save_label": "Save [percent]%",
+        "c_bg": "#ffffff",
+        "c_ink": "#1c1c1c",
+        "c_card": "#ffffff",
+        "c_green": "#1f7a35",
+        "c_lime": "#c8f169",
+        "c_yellow": "#ffd23f",
+        "c_red": "#ff5a4d",
+        "c_chip": "#e9f7d0",
+        "c_atc_depth": "#12592a",
+        "c_buy_depth": "#1c1c1c",
+        "c_mute": "#6b6557",
+        "load_fonts": true,
+        "pt": 16,
+        "pb": 24
+      }
+    },
+    "banner": {
+      "type": "tbm-pdp-banner",
+      "settings": {
+        "heading": "Gut care?\nLet's dip.",
+        "subheading": "Tear · Dip · Sip",
+        "btn_label": "",
+        "btn_link": "",
+        "overlay": 25,
+        "height": 260,
+        "narrow": false,
+        "c_a": "#7ed957",
+        "c_b": "#1f7a35",
+        "c_text": "#ffffff",
+        "pt": 8,
+        "pb": 8
+      }
+    },
+    "ingredients": {
+      "type": "tbm-pdp-ingredients",
+      "blocks": {
+        "ing_1": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Blue Pea Flower",
+            "tag": "Antioxidant",
+            "art": "flower",
+            "benefit": "Rich in natural antioxidants, and the reason your cup turns a beautiful blue.",
+            "good_for": "Antioxidants,Calm",
+            "tint": "#bfe6ff",
+            "products": [
+              "malanchi-acne-control-serum"
+            ]
+          }
+        },
+        "ing_2": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Ginger",
+            "tag": "Warming",
+            "art": "ginger",
+            "benefit": "A warming root traditionally used to ease digestion and soothe the tummy.",
+            "good_for": "Digestion,Warmth",
+            "tint": "#ffd23f",
+            "products": [
+              "malanchi-acne-control-serum"
+            ]
+          }
+        },
+        "ing_3": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Cinnamon",
+            "tag": "Sweet spice",
+            "art": "cinnamon",
+            "benefit": "Adds a gentle natural sweetness and warmth, with zero added sugar.",
+            "good_for": "Flavour,Warmth",
+            "tint": "#ffc2b8",
+            "products": [
+              "malanchi-acne-control-serum"
+            ]
+          }
+        },
+        "ing_4": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Fennel",
+            "tag": "Gut friendly",
+            "art": "fennel",
+            "benefit": "Traditionally used to ease bloating and support comfortable digestion.",
+            "good_for": "Bloating,Digestion",
+            "tint": "#c8f169",
+            "products": [
+              "malanchi-acne-control-serum"
+            ]
+          }
+        },
+        "ing_5": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Dandelion Root",
+            "tag": "Cleansing",
+            "art": "root",
+            "benefit": "An earthy root traditionally used to support the body's natural cleansing.",
+            "good_for": "Cleansing,Liver",
+            "tint": "#e9f7d0",
+            "products": [
+              "malanchi-acne-control-serum"
+            ]
+          }
+        }
+      },
+      "block_order": [
+        "ing_1",
+        "ing_2",
+        "ing_3",
+        "ing_4",
+        "ing_5"
+      ],
+      "settings": {
+        "eyebrow": "Ingredient spotlight",
+        "title": "What's in your <em>cup</em>",
+        "text": "Real botanicals, nothing hidden. Tap a card to see what each one does.",
+        "flip_hint": "tap to see what it does",
+        "cols_desktop": 6,
+        "note": "Traditional uses shown. Not intended to diagnose, treat or cure any condition.",
+        "c_bg": "#ffffff",
+        "pt": 48,
+        "pb": 48
+      }
+    },
+    "brew": {
+      "type": "tbm-pdp-brew",
+      "blocks": {
+        "step_1": {
+          "type": "step",
+          "settings": {
+            "art": "kettle",
+            "title": "Boil water",
+            "text": "Heat 200 ml fresh water, then let it rest a moment.",
+            "tint": "#bfe6ff"
+          }
+        },
+        "step_2": {
+          "type": "step",
+          "settings": {
+            "art": "bag",
+            "title": "Dip the bag",
+            "text": "Drop in one Dailydip bag.",
+            "tint": "#c8f169"
+          }
+        },
+        "step_3": {
+          "type": "step",
+          "settings": {
+            "art": "timer",
+            "title": "Steep 3–5 min",
+            "text": "Longer steep, bolder taste.",
+            "tint": "#ffd23f"
+          }
+        },
+        "step_4": {
+          "type": "step",
+          "settings": {
+            "art": "cup",
+            "title": "Sip & repeat",
+            "text": "Enjoy daily for best results.",
+            "tint": "#ffc2b8"
+          }
+        }
+      },
+      "block_order": [
+        "step_1",
+        "step_2",
+        "step_3",
+        "step_4"
+      ],
+      "settings": {
+        "eyebrow": "Brew guide",
+        "title": "How to <em>dip</em> it right",
+        "chip_1": "200 ml water",
+        "chip_2": "90–95°C, just off the boil",
+        "chip_3": "Steep 3–5 min",
+        "show_timer": true,
+        "timer_minutes": 2,
+        "timer_title": "Steep with us",
+        "timer_start": "Start steeping",
+        "timer_pause": "Pause",
+        "timer_again": "Brew another",
+        "timer_done": "Ready! Remove the bag and sip slowly ☕",
+        "c_bg": "#fbf8ef",
+        "pt": 48,
+        "pb": 48
+      }
+    },
+    "know_more": {
+      "type": "tbm-pdp-know-more",
+      "blocks": {
+        "item_1": {
+          "type": "item",
+          "settings": {
+            "title": "Ingredients & Allergies",
+            "content": "<p>Blue Pea Flower, Ginger, Cinnamon, Fennel, Dandelion Root. Add allergen statement here.</p>",
+            "open": false
+          }
+        },
+        "item_2": {
+          "type": "item",
+          "settings": {
+            "title": "Science & Certifications",
+            "content": "<p>Add certifications and ingredient research here.</p>",
+            "open": false
+          }
+        },
+        "item_3": {
+          "type": "item",
+          "settings": {
+            "title": "Directions",
+            "content": "<p>Dip one teabag in a cup of hot water for 3–5 minutes. Sip and enjoy.</p>",
+            "open": false
+          }
+        },
+        "item_4": {
+          "type": "item",
+          "settings": {
+            "title": "Benefits",
+            "content": "<p>Supports healthy digestion. Caffeine free with no added sugar.</p>",
+            "open": false
+          }
+        }
+      },
+      "block_order": [
+        "item_1",
+        "item_2",
+        "item_3",
+        "item_4"
+      ],
+      "settings": {
+        "heading": "Know more",
+        "intro": "<p>Everything inside the tin — what's in it, how to brew it and why it works.</p>",
+        "pt": 16,
+        "pb": 16
+      }
+    },
+    "1794724834a7c29a4c": {
+      "type": "apps",
+      "blocks": {
+        "ag_product_reviews_app_block_review_list_QWd6gg": {
+          "type": "shopify://apps/ag-product-reviews/blocks/app-block-review-list/c4e1e9ca-4d46-4e76-bc39-7e42417cb327",
+          "settings": {
+            "air_blockreviews_summaryHeading": "Reviews",
+            "air_blockreviews_layout": "list",
+            "air_blockreviews_singleStarColor": "#ffd23f",
+            "air_blockreviews_primaryColor": "#ffc21a"
+          }
+        }
+      },
+      "block_order": [
+        "ag_product_reviews_app_block_review_list_QWd6gg"
+      ],
+      "settings": {}
+    },
+    "related": {
+      "type": "tbm-pdp-related",
+      "blocks": {
+        "benefit_qiXfqC": {
+          "type": "benefit",
+          "settings": {
+            "icon": "leaf",
+            "text": "Natural Ingredients"
+          }
+        },
+        "benefit_HqqpFN": {
+          "type": "benefit",
+          "settings": {
+            "icon": "drop",
+            "text": "Rich & Aromatic"
+          }
+        },
+        "benefit_y4y34L": {
+          "type": "benefit",
+          "settings": {
+            "icon": "cup",
+            "text": "Perfect for Daily Use"
+          }
+        }
+      },
+      "block_order": [
+        "benefit_qiXfqC",
+        "benefit_HqqpFN",
+        "benefit_y4y34L"
+      ],
+      "settings": {
+        "heading": "You may also like",
+        "subheading": "",
+        "intent": "related",
+        "limit": 8,
+        "per_mobile": "1.5",
+        "per_tablet": 2.5,
+        "per_desktop": 4,
+        "per_wide": 4,
+        "loop": true,
+        "autoplay": true,
+        "speed": 3,
+        "show_arrows": true,
+        "show_dots": true,
+        "ratio": "1",
+        "card_arrows": true,
+        "show_discount": true,
+        "new_label": "NEW",
+        "atc_label": "Add to cart",
+        "soldout_label": "Sold out",
+        "c_bg": "#ffffff",
+        "pt": 16,
+        "pb": 48
+      }
+    }
+  },
+  "order": [
+    "main",
+    "banner",
+    "ingredients",
+    "brew",
+    "know_more",
+    "1794724834a7c29a4c",
+    "related"
+  ]
+}
