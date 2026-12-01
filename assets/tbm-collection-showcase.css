@@ -111,6 +111,7 @@
   .tbm-cs--carousel .tbm-cs__tag { top: 8px; left: 8px; font-size: 10px; }
   .tbm-cs--carousel .tbm-car__dots { margin-top: 12px; }
   .tbm-cs--carousel .tbm-car__arrow { display: none; } /* swipe + dots on phones */
+  .tbm-cs--carousel .tbm-car__viewport { margin-left: -2px; padding-left: 2px; } /* no sliver of the previous card */
 }
 
 /* ==========================================================================
