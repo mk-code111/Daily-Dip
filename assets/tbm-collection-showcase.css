@@ -90,23 +90,30 @@
 
 /* shelf with packs */
 .tbm-cs__shelf {
-  position: relative; z-index: 1; flex: 1 1 auto; min-height: 170px;
-  display: flex; align-items: flex-end; justify-content: center; margin-top: 10px;
+  position: relative; z-index: 1; flex: 1 1 auto; min-height: 200px;
+  display: flex; align-items: flex-end; justify-content: center; margin-top: 14px; padding-bottom: 24px;
 }
-.tbm-cs__shelf::before { /* shelf shadow */
-  content: ""; position: absolute; left: 12%; right: 12%; bottom: 10px; height: 16px; border-radius: 50%;
-  background: rgba(28, 28, 28, .16); filter: blur(3px);
+.tbm-cs__shelf::before { /* soft shelf shadow */
+  content: ""; position: absolute; left: 14%; right: 14%; bottom: 14px; height: 14px; border-radius: 50%;
+  background: rgba(28, 28, 28, .18); filter: blur(4px);
 }
-@media (min-width: 750px) { .tbm-cs--d2 .tbm-cs__shelf { margin-top: 0; } }
-.tbm-cs__pack { position: relative; display: block; width: 40%; max-width: 170px; margin: 0 -6%; transition: transform .3s ease; }
-.tbm-cs__pack img { display: block; width: 100%; height: auto; max-height: 230px; object-fit: contain; filter: drop-shadow(0 10px 10px rgba(0, 0, 0, .18)); }
-.tbm-cs__pack--1 { z-index: 3; width: 46%; transform: translateY(-4px); }
-.tbm-cs__pack--2 { z-index: 2; order: -1; transform: rotate(-8deg) translateY(4px); }
-.tbm-cs__pack--3 { z-index: 1; transform: rotate(8deg) translateY(4px); }
-.tbm-cs__tile:hover .tbm-cs__pack--1 { transform: translateY(-12px); }
-.tbm-cs__tile:hover .tbm-cs__pack--2 { transform: rotate(-12deg) translate(-6px, 0); }
-.tbm-cs__tile:hover .tbm-cs__pack--3 { transform: rotate(12deg) translate(6px, 0); }
-.tbm-cs__pack:only-child { width: 56%; max-width: 210px; }
+@media (min-width: 750px) { .tbm-cs--d2 .tbm-cs__shelf { margin-top: 0; min-height: 260px; } }
+.tbm-cs__pack { position: relative; display: block; width: 40%; max-width: 190px; margin: 0 -5%; transition: transform .3s ease; }
+.tbm-cs__pack img { display: block; width: 100%; height: auto; }
+/* card style: square product photos framed like stickers */
+.tbm-cs--pk-card .tbm-cs__pack img {
+  aspect-ratio: 1 / 1; object-fit: cover; background: #fff;
+  border: 2px solid var(--tbm-ink); border-radius: 18px; box-shadow: 3px 3px 0 var(--tbm-ink);
+}
+/* cut-out style: transparent PNG packs */
+.tbm-cs--pk-cutout .tbm-cs__pack img { max-height: 240px; object-fit: contain; filter: drop-shadow(0 10px 10px rgba(0, 0, 0, .18)); }
+.tbm-cs__pack--1 { z-index: 3; width: 48%; max-width: 220px; transform: translateY(-10px); }
+.tbm-cs__pack--2 { z-index: 2; order: -1; transform: rotate(-9deg); }
+.tbm-cs__pack--3 { z-index: 1; transform: rotate(9deg); }
+.tbm-cs__tile:hover .tbm-cs__pack--1 { transform: translateY(-18px); }
+.tbm-cs__tile:hover .tbm-cs__pack--2 { transform: rotate(-13deg) translate(-8px, -2px); }
+.tbm-cs__tile:hover .tbm-cs__pack--3 { transform: rotate(13deg) translate(8px, -2px); }
+.tbm-cs__pack:only-child { width: 58%; max-width: 240px; }
 .tbm-cs__poster { position: relative; display: block; width: 92%; max-height: 260px; height: auto; object-fit: contain; }
 .tbm-cs__empty {
   display: flex; flex-direction: column; align-items: center; gap: 8px; margin-bottom: 30px;
@@ -120,7 +127,8 @@
   .tbm-cs--m-grid .tbm-pdp .tbm-cs__name, .tbm-cs--m-grid .tbm-cs__name { font-size: 22px; }
   .tbm-cs--m-grid .tbm-cs__line, .tbm-cs--m-grid .tbm-cs__btn-text { display: none; }
   .tbm-cs--m-grid .tbm-cs__arrow { width: 30px; height: 30px; }
-  .tbm-cs--m-grid .tbm-cs__shelf { min-height: 120px; }
+  .tbm-cs--m-grid .tbm-cs__shelf { min-height: 130px; padding-bottom: 16px; }
+  .tbm-cs--m-grid .tbm-cs__pack img { border-radius: 12px; box-shadow: 2px 2px 0 var(--tbm-ink); }
 }
 
 .tbm-cs__hint { text-align: center; padding: 30px; border: 2px dashed var(--tbm-ink); border-radius: 20px; }

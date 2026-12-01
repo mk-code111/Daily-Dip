@@ -18,7 +18,7 @@
 -%}
 
 <section
-  class="tbm-pdp tbm-cs tbm-cs--m-{{ s.m_layout }} tbm-cs--d{{ s.cols_desktop }}{% if s.corner %} tbm-cs--corner{% endif %}{% if s.line_art %} tbm-cs--art{% endif %}"
+  class="tbm-pdp tbm-cs tbm-cs--m-{{ s.m_layout }} tbm-cs--d{{ s.cols_desktop }} tbm-cs--pk-{{ s.pack_style }}{% if s.corner %} tbm-cs--corner{% endif %}{% if s.line_art %} tbm-cs--art{% endif %}"
   style="--tbm-cs-bg: {{ s.c_bg }}; --tbm-cs-pt: {{ s.pt }}px; --tbm-cs-pb: {{ s.pb }}px;"
   aria-labelledby="TbmCs-{{ section.id }}"
 >
@@ -126,6 +126,7 @@
     { "type": "select", "id": "cols_desktop", "label": "Tiles per row: desktop", "default": "2", "options": [{ "value": "2", "label": "2 (big posters)" }, { "value": "3", "label": "3" }, { "value": "4", "label": "4 (one row)" }] },
     { "type": "select", "id": "m_layout", "label": "Phone layout", "default": "swipe", "options": [{ "value": "swipe", "label": "Swipe row" }, { "value": "stack", "label": "Stacked" }, { "value": "grid", "label": "2 per row" }] },
     { "type": "range", "id": "packs", "label": "Packs shown per tile", "min": 0, "max": 3, "step": 1, "default": 3, "info": "Uses the collection's first products. A tile image (block setting) replaces them." },
+    { "type": "select", "id": "pack_style", "label": "Pack image style", "default": "card", "options": [{ "value": "card", "label": "Framed card (square photos)" }, { "value": "cutout", "label": "Cut-out (transparent PNGs)" }] },
     { "type": "checkbox", "id": "corner", "label": "Wavy corner shape", "default": true },
     { "type": "checkbox", "id": "line_art", "label": "Kerala line art", "default": true },
     { "type": "checkbox", "id": "show_count", "label": "Product count sticker", "default": true },
