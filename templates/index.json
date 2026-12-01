@@ -779,10 +779,79 @@
         "pb": 64,
         "sample_notice": true
       }
+    },
+    "tbm_collection_showcase": {
+      "type": "tbm-collection-showcase",
+      "blocks": {
+        "col_dips": {
+          "type": "collection",
+          "settings": {
+            "collection": "the-dips",
+            "title": "The Dips",
+            "tag": "Bestseller",
+            "text": "Herbal infusions for every mood — cleanse, detox, lean, sleep.",
+            "tint": "#c8f169"
+          }
+        },
+        "col_spice": {
+          "type": "collection",
+          "settings": {
+            "collection": "spice-drop",
+            "title": "Spice Drop",
+            "tag": "New",
+            "text": "Bold spices. Everyday wellness.",
+            "tint": "#ffd23f"
+          }
+        },
+        "col_gift": {
+          "type": "collection",
+          "settings": {
+            "collection": "gift-boxes",
+            "title": "Gift Boxes",
+            "text": "[Dummy] Tea gifts for every celebration.",
+            "tint": "#ffc2b8"
+          }
+        },
+        "col_kits": {
+          "type": "collection",
+          "settings": {
+            "collection": "wellness-kits",
+            "title": "Wellness Kits",
+            "text": "[Dummy] 7 and 30-day tea routines.",
+            "tint": "#bfe6ff"
+          }
+        }
+      },
+      "block_order": [
+        "col_dips",
+        "col_spice",
+        "col_gift",
+        "col_kits"
+      ],
+      "settings": {
+        "eyebrow": "Shop by range",
+        "title": "Pick your <em>dip</em>",
+        "text": "<p>Herbal infusions, spiced chais and more. Find the range that fits your day.</p>",
+        "cols_desktop": "2",
+        "m_layout": "swipe",
+        "packs": 3,
+        "corner": true,
+        "line_art": true,
+        "show_count": true,
+        "count_one": "blend",
+        "count_many": "blends",
+        "button_label": "Shop now",
+        "empty_label": "Coming soon",
+        "palette": "#c8f169,#ffd23f,#bfe6ff,#ffc2b8",
+        "c_bg": "#fbf8ef",
+        "pt": 48,
+        "pb": 56
+      }
     }
   },
   "order": [
     "tbm_hero_wheel",
+    "tbm_collection_showcase",
     "hero_carousel_CmDneU",
     "tbm_product_cards_cM7twj",
     "tbm_moments_7ytUUJ",
