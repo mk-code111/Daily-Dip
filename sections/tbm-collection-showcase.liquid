@@ -1,9 +1,12 @@
 {%- comment -%}
-  tbm-collection-showcase — homepage "shop by range" poster tiles.
-  Each Collection block becomes a coloured poster tile: wavy corner shape, a few of the
-  collection's packs standing on a shelf, big name, a short line, a count sticker and
-  an arrow button. Desktop: 2 or 4 per row. Phone: swipe row or stacked.
-  Every block field is optional; an empty / missing collection still renders a tidy tile.
+  tbm-collection-showcase — homepage "shop by range".
+  Up to 15 Collection blocks. A block with no collection picked is hidden on the store
+  (in the theme editor it shows a dashed "pick a collection" card so it's easy to find).
+  Styles (section setting "Layout"):
+    carousel — compact cards in a looping, auto-advancing carousel (uses <tbm-carousel>
+               from assets/tbm-cards.js: arrows, dots, swipe, pause on hover/touch)
+    tiles    — big poster tiles in a grid
+  Every field is optional; removing any of them never breaks the card.
   Styles: assets/tbm-collection-showcase.css
 {%- endcomment -%}
 {{ 'tbm-collection-showcase.css' | asset_url | stylesheet_tag }}
@@ -15,13 +18,112 @@
     assign palette = '#c8f169,#ffd23f,#bfe6ff,#ffc2b8' | split: ','
   endif
   assign packs_max = s.packs | plus: 0
+
+  assign filled = 0
+  for block in section.blocks
+    if block.settings.collection != blank
+      assign filled = filled | plus: 1
+    endif
+  endfor
+  assign show_section = false
+  if filled > 0 or request.design_mode
+    assign show_section = true
+  endif
 -%}
 
+{%- capture cards -%}
+  {%- assign n = 0 -%}
+  {%- for block in section.blocks -%}
+    {%- liquid
+      assign b = block.settings
+      assign c = b.collection
+      if c == blank and request.design_mode == false
+        continue
+      endif
+      assign i = n | modulo: palette.size
+      assign n = n | plus: 1
+      assign tint = palette[i]
+      if b.tint != blank and b.tint != 'rgba(0,0,0,0)'
+        assign tint = b.tint
+      endif
+      assign name = b.title | default: c.title | default: 'Pick a collection'
+      if c != blank
+        assign url = c.url
+        assign count = c.products_count
+      else
+        assign url = '#'
+        assign count = 0
+      endif
+      if b.link != blank
+        assign url = b.link
+      endif
+      assign shown = 0
+    -%}
+    <div class="tbm-cs__item{% if s.layout == 'carousel' %} tbm-car__slide{% endif %}{% if c == blank %} tbm-cs__item--placeholder{% endif %}" {{ block.shopify_attributes }}>
+      <a class="tbm-cs__tile" href="{{ url }}" style="--tbm-cs-tint: {{ tint }};"{% if c == blank %} aria-disabled="true"{% endif %}>
+        <div class="tbm-cs__media">
+          {%- if s.corner -%}
+            <svg class="tbm-cs__corner" viewBox="0 0 200 160" aria-hidden="true" focusable="false"><path d="M0 0H200C150 26 168 74 118 96 78 114 30 98 0 140Z"/></svg>
+          {%- endif -%}
+          {%- if s.line_art -%}
+            <svg class="tbm-cs__art" viewBox="0 0 400 120" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+              <path d="M0 100c60-26 120-28 180-8 60-22 130-26 220 4"/>
+              <path d="M330 104c-3-40 4-70 16-94M346 10c-20-2-36 6-44 20M346 10c18-5 34 0 44 12M346 10c-10 9-15 22-15 36"/>
+              <path d="M40 98h60l-8 9H48zM50 98c3-10 12-15 22-15s20 5 22 15"/>
+            </svg>
+          {%- endif -%}
+          {%- if b.tag != blank -%}<span class="tbm-cs__tag">{{ b.tag | escape }}</span>{%- endif -%}
+          <div class="tbm-cs__shelf" aria-hidden="true">
+            {%- if b.image != blank -%}
+              {{ b.image | image_url: width: 800 | image_tag: class: 'tbm-cs__poster', loading: 'lazy', alt: '', sizes: '(min-width: 990px) 30vw, 70vw' }}
+            {%- elsif c != blank and packs_max > 0 -%}
+              {%- for p in c.products limit: packs_max -%}
+                {%- if p.featured_image != blank -%}
+                  {%- assign shown = shown | plus: 1 -%}
+                  <span class="tbm-cs__pack tbm-cs__pack--{{ shown }}">
+                    {{ p.featured_image | image_url: width: 400 | image_tag: loading: 'lazy', alt: '', sizes: '(min-width: 990px) 12vw, 30vw' }}
+                  </span>
+                {%- endif -%}
+              {%- endfor -%}
+            {%- endif -%}
+            {%- if b.image == blank and shown == 0 -%}
+              <span class="tbm-cs__empty">
+                <svg viewBox="0 0 24 24" width="44" height="44"><path d="M5 19C5 10 11 4 20 4c0 9-6 15-15 15zM5 19L14 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                {%- if c == blank -%}<span>Pick a collection</span>{%- elsif s.empty_label != blank -%}<span>{{ s.empty_label | escape }}</span>{%- endif -%}
+              </span>
+            {%- endif -%}
+          </div>
+        </div>
+
+        <div class="tbm-cs__copy">
+          <h3 class="tbm-cs__name">{{ name | escape }}</h3>
+          {%- if b.text != blank -%}<p class="tbm-cs__line">{{ b.text | escape }}</p>{%- endif -%}
+          <span class="tbm-cs__cta">
+            {%- if s.show_count and count > 0 -%}
+              <span class="tbm-cs__count">{{ count }} {% if count == 1 %}{{ s.count_one | escape }}{% else %}{{ s.count_many | escape }}{% endif %}</span>
+            {%- endif -%}
+            {%- if s.button_label != blank -%}<span class="tbm-cs__btn-text">{{ s.button_label | escape }}</span>{%- endif -%}
+            <span class="tbm-cs__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </span>
+        </div>
+      </a>
+    </div>
+  {%- endfor -%}
+{%- endcapture -%}
+
+{%- if show_section -%}
 <section
-  class="tbm-pdp tbm-cs tbm-cs--m-{{ s.m_layout }} tbm-cs--d{{ s.cols_desktop }} tbm-cs--pk-{{ s.pack_style }}{% if s.corner %} tbm-cs--corner{% endif %}{% if s.line_art %} tbm-cs--art{% endif %}"
-  style="--tbm-cs-bg: {{ s.c_bg }}; --tbm-cs-pt: {{ s.pt }}px; --tbm-cs-pb: {{ s.pb }}px;"
-  aria-labelledby="TbmCs-{{ section.id }}"
+  class="tbm-pdp tbm-cs tbm-cs--{{ s.layout }} tbm-cs--m-{{ s.m_layout }} tbm-cs--d{{ s.cols_desktop }} tbm-cs--pk-{{ s.pack_style }}{% if s.mobile_line == false %} tbm-cs--m-noline{% endif %}"
+  style="--tbm-cs-bg: {{ s.c_bg }}; --tbm-cs-pt: {{ s.pt }}px; --tbm-cs-pb: {{ s.pb }}px; --tbm-cs-mpt: {{ s.pt | times: 0.6 | round }}px; --tbm-cs-mpb: {{ s.pb | times: 0.6 | round }}px;"
+  {% if s.title != blank %}aria-labelledby="TbmCs-{{ section.id }}"{% endif %}
 >
+  {%- if s.layout == 'carousel' -%}
+    <style>
+      #shopify-section-{{ section.id }} .tbm-cs .tbm-car { --tbm-per: {{ s.per_mobile }}; }
+      @media (min-width: 768px) { #shopify-section-{{ section.id }} .tbm-cs .tbm-car { --tbm-per: {{ s.per_tablet }}; } }
+      @media (min-width: 1100px) { #shopify-section-{{ section.id }} .tbm-cs .tbm-car { --tbm-per: {{ s.per_desktop }}; } }
+    </style>
+  {%- endif -%}
   <div class="tbm-pdp__wrap">
     {%- if s.eyebrow != blank or s.title != blank or s.text != blank -%}
       <header class="tbm-cs__head">
@@ -31,85 +133,41 @@
       </header>
     {%- endif -%}
 
-    {%- if section.blocks.size > 0 -%}
-      <ul class="tbm-cs__grid" role="list">
-        {%- for block in section.blocks -%}
-          {%- liquid
-            assign b = block.settings
-            assign c = b.collection
-            assign i = forloop.index0 | modulo: palette.size
-            assign tint = palette[i]
-            if b.tint != blank and b.tint != 'rgba(0,0,0,0)'
-              assign tint = b.tint
-            endif
-            assign name = b.title | default: c.title | default: 'Collection'
-            if c != blank
-              assign url = c.url
-              assign count = c.products_count
-            else
-              assign url = routes.all_products_collection_url
-              assign count = 0
-            endif
-            if b.link != blank
-              assign url = b.link
-            endif
-            assign shown = 0
-          -%}
-          <li class="tbm-cs__item" {{ block.shopify_attributes }}>
-            <a class="tbm-cs__tile" href="{{ url }}" style="--tbm-cs-tint: {{ tint }};">
-              {%- if s.corner -%}
-                <svg class="tbm-cs__corner" viewBox="0 0 200 160" aria-hidden="true" focusable="false"><path d="M0 0H200C150 26 168 74 118 96 78 114 30 98 0 140Z"/></svg>
-              {%- endif -%}
-              {%- if s.line_art -%}
-                <svg class="tbm-cs__art" viewBox="0 0 400 120" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
-                  <path d="M0 100c60-26 120-28 180-8 60-22 130-26 220 4"/>
-                  <path d="M330 104c-3-40 4-70 16-94M346 10c-20-2-36 6-44 20M346 10c18-5 34 0 44 12M346 10c-10 9-15 22-15 36"/>
-                  <path d="M40 98h60l-8 9H48zM50 98c3-10 12-15 22-15s20 5 22 15"/>
-                </svg>
-              {%- endif -%}
-
-              <div class="tbm-cs__copy">
-                {%- if b.tag != blank -%}<span class="tbm-cs__tag">{{ b.tag | escape }}</span>{%- endif -%}
-                <h3 class="tbm-cs__name">{{ name | escape }}</h3>
-                {%- if b.text != blank -%}<p class="tbm-cs__line">{{ b.text | escape }}</p>{%- endif -%}
-                <span class="tbm-cs__cta">
-                  {%- if s.show_count and count > 0 -%}
-                    <span class="tbm-cs__count">{{ count }} {% if count == 1 %}{{ s.count_one | escape }}{% else %}{{ s.count_many | escape }}{% endif %}</span>
-                  {%- endif -%}
-                  {%- if s.button_label != blank -%}<span class="tbm-cs__btn-text">{{ s.button_label | escape }}</span>{%- endif -%}
-                  <span class="tbm-cs__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-                </span>
-              </div>
-
-              <div class="tbm-cs__shelf" aria-hidden="true">
-                {%- if b.image != blank -%}
-                  {{ b.image | image_url: width: 900 | image_tag: class: 'tbm-cs__poster', loading: 'lazy', alt: '', sizes: '(min-width: 990px) 40vw, 80vw' }}
-                {%- elsif c != blank and packs_max > 0 -%}
-                  {%- for p in c.products limit: packs_max -%}
-                    {%- if p.featured_image != blank -%}
-                      {%- assign shown = shown | plus: 1 -%}
-                      <span class="tbm-cs__pack tbm-cs__pack--{{ shown }}">
-                        {{ p.featured_image | image_url: width: 500 | image_tag: loading: 'lazy', alt: '', sizes: '(min-width: 990px) 16vw, 34vw' }}
-                      </span>
-                    {%- endif -%}
-                  {%- endfor -%}
-                {%- endif -%}
-                {%- if b.image == blank and shown == 0 -%}
-                  <span class="tbm-cs__empty">
-                    <svg viewBox="0 0 24 24" width="56" height="56"><path d="M5 19C5 10 11 4 20 4c0 9-6 15-15 15zM5 19L14 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-                    {%- if s.empty_label != blank -%}<span>{{ s.empty_label | escape }}</span>{%- endif -%}
-                  </span>
-                {%- endif -%}
-              </div>
-            </a>
-          </li>
-        {%- endfor -%}
-      </ul>
+    {%- if cards != blank -%}
+      {%- if s.layout == 'carousel' -%}
+        <tbm-carousel
+          class="tbm-car tbm-cs__car"
+          data-loop="{{ s.loop }}"
+          data-autoplay="{{ s.autoplay }}"
+          data-speed="{{ s.speed | times: 1000 }}"
+          role="region"
+          aria-roledescription="carousel"
+          aria-label="{{ s.eyebrow | default: 'Collections' | escape }}"
+        >
+          <div class="tbm-car__stage">
+            <div class="tbm-car__viewport">
+              <div class="tbm-car__track" data-tbm-car-track>{{ cards }}</div>
+            </div>
+            {%- if s.show_arrows -%}
+              <button type="button" class="tbm-car__arrow tbm-car__arrow--prev" data-tbm-car-prev aria-label="Previous collections">
+                <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <button type="button" class="tbm-car__arrow tbm-car__arrow--next" data-tbm-car-next aria-label="Next collections">
+                <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            {%- endif -%}
+          </div>
+          {%- if s.show_dots -%}<div class="tbm-car__dots" data-tbm-car-dots></div>{%- endif -%}
+        </tbm-carousel>
+      {%- else -%}
+        <div class="tbm-cs__grid">{{ cards }}</div>
+      {%- endif -%}
     {%- elsif request.design_mode -%}
-      <p class="tbm-cs__hint">Add Collection blocks to show your ranges here.</p>
+      <p class="tbm-cs__hint">Add Collection blocks (up to 15) and pick a collection in each.</p>
     {%- endif -%}
   </div>
 </section>
+{%- endif -%}
 
 {% schema %}
 {
@@ -117,28 +175,45 @@
   "tag": "div",
   "class": "tbm-cs-section",
   "settings": [
+    { "type": "paragraph", "content": "Add one Collection block per range (up to 15). Blocks with no collection picked are hidden on the store, so you can prepare them in advance." },
     { "type": "header", "content": "Heading" },
     { "type": "text", "id": "eyebrow", "label": "Small label", "default": "Shop by range" },
-    { "type": "inline_richtext", "id": "title", "label": "Title", "default": "Pick your <em>dip</em>", "info": "Italic words get a lime highlight." },
-    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Herbal infusions, spiced chais and more. Find the range that fits your day.</p>" },
+    { "type": "inline_richtext", "id": "title", "label": "Title", "default": "Find your <em>ritual</em>", "info": "Italic words get a lime highlight." },
+    { "type": "richtext", "id": "text", "label": "Text" },
 
-    { "type": "header", "content": "Tiles" },
-    { "type": "select", "id": "cols_desktop", "label": "Tiles per row: desktop", "default": "2", "options": [{ "value": "2", "label": "2 (big posters)" }, { "value": "3", "label": "3" }, { "value": "4", "label": "4 (one row)" }] },
-    { "type": "select", "id": "m_layout", "label": "Phone layout", "default": "swipe", "options": [{ "value": "swipe", "label": "Swipe row" }, { "value": "stack", "label": "Stacked" }, { "value": "grid", "label": "2 per row" }] },
-    { "type": "range", "id": "packs", "label": "Packs shown per tile", "min": 0, "max": 3, "step": 1, "default": 3, "info": "Uses the collection's first products. A tile image (block setting) replaces them." },
+    { "type": "header", "content": "Layout" },
+    { "type": "select", "id": "layout", "label": "Style", "default": "carousel", "options": [{ "value": "carousel", "label": "Card carousel" }, { "value": "tiles", "label": "Poster tiles" }] },
+
+    { "type": "header", "content": "Carousel" },
+    { "type": "select", "id": "per_mobile", "label": "Cards per view: phone", "default": "1.3", "options": [{ "value": "1.15", "label": "1 (next peeks a little)" }, { "value": "1.3", "label": "1.3" }, { "value": "1.6", "label": "1.6" }, { "value": "2.2", "label": "2.2 (small)" }] },
+    { "type": "select", "id": "per_tablet", "label": "Cards per view: tablet", "default": "2.5", "options": [{ "value": "2", "label": "2" }, { "value": "2.5", "label": "2.5" }, { "value": "3", "label": "3" }] },
+    { "type": "select", "id": "per_desktop", "label": "Cards per view: desktop", "default": "4", "options": [{ "value": "3", "label": "3" }, { "value": "4", "label": "4" }, { "value": "5", "label": "5" }] },
+    { "type": "checkbox", "id": "autoplay", "label": "Auto-scroll", "default": true, "info": "Pauses on hover, touch and when off screen." },
+    { "type": "range", "id": "speed", "label": "Auto-scroll every", "min": 2, "max": 8, "step": 0.5, "unit": "s", "default": 3.5 },
+    { "type": "checkbox", "id": "loop", "label": "Loop forever", "default": true },
+    { "type": "checkbox", "id": "show_arrows", "label": "Arrows", "default": true },
+    { "type": "checkbox", "id": "show_dots", "label": "Dots", "default": true },
+
+    { "type": "header", "content": "Poster tiles" },
+    { "type": "select", "id": "cols_desktop", "label": "Tiles per row: desktop", "default": "2", "options": [{ "value": "2", "label": "2 (big posters)" }, { "value": "3", "label": "3" }, { "value": "4", "label": "4" }] },
+    { "type": "select", "id": "m_layout", "label": "Tiles on phone", "default": "swipe", "options": [{ "value": "swipe", "label": "Swipe row" }, { "value": "stack", "label": "Stacked" }, { "value": "grid", "label": "2 per row" }] },
+
+    { "type": "header", "content": "Cards" },
+    { "type": "range", "id": "packs", "label": "Packs shown per card", "min": 0, "max": 3, "step": 1, "default": 3, "info": "Uses the collection's first products. A block image replaces them." },
     { "type": "select", "id": "pack_style", "label": "Pack image style", "default": "card", "options": [{ "value": "card", "label": "Framed card (square photos)" }, { "value": "cutout", "label": "Cut-out (transparent PNGs)" }] },
     { "type": "checkbox", "id": "corner", "label": "Wavy corner shape", "default": true },
     { "type": "checkbox", "id": "line_art", "label": "Kerala line art", "default": true },
-    { "type": "checkbox", "id": "show_count", "label": "Product count sticker", "default": true },
+    { "type": "checkbox", "id": "mobile_line", "label": "Show short line on phones", "default": false, "info": "Off keeps cards short on phones." },
+    { "type": "checkbox", "id": "show_count", "label": "Product count", "default": true },
     { "type": "text", "id": "count_one", "label": "Count label (one)", "default": "blend" },
     { "type": "text", "id": "count_many", "label": "Count label (many)", "default": "blends" },
-    { "type": "text", "id": "button_label", "label": "Button text", "default": "Shop now" },
-    { "type": "text", "id": "empty_label", "label": "Empty tile text", "default": "Coming soon", "info": "Shown when a collection has no products or images yet." },
-    { "type": "text", "id": "palette", "label": "Tile colours", "default": "#c8f169,#ffd23f,#bfe6ff,#ffc2b8", "info": "Comma-separated, used in turn. A block colour overrides it." },
+    { "type": "text", "id": "button_label", "label": "Button text", "default": "Shop now", "info": "Leave empty for just the arrow." },
+    { "type": "text", "id": "empty_label", "label": "Empty collection text", "default": "Coming soon" },
+    { "type": "text", "id": "palette", "label": "Card colours", "default": "#c8f169,#ffd23f,#bfe6ff,#ffc2b8", "info": "Comma-separated, used in turn. A block colour overrides it." },
 
     { "type": "header", "content": "Style" },
     { "type": "color", "id": "c_bg", "label": "Background", "default": "#fbf8ef" },
-    { "type": "range", "id": "pt", "label": "Top padding", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 48 },
+    { "type": "range", "id": "pt", "label": "Top padding", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 48, "info": "Phones use 60% of this." },
     { "type": "range", "id": "pb", "label": "Bottom padding", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 56 }
   ],
   "blocks": [
@@ -146,23 +221,25 @@
       "type": "collection",
       "name": "Collection",
       "settings": [
-        { "type": "collection", "id": "collection", "label": "Collection" },
+        { "type": "collection", "id": "collection", "label": "Collection", "info": "Leave empty to hide this card." },
         { "type": "text", "id": "title", "label": "Title", "info": "Leave empty to use the collection's name." },
-        { "type": "text", "id": "tag", "label": "Sticker", "info": "Small pill above the name, e.g. New or Bestseller." },
+        { "type": "text", "id": "tag", "label": "Sticker", "info": "Small pill, e.g. New or Bestseller." },
         { "type": "text", "id": "text", "label": "Short line" },
-        { "type": "color", "id": "tint", "label": "Tile colour", "info": "Leave empty to use the section colours in turn." },
-        { "type": "image_picker", "id": "image", "label": "Tile image", "info": "Optional. Replaces the product packs (transparent PNG works best)." },
+        { "type": "color", "id": "tint", "label": "Card colour", "info": "Leave empty to use the section colours in turn." },
+        { "type": "image_picker", "id": "image", "label": "Card image", "info": "Optional. Replaces the product packs." },
         { "type": "url", "id": "link", "label": "Custom link", "info": "Optional. Defaults to the collection page." }
       ]
     }
   ],
-  "max_blocks": 8,
+  "max_blocks": 15,
   "presets": [
     {
       "name": "TBM · Collection showcase",
       "blocks": [
-        { "type": "collection", "settings": { "title": "The Dips", "text": "Herbal infusions for every mood." } },
-        { "type": "collection", "settings": { "title": "Spice Drop", "tag": "New", "text": "Bold spices. Everyday wellness." } }
+        { "type": "collection" },
+        { "type": "collection" },
+        { "type": "collection" },
+        { "type": "collection" }
       ]
     }
   ],
