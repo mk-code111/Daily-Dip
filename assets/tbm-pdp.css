@@ -648,8 +648,40 @@
 @media (prefers-reduced-motion: reduce) { .tbm-pack input:checked + .tbm-pack__card { transform: none; } }
 
 
-/* ---------- Product page Add to cart: no black outline, keep the 3D edge ---------- */
+/* ---------- Add to cart: brand green with a same-hue 3D edge (no black outline) ---------- */
+:root { --tbm-atc-edge-default: #12592a; }
 .tbm-pdp .tbm-btn:not(.tbm-btn--alt),
-.tbm-sticky .tbm-btn:not(.tbm-btn--alt) { border-color: transparent; background-clip: border-box; }
+.tbm-sticky .tbm-btn:not(.tbm-btn--alt),
+.tbm-pc .tbm-pc__atc {
+  --tbm-btn-depth: var(--tbm-atc-depth, var(--tbm-atc-edge-default));
+  border-color: transparent;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, .14) 0%, rgba(255, 255, 255, 0) 46%),
+    linear-gradient(180deg, #23893d 0%, var(--tbm-green, #1f7a35) 60%, #1b6c2f 100%);
+  background-clip: border-box;
+  box-shadow:
+    0 4px 0 var(--tbm-btn-depth),
+    inset 0 1px 0 rgba(255, 255, 255, .22),
+    0 8px 14px -8px rgba(18, 89, 42, .55);
+  text-shadow: 0 1px 0 rgba(0, 0, 0, .18);
+  transition: transform .14s ease, box-shadow .14s ease, filter .2s ease;
+}
+.tbm-sticky .tbm-btn:not(.tbm-btn--alt) { box-shadow: 0 3px 0 var(--tbm-btn-depth), inset 0 1px 0 rgba(255, 255, 255, .22), 0 6px 12px -8px rgba(18, 89, 42, .5); }
+.tbm-pc .tbm-pc__atc { box-shadow: 0 clamp(3px, 1.1cqi, 4px) 0 var(--tbm-btn-depth), inset 0 1px 0 rgba(255, 255, 255, .22), 0 7px 12px -8px rgba(18, 89, 42, .5); }
+@media (hover: hover) {
+  .tbm-pdp .tbm-btn:not(.tbm-btn--alt):not([disabled]):hover,
+  .tbm-sticky .tbm-btn:not(.tbm-btn--alt):not([disabled]):hover,
+  .tbm-pc .tbm-pc__atc:not([disabled]):hover {
+    transform: translateY(-2px); filter: brightness(1.05) saturate(1.05);
+    box-shadow: 0 6px 0 var(--tbm-btn-depth), inset 0 1px 0 rgba(255, 255, 255, .26), 0 12px 18px -9px rgba(18, 89, 42, .55);
+  }
+}
+.tbm-pdp .tbm-btn:not(.tbm-btn--alt):not([disabled]):active,
+.tbm-sticky .tbm-btn:not(.tbm-btn--alt):not([disabled]):active,
+.tbm-pc .tbm-pc__atc:not([disabled]):active {
+  transform: translateY(3px); filter: none; transition-duration: .05s;
+  box-shadow: 0 1px 0 var(--tbm-btn-depth), inset 0 2px 4px rgba(0, 0, 0, .18);
+}
 .tbm-pdp .tbm-btn:not(.tbm-btn--alt)[disabled],
-.tbm-sticky .tbm-btn:not(.tbm-btn--alt)[disabled] { border-color: transparent; }
+.tbm-sticky .tbm-btn:not(.tbm-btn--alt)[disabled] { background: #9a9a9a; box-shadow: 0 4px 0 #6f6f6f; text-shadow: none; }
+.tbm-pc .tbm-pc__atc { position: relative; overflow: hidden; isolation: isolate; }

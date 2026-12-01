@@ -248,9 +248,7 @@
   padding: clamp(8px, 3.8cqi, 15px) 6px;
   border-width: clamp(2px, .8cqi, 3px);
   border-radius: clamp(11px, 4.6cqi, 18px);
-  box-shadow: 0 clamp(2px, 1.1cqi, 4px) 0 var(--tbm-ink);
 }
-.tbm-pc .tbm-pc__atc:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--tbm-ink); }
 .tbm-pc .tbm-pc__atc.is-added { animation: tbm-pc-pop .4s ease; }
 @keyframes tbm-pc-pop { 50% { transform: scale(1.04); } }
 
