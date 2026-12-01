@@ -220,3 +220,24 @@
   .tbm-cp__bubble .tbm-icon { width: 20px; height: 20px; }
   .tbm-cp__trust-text { font-size: 11px; }
 }
+
+/* ---------- tbm-cart-page .tbm-cp__checkout: same 3D green as Add to cart ---------- */
+tbm-cart-page .tbm-cp__checkout {
+  --tbm-btn-depth: var(--tbm-atc-depth, var(--tbm-atc-edge-default, #12592a));
+  border-color: transparent !important;
+  background: var(--tbm-atc-bg) !important;
+  background-clip: border-box; background-origin: border-box; background-repeat: no-repeat;
+  box-shadow: 0 4px 0 var(--tbm-btn-depth), var(--tbm-atc-shine), var(--tbm-atc-glow);
+  text-shadow: 0 1px 0 rgba(0, 0, 0, .18); color: #fff;
+  transition: transform .14s ease, box-shadow .14s ease, filter .2s ease;
+}
+@media (hover: hover) {
+  tbm-cart-page .tbm-cp__checkout:not([disabled]):hover {
+    transform: translateY(-2px); filter: brightness(1.05) saturate(1.05); color: #fff;
+    box-shadow: 0 6px 0 var(--tbm-btn-depth), inset 0 1px 0 rgba(255, 255, 255, .26), 0 12px 18px -9px rgba(18, 89, 42, .55);
+  }
+}
+tbm-cart-page .tbm-cp__checkout:not([disabled]):active {
+  transform: translateY(3px); filter: none; transition-duration: .05s;
+  box-shadow: 0 1px 0 var(--tbm-btn-depth), inset 0 2px 4px rgba(0, 0, 0, .18);
+}

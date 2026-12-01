@@ -430,7 +430,7 @@
   #offcanvas-cart .cart-subtotal { margin-bottom: 9px !important; font-size: 14px; }
   #offcanvas-cart .cart-subtotal b { font-size: 18px; }
   #offcanvas-cart .offcanvas-footer .small.fst-italic { font-size: 11px; margin-bottom: 8px !important; }
-  #offcanvas-cart .btn-checkout { padding: 11px 12px; font-size: 16px; border-width: 2.5px; border-radius: 14px; box-shadow: 0 2px 0 var(--tbm-ink); }
+  #offcanvas-cart .btn-checkout { padding: 11px 12px; font-size: 16px; border-width: 2.5px; border-radius: 14px; }
   #offcanvas-cart .btn-checkout svg { width: 15px; height: 15px; margin-right: 8px !important; }
   #offcanvas-cart .tbm-view-cart { margin-top: 8px; padding: 8px 12px; font-size: 14px; border-width: 2px; border-radius: 12px; box-shadow: 0 2px 0 var(--tbm-ink); }
   #offcanvas-cart .tbm-view-cart svg { width: 15px; height: 15px; }
@@ -440,4 +440,46 @@
   #offcanvas-cart .cart-empty::before { width: 72px; height: 72px; background-size: 36px; }
   #offcanvas-cart .cart-empty p { font-size: 16px; }
   #offcanvas-cart .cart-empty .btn { padding: 10px 18px; font-size: 14px; }
+}
+
+/* ---------- #offcanvas-cart .btn-checkout: same 3D green as Add to cart ---------- */
+#offcanvas-cart .btn-checkout, #offcanvas-cart .btn-atc {
+  --tbm-btn-depth: var(--tbm-atc-depth, var(--tbm-atc-edge-default, #12592a));
+  border-color: transparent !important;
+  background: var(--tbm-atc-bg) !important;
+  background-clip: border-box; background-origin: border-box; background-repeat: no-repeat;
+  box-shadow: 0 4px 0 var(--tbm-btn-depth), var(--tbm-atc-shine), var(--tbm-atc-glow);
+  text-shadow: 0 1px 0 rgba(0, 0, 0, .18); color: #fff;
+  transition: transform .14s ease, box-shadow .14s ease, filter .2s ease;
+}
+@media (hover: hover) {
+  #offcanvas-cart .btn-checkout:not([disabled]):hover, #offcanvas-cart .btn-atc:not([disabled]):hover {
+    transform: translateY(-2px); filter: brightness(1.05) saturate(1.05); color: #fff;
+    box-shadow: 0 6px 0 var(--tbm-btn-depth), inset 0 1px 0 rgba(255, 255, 255, .26), 0 12px 18px -9px rgba(18, 89, 42, .55);
+  }
+}
+#offcanvas-cart .btn-checkout:not([disabled]):active, #offcanvas-cart .btn-atc:not([disabled]):active {
+  transform: translateY(3px); filter: none; transition-duration: .05s;
+  box-shadow: 0 1px 0 var(--tbm-btn-depth), inset 0 2px 4px rgba(0, 0, 0, .18);
+}
+
+/* ---------- .tbm-rw__gift-add: same 3D green as Add to cart ---------- */
+.tbm-rw__gift-add {
+  --tbm-btn-depth: var(--tbm-atc-depth, var(--tbm-atc-edge-default, #12592a));
+  border-color: transparent !important; border-radius: 10px;
+  background: var(--tbm-atc-bg) !important;
+  background-clip: border-box; background-origin: border-box; background-repeat: no-repeat;
+  box-shadow: 0 2px 0 var(--tbm-btn-depth), var(--tbm-atc-shine), var(--tbm-atc-glow);
+  text-shadow: 0 1px 0 rgba(0, 0, 0, .18); color: #fff;
+  transition: transform .14s ease, box-shadow .14s ease, filter .2s ease;
+}
+@media (hover: hover) {
+  .tbm-rw__gift-add:not([disabled]):hover {
+    transform: translateY(-2px); filter: brightness(1.05) saturate(1.05); color: #fff;
+    box-shadow: 0 3px 0 var(--tbm-btn-depth), inset 0 1px 0 rgba(255, 255, 255, .26), 0 12px 18px -9px rgba(18, 89, 42, .55);
+  }
+}
+.tbm-rw__gift-add:not([disabled]):active {
+  transform: translateY(2px); filter: none; transition-duration: .05s;
+  box-shadow: 0 1px 0 var(--tbm-btn-depth), inset 0 2px 4px rgba(0, 0, 0, .18);
 }

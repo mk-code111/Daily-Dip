@@ -649,7 +649,15 @@
 
 
 /* ---------- Add to cart: brand green with a same-hue 3D edge (no black outline) ---------- */
-:root { --tbm-atc-edge-default: #12592a; }
+:root {
+  --tbm-atc-edge-default: #12592a;
+  /* shared "add to cart" look — reused by checkout / gift / upsell buttons in tbm-cart.css + tbm-cart-page.css */
+  --tbm-atc-bg:
+    linear-gradient(180deg, rgba(255, 255, 255, .14) 0%, rgba(255, 255, 255, 0) 46%),
+    linear-gradient(180deg, #23893d 0%, var(--tbm-green, #1f7a35) 60%, #1b6c2f 100%);
+  --tbm-atc-shine: inset 0 1px 0 rgba(255, 255, 255, .22);
+  --tbm-atc-glow: 0 8px 14px -8px rgba(18, 89, 42, .55);
+}
 .tbm-pdp .tbm-btn:not(.tbm-btn--alt),
 .tbm-sticky .tbm-btn:not(.tbm-btn--alt),
 .tbm-pc .tbm-pc__atc {
