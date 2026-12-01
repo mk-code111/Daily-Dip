@@ -658,7 +658,7 @@
   background:
     linear-gradient(180deg, rgba(255, 255, 255, .14) 0%, rgba(255, 255, 255, 0) 46%),
     linear-gradient(180deg, #23893d 0%, var(--tbm-green, #1f7a35) 60%, #1b6c2f 100%);
-  background-clip: border-box;
+  background-clip: border-box; background-origin: border-box; background-repeat: no-repeat;
   box-shadow:
     0 4px 0 var(--tbm-btn-depth),
     inset 0 1px 0 rgba(255, 255, 255, .22),
