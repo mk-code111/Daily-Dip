@@ -831,7 +831,7 @@
       "settings": {
         "eyebrow": "Shop by range",
         "title": "Find your <em>ritual</em>",
-        "text": "<p>Herbal infusions, spiced chais and more. Find the range that fits your day.</p>",
+        "text": "",
         "cols_desktop": "2",
         "m_layout": "swipe",
         "packs": 3,
@@ -845,7 +845,17 @@
         "palette": "#c8f169,#ffd23f,#bfe6ff,#ffc2b8",
         "c_bg": "#fbf8ef",
         "pt": 48,
-        "pb": 56
+        "pb": 56,
+        "layout": "carousel",
+        "per_mobile": "1.3",
+        "per_tablet": "2.5",
+        "per_desktop": "4",
+        "autoplay": true,
+        "speed": 3.5,
+        "loop": true,
+        "show_arrows": true,
+        "show_dots": true,
+        "mobile_line": false
       }
     }
   },
