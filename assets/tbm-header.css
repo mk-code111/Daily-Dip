@@ -149,7 +149,7 @@
     position: absolute; left: 0; top: calc(100% + 14px); z-index: 5;
     min-width: 230px; padding: 10px;
     background: var(--tbm-card); border: 3px solid var(--tbm-ink); border-radius: 20px;
-    box-shadow: 0 5px 0 var(--tbm-ink);
+    box-shadow: 0 4px 0 var(--tbm-ink);
     opacity: 0; visibility: hidden; transform: translateY(8px);
     transition: opacity .18s, transform .18s, visibility 0s linear .18s;
   }
@@ -180,7 +180,7 @@
   .tbm-pdp.tbm-hd .tbm-hd__cta {
     display: inline-flex; flex: none; margin-left: 8px;
     padding: 10px 20px; font-size: 16px; gap: 8px; border-radius: 15px;
-    box-shadow: 0 3px 0 var(--tbm-ink);
+    box-shadow: 0 2px 0 var(--tbm-ink);
   }
   .tbm-hd .tbm-hd__cta .tbm-icon { width: 19px; height: 19px; stroke-width: 2.2; }
 }
@@ -213,7 +213,7 @@
   display: flex; flex-direction: column;
   background: var(--tbm-card);
   border: 3px solid var(--tbm-ink); border-radius: 26px;
-  box-shadow: 4px 4px 0 var(--tbm-ink);
+  box-shadow: 3px 3px 0 var(--tbm-ink);
   transform: translateX(calc(-100% - 24px));
   transition: transform .32s cubic-bezier(.22, .8, .24, 1);
   overflow: hidden;

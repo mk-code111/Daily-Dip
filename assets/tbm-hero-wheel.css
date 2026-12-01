@@ -52,16 +52,16 @@
   transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
 }
 .tbm-hw__soc .tbm-soc { width: 19px; height: 19px; }
-@media (hover: hover) { .tbm-hw__soc:hover { transform: translate(-1px, -2px) rotate(-6deg); box-shadow: 2px 3px 0 var(--tbm-ink); background: #17612a; } }
+@media (hover: hover) { .tbm-hw__soc:hover { transform: translate(-1px, -2px) rotate(-6deg); box-shadow: 2px 2px 0 var(--tbm-ink); background: #17612a; } }
 .tbm-hw__btn {
   display: inline-flex; align-items: center; gap: 8px; height: 48px; padding: 0 22px; text-decoration: none;
-  font: 600 17px/1 var(--tbm-font-head); border: 3px solid var(--tbm-ink); border-radius: 99px; box-shadow: 3px 3px 0 var(--tbm-ink);
+  font: 600 17px/1 var(--tbm-font-head); border: 3px solid var(--tbm-ink); border-radius: 99px; box-shadow: 2px 2px 0 var(--tbm-ink);
   transition: transform .15s ease, box-shadow .15s ease;
 }
 .tbm-hw__btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 .tbm-hw__btn--main { background: var(--tbm-lime); color: var(--tbm-ink); }
 .tbm-hw__btn--alt { background: #fff; color: var(--tbm-ink); }
-@media (hover: hover) { .tbm-hw__btn:hover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--tbm-ink); } }
+@media (hover: hover) { .tbm-hw__btn:hover { transform: translate(-2px, -2px); box-shadow: 3px 3px 0 var(--tbm-ink); } }
 .tbm-hw__btn:focus-visible, .tbm-hw__soc:focus-visible { outline: 3px solid var(--tbm-yellow); outline-offset: 3px; }
 
 /* ---------- desktop wheel ---------- */
@@ -87,7 +87,7 @@
 /* card — minimal: photo, thin ink border, soft hard shadow */
 .tbm-hw__card {
   overflow: hidden; background: var(--tbm-chip);
-  border: 2px solid var(--tbm-ink); border-radius: 18px; box-shadow: 2px 3px 0 rgba(28, 28, 28, .85);
+  border: 2px solid var(--tbm-ink); border-radius: 18px; box-shadow: 2px 2px 0 rgba(28, 28, 28, .85);
   transition: transform .3s cubic-bezier(.3, 1.4, .5, 1);
 }
 .tbm-hw__media { position: relative; width: 100%; height: 100%; overflow: hidden; }
@@ -98,7 +98,7 @@
 .tbm-hw__hub { position: absolute; z-index: 4; left: 50%; top: calc(100% - var(--hub) - var(--edge-h, 0px) - 8px); width: var(--hub); height: var(--hub); margin-left: calc(var(--hub) / -2); }
 .tbm-hw__badge {
   position: relative; width: 100%; height: 100%; border-radius: 50%;
-  background: var(--tbm-yellow); border: 3px solid var(--tbm-ink); box-shadow: 4px 4px 0 var(--tbm-ink);
+  background: var(--tbm-yellow); border: 3px solid var(--tbm-ink); box-shadow: 3px 3px 0 var(--tbm-ink);
 }
 .tbm-hw__ring { position: absolute; inset: 0; width: 100%; height: 100%; animation: tbm-hw-spin 16s linear infinite; }
 .tbm-hw__ring text { font: 700 15.5px var(--tbm-font-head); letter-spacing: 2.6px; fill: var(--tbm-ink); text-transform: uppercase; }

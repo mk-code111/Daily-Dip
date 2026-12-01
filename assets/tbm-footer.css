@@ -48,7 +48,7 @@
   padding: 24px 20px;
   background: var(--tbm-ft-card, #ffd23f); color: var(--tbm-ink, #1c1c1c);
   border: 2.5px solid var(--tbm-ink, #1c1c1c); border-radius: 26px;
-  box-shadow: 4px 4px 0 var(--tbm-ink, #1c1c1c);
+  box-shadow: 3px 3px 0 var(--tbm-ink, #1c1c1c);
 }
 @media (min-width: 750px) { .tbm-ft__news { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 32px; padding: 30px 36px; margin-top: -64px; } }
 .tbm-ft__news > * { min-width: 0; }
@@ -228,7 +228,7 @@ a.tbm-ft__crow:hover > span:last-child { text-decoration: underline; text-underl
   transition: transform .2s ease, box-shadow .2s ease;
 }
 .tbm-ft__top .tbm-icon { width: 18px; height: 18px; stroke-width: 2.6; }
-.tbm-ft__top:hover { transform: translateY(-3px); box-shadow: 2px 4px 0 var(--tbm-ink, #1c1c1c); }
+.tbm-ft__top:hover { transform: translateY(-3px); box-shadow: 2px 3px 0 var(--tbm-ink, #1c1c1c); }
 .tbm-ft__top:hover .tbm-icon { animation: tbm-ft-up .6s ease infinite; }
 @keyframes tbm-ft-up { 50% { transform: translateY(-3px); } }
 .tbm-ft__pay + .tbm-ft__top { margin-left: 0; }

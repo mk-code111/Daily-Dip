@@ -60,7 +60,7 @@
 .tbm-car__arrow--next { right: -6px; }
 @media (max-width: 767px) { .tbm-car__arrow { top: var(--tbm-arrow-y, 50%); } }
 @media (min-width: 768px) {
-  .tbm-car__arrow { width: 46px; height: 46px; box-shadow: 2px 3px 0 var(--tbm-ink); }
+  .tbm-car__arrow { width: 46px; height: 46px; box-shadow: 2px 2px 0 var(--tbm-ink); }
   .tbm-car__arrow svg { width: 22px; height: 22px; }
   .tbm-car__arrow--prev { left: -21px; }
   .tbm-car__arrow--next { right: -21px; }
@@ -168,7 +168,7 @@
   background: var(--tbm-chip);
   border: clamp(2px, .8cqi, 3px) solid var(--tbm-ink);
   border-radius: clamp(12px, 5cqi, 18px);
-  box-shadow: 0 clamp(3px, 1.3cqi, 5px) 0 var(--tbm-ink);
+  box-shadow: 0 clamp(2px, 1cqi, 4px) 0 var(--tbm-ink);
 }
 .tbm-pc__benefits li {
   display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
@@ -200,7 +200,7 @@
   font: 700 clamp(14px, 6.4cqi, 24px)/1.25 var(--tbm-font-head);
   padding: .14em .62em;
   border: clamp(2px, .8cqi, 3px) solid var(--tbm-ink); border-radius: clamp(9px, 3.8cqi, 14px);
-  box-shadow: clamp(2px, .8cqi, 3px) clamp(2px, 1.1cqi, 4px) 0 var(--tbm-ink);
+  box-shadow: clamp(1.5px, .6cqi, 2px) clamp(2px, .8cqi, 3px) 0 var(--tbm-ink);
   white-space: nowrap;
 }
 .tbm-pc__was { color: var(--tbm-red); font: 600 clamp(11px, 4.8cqi, 18px) var(--tbm-font-head); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -219,7 +219,7 @@
   background: var(--tbm-card); color: var(--tbm-ink);
   border: clamp(2px, .8cqi, 3px) solid var(--tbm-ink);
   border-radius: clamp(10px, 4.6cqi, 18px);
-  box-shadow: 0 clamp(3px, 1.3cqi, 5px) 0 var(--tbm-ink);
+  box-shadow: 0 clamp(2px, 1cqi, 4px) 0 var(--tbm-ink);
   font-family: var(--tbm-font-body);
   transition: transform .12s, box-shadow .12s, background .15s;
 }
@@ -248,7 +248,7 @@
   padding: clamp(8px, 3.8cqi, 15px) 6px;
   border-width: clamp(2px, .8cqi, 3px);
   border-radius: clamp(11px, 4.6cqi, 18px);
-  box-shadow: 0 clamp(3px, 1.5cqi, 6px) 0 var(--tbm-ink);
+  box-shadow: 0 clamp(2px, 1.1cqi, 4px) 0 var(--tbm-ink);
 }
 .tbm-pc .tbm-pc__atc:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--tbm-ink); }
 .tbm-pc .tbm-pc__atc.is-added { animation: tbm-pc-pop .4s ease; }
@@ -262,7 +262,7 @@
   background: #fff; color: #fff;
   border: clamp(2px, .8cqi, 3px) solid var(--tbm-ink);
   border-radius: clamp(11px, 4.6cqi, 18px);
-  box-shadow: 0 clamp(3px, 1.5cqi, 6px) 0 var(--tbm-ink);
+  box-shadow: 0 clamp(2px, 1.1cqi, 4px) 0 var(--tbm-ink);
   transition: transform .12s, box-shadow .12s, background .15s, color .15s;
 }
 .tbm-pc__wish svg { width: 46%; height: 46%; transition: transform .2s; }
@@ -316,3 +316,27 @@
 /* bigger tap area without bigger dots */
 .tbm-pc__dot { position: relative; }
 .tbm-pc__dot::before { content: ""; position: absolute; inset: -6px -3px; }
+
+
+/* ---------- Pack pills on cards: same feel as the product page packs (soft frame, light pop when chosen) ---------- */
+.tbm-pc__pack {
+  border: 0;
+  background: rgba(70, 64, 40, .05);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .7), 0 0 0 1px rgba(70, 64, 40, .12), 0 6px 14px -10px rgba(70, 64, 40, .35);
+  transition: transform .22s cubic-bezier(.3, 1.4, .5, 1), box-shadow .22s ease, background .2s ease;
+}
+@media (hover: hover) {
+  .tbm-pc__pack:not([aria-checked="true"]):not([aria-disabled="true"]):hover {
+    transform: translateY(-2px);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .7), 0 0 0 1px rgba(70, 64, 40, .16), 0 9px 16px -10px rgba(70, 64, 40, .42);
+  }
+}
+.tbm-pc__pack[aria-checked="true"] {
+  background: color-mix(in srgb, var(--tbm-chip) 70%, #fff);
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .8), 0 0 0 1.5px var(--tbm-green),
+              0 0 0 clamp(3px, 1.4cqi, 5px) color-mix(in srgb, var(--tbm-green) 14%, transparent),
+              0 10px 18px -10px rgba(31, 122, 53, .45);
+}
+.tbm-pc__pack[aria-checked="true"] .tbm-pc__pprice { color: var(--tbm-green); }
+@media (prefers-reduced-motion: reduce) { .tbm-pc__pack[aria-checked="true"] { transform: none; } }
