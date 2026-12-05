@@ -33,6 +33,54 @@
             "tax_note": "Inclusive of all taxes"
           }
         },
+        "proof": {
+          "type": "proof",
+          "settings": {
+            "mode": "rotate",
+            "interval": 3.5,
+            "anim": "slide",
+            "order": "fixed",
+            "hover_pause": true,
+            "count_up": true,
+            "count_ms": 1100,
+            "count_from": 65,
+            "round_to": "10",
+            "plus": true,
+            "vary": true,
+            "width": "fit",
+            "height": 38,
+            "text_size": 13.5,
+            "num_size": 16.5,
+            "icons": true,
+            "live_dot": true,
+            "shadow": true,
+            "tone": "cream",
+            "c_bg": "#fffdf5",
+            "c_border": "#f0e2b3",
+            "c_text": "#5b5446",
+            "c_num": "#1f7a35",
+            "c_icon_bg": "#c8f169",
+            "c_icon": "#12592a",
+            "c_icon_edge": "#84ad2f",
+            "c_dot": "#2fb24c",
+            "today_on": true,
+            "today_text": "[n] sold today",
+            "today_min": 120,
+            "today_max": 260,
+            "month_on": true,
+            "month_text": "[n] bought this month",
+            "month_start": 400,
+            "month_min": 250,
+            "month_max": 420,
+            "carts_on": true,
+            "carts_text": "Currently in [n] carts",
+            "carts_min": 180,
+            "carts_max": 520,
+            "custom_1": "",
+            "custom_2": "",
+            "custom_3": ""
+          }
+        },
         "stock": {
           "type": "stock",
           "settings": {
@@ -98,33 +146,6 @@
             "tab2_content": "<ul><li>Blue Pea Flower</li><li>Ginger</li><li>Cinnamon</li><li>Fennel</li><li>Dandelion Root</li></ul>",
             "tab3_title": "",
             "tab3_content": ""
-          }
-        },
-        "proof": {
-          "type": "proof",
-          "settings": {
-            "mode": "rotate",
-            "interval": 3.5,
-            "tone": "cream",
-            "round_to": "10",
-            "plus": true,
-            "vary": true,
-            "today_on": true,
-            "today_text": "[n] sold today",
-            "today_min": 120,
-            "today_max": 260,
-            "month_on": true,
-            "month_text": "[n] bought this month",
-            "month_start": 400,
-            "month_min": 250,
-            "month_max": 420,
-            "carts_on": true,
-            "carts_text": "Currently in [n] carts",
-            "carts_min": 180,
-            "carts_max": 520,
-            "custom_1": "",
-            "custom_2": "",
-            "custom_3": ""
           }
         }
       },
