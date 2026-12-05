@@ -104,7 +104,7 @@
           "type": "proof",
           "settings": {
             "mode": "rotate",
-            "interval": 3,
+            "interval": 3.5,
             "tone": "cream",
             "round_to": "10",
             "plus": true,
