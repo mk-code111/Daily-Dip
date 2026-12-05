@@ -703,7 +703,7 @@
   --pf-bg: #fffdf5; --pf-ring: rgba(201, 151, 0, .22);
   --pf-ico-a: #d9f78a; --pf-ico-b: var(--tbm-lime, #c8f169); --pf-ico-edge: #84ad2f;
   --pf-h: 38px;
-  margin: 0; visibility: hidden;
+  margin: 6px 0 4px; visibility: hidden;
 }
 .tbm-proof.is-ready { visibility: visible; }
 .tbm-proof--white { --pf-bg: #fff; --pf-ring: rgba(70, 64, 40, .12); }
