@@ -341,3 +341,8 @@ s .tbm-cur, del .tbm-cur, .tbm-price__was .tbm-cur, .tbm-pack__mrp .tbm-cur { tr
   border: 0 !important; border-radius: 12px !important; background: #fff !important; box-shadow: var(--tbm-frame-sm) !important;
 }
 .AirReviews-Widget__V2.AirReviews-Widget__V2.AirReviews-Widget__V2:not(#tbm-r) .AirReviews-Blocks__LayoutGrid .AirReviews-Blocks__ListSort { margin-bottom: 14px !important; }
+
+/* the app clips its container (overflow:hidden), which cut off the soft frame shadows */
+.AirReviews-Widget__V2.AirReviews-Widget__V2.AirReviews-Widget__V2:not(#tbm-r) .AirReviews-Blocks {
+  overflow: visible !important;
+}
