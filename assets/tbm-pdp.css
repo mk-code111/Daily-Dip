@@ -693,3 +693,52 @@
 .tbm-pdp .tbm-btn:not(.tbm-btn--alt)[disabled],
 .tbm-sticky .tbm-btn:not(.tbm-btn--alt)[disabled] { background: #9a9a9a; box-shadow: 0 4px 0 #6f6f6f; text-shadow: none; }
 .tbm-pc .tbm-pc__atc { position: relative; overflow: hidden; isolation: isolate; }
+
+/* ==========================================================================
+   "Sold today" social-proof pill (block: proof) — script: assets/tbm-proof.js
+   ========================================================================== */
+.tbm-proof {
+  --pf-bg: #fffcf0; --pf-ring: rgba(201, 151, 0, .28); --pf-ico: #fff3c4;
+  margin: 2px 0 4px; visibility: hidden;
+}
+.tbm-proof.is-ready { visibility: visible; }
+.tbm-proof--white { --pf-bg: #fff; --pf-ring: rgba(70, 64, 40, .14); --pf-ico: var(--tbm-chip, #e9f7d0); }
+.tbm-proof--mint  { --pf-bg: color-mix(in srgb, var(--tbm-chip, #e9f7d0) 60%, #fff); --pf-ring: rgba(31, 122, 53, .22); --pf-ico: #fff; }
+
+.tbm-proof__track { position: relative; }
+.tbm-proof--rotate .tbm-proof__track { height: 46px; overflow: hidden; border-radius: var(--tbm-r-md, 12px); }
+.tbm-proof--stack .tbm-proof__track { display: grid; gap: 8px; }
+
+.tbm-proof__item {
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  height: 46px; margin: 0; padding: 0 10px 0 16px;
+  background: var(--pf-bg); border-radius: var(--tbm-r-md, 12px);
+  box-shadow: inset 0 0 0 1.5px var(--pf-ring), 0 8px 18px -12px rgba(70, 64, 40, .45);
+  font: 500 15px/1.2 var(--tbm-font-body); color: #5b5446;
+  white-space: nowrap;
+}
+.tbm-proof--rotate .tbm-proof__item {
+  position: absolute; inset: 0;
+  opacity: 0; transform: translateY(100%);
+  transition: transform .45s cubic-bezier(.3, 1.2, .5, 1), opacity .3s ease;
+}
+.tbm-proof--rotate .tbm-proof__item.is-on { opacity: 1; transform: none; }
+.tbm-proof--rotate .tbm-proof__item.is-out { opacity: 0; transform: translateY(-100%); }
+
+.tbm-proof__txt { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.tbm-proof__n {
+  font: 700 20px/1 var(--tbm-font-head); color: var(--tbm-green, #1f7a35);
+  letter-spacing: -.2px; margin-right: 1px;
+}
+.tbm-proof__n sup { font-size: .62em; top: -.6em; margin-left: 1px; color: var(--tbm-green, #1f7a35); }
+.tbm-proof__ico {
+  flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 9px;
+  background: var(--pf-ico); color: var(--tbm-green, #1f7a35);
+  box-shadow: inset 0 0 0 1px rgba(31, 122, 53, .12);
+}
+@media (max-width: 599px) {
+  .tbm-proof__item { font-size: 14px; height: 42px; }
+  .tbm-proof--rotate .tbm-proof__track { height: 42px; }
+  .tbm-proof__n { font-size: 18px; }
+}
+@media (prefers-reduced-motion: reduce) { .tbm-proof--rotate .tbm-proof__item { transition: opacity .2s ease; transform: none !important; } }
