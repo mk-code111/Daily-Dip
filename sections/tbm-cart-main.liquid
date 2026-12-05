@@ -94,7 +94,7 @@
                             aria-checked="{% if v.id == item.variant.id %}true{% else %}false{% endif %}"
                             {%- unless v.available %} disabled{% endunless %}>
                             <span class="tbm-cp__pack-name">{{ v.title }}</span>
-                            <span class="tbm-cp__pack-price">{% if v.available %}{{ v.price | money_without_trailing_zeros }}{% else %}Sold out{% endif %}</span>
+                            <span class="tbm-cp__pack-price">{% if v.available %}{% render 'tbm-money', cents: v.price %}{% else %}Sold out{% endif %}</span>
                           </button>
                         {%- endfor -%}
                       </div>
