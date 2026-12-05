@@ -204,9 +204,20 @@
                 assign ico_carts = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11h10.2L20 8H6.2"/><circle cx="9.5" cy="19" r="1.4"/><circle cx="16.5" cy="19" r="1.4"/></svg>'
                 assign ico_custom = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.6L20 9.5l-4 4 1 6-5-2.8L7 19.5l1-6-4-4 5.4-.9L12 3z"/></svg>'
               -%}
-              <div class="tbm-proof tbm-proof--{{ bs.mode }} tbm-proof--{{ bs.tone }}" data-tbm-proof
+              {%- capture pf_style -%}
+                --pf-h: {{ bs.height }}px; --pf-fs: {{ bs.text_size }}px; --pf-ns: {{ bs.num_size }}px;
+                {%- if bs.tone == 'custom' -%}
+                  --pf-bg: {{ bs.c_bg }}; --pf-ring: {{ bs.c_border }}; --pf-text: {{ bs.c_text }};
+                  --pf-num: {{ bs.c_num }}; --pf-ico-a: {{ bs.c_icon_bg }}; --pf-ico-b: {{ bs.c_icon_bg }};
+                  --pf-ico-fg: {{ bs.c_icon }}; --pf-ico-edge: {{ bs.c_icon_edge }};
+                {%- endif -%}
+                --pf-dot: {{ bs.c_dot }};
+              {%- endcapture -%}
+              <div class="tbm-proof tbm-proof--{{ bs.mode }} tbm-proof--{{ bs.tone }} tbm-proof--w-{{ bs.width }} tbm-proof--a-{{ bs.anim }}{% unless bs.icons %} tbm-proof--noicons{% endunless %}{% unless bs.live_dot %} tbm-proof--nodot{% endunless %}{% if bs.shadow %} tbm-proof--shadow{% endif %}" data-tbm-proof
                 data-pid="{{ product.id }}" data-round="{{ bs.round_to }}" data-plus="{{ bs.plus }}" data-vary="{{ bs.vary }}"
-                data-interval="{{ bs.interval }}" {{ block.shopify_attributes }}>
+                data-interval="{{ bs.interval }}" data-count="{{ bs.count_up }}" data-count-ms="{{ bs.count_ms }}" data-count-from="{{ bs.count_from }}"
+                data-hover-pause="{{ bs.hover_pause }}" data-order="{{ bs.order }}"
+                style="{{ pf_style | strip_newlines | strip }}" {{ block.shopify_attributes }}>
                 <div class="tbm-proof__track">
                   {%- if bs.today_on -%}
                     <p class="tbm-proof__item" data-kind="today" data-min="{{ bs.today_min }}" data-max="{{ bs.today_max }}">
@@ -814,49 +825,404 @@
       "name": "Sold today / social proof",
       "limit": 1,
       "settings": [
-        { "type": "paragraph", "content": "A small pill that rotates through the messages below. Numbers are worked out from the date (India time): the same for every shopper on a day, new each day, and the monthly count restarts on the 1st with a fresh total. Use [n] where the number goes." },
-        { "type": "select", "id": "mode", "label": "Layout", "default": "rotate", "options": [
-          { "value": "rotate", "label": "One at a time (rotating)" },
-          { "value": "stack", "label": "All at once (stacked)" }
-        ] },
-        { "type": "range", "id": "interval", "label": "Change message every", "min": 2, "max": 8, "step": 1, "unit": "s", "default": 3 },
-        { "type": "select", "id": "tone", "label": "Style", "default": "cream", "options": [
-          { "value": "cream", "label": "Cream" },
-          { "value": "white", "label": "White" },
-          { "value": "mint", "label": "Mint" }
-        ] },
-        { "type": "select", "id": "round_to", "label": "Round numbers down to", "default": "10", "options": [
-          { "value": "1", "label": "Exact (193)" },
-          { "value": "10", "label": "Tens (190)" },
-          { "value": "50", "label": "Fifties (150)" },
-          { "value": "100", "label": "Hundreds (100)" }
-        ] },
-        { "type": "checkbox", "id": "plus", "label": "Add \"+\" after the number", "default": true },
-        { "type": "checkbox", "id": "vary", "label": "Different numbers per product", "default": true, "info": "Each product gets its own level (about 75–125% of the numbers below), so pages don't all show the same count." },
-
-        { "type": "header", "content": "Sold today" },
-        { "type": "checkbox", "id": "today_on", "label": "Show", "default": true },
-        { "type": "text", "id": "today_text", "label": "Text", "default": "[n] sold today" },
-        { "type": "number", "id": "today_min", "label": "Lowest per day", "default": 120 },
-        { "type": "number", "id": "today_max", "label": "Highest per day", "default": 260, "info": "Each day picks a number between these two." },
-
-        { "type": "header", "content": "Bought this month" },
-        { "type": "checkbox", "id": "month_on", "label": "Show", "default": true },
-        { "type": "text", "id": "month_text", "label": "Text", "default": "[n] bought this month" },
-        { "type": "number", "id": "month_start", "label": "Count on the 1st", "default": 400, "info": "Varies ±15% from month to month." },
-        { "type": "number", "id": "month_min", "label": "Added per day (lowest)", "default": 250 },
-        { "type": "number", "id": "month_max", "label": "Added per day (highest)", "default": 420, "info": "Grows every day through the month, then restarts on the 1st." },
-
-        { "type": "header", "content": "In carts right now" },
-        { "type": "checkbox", "id": "carts_on", "label": "Show", "default": true },
-        { "type": "text", "id": "carts_text", "label": "Text", "default": "Currently in [n] carts" },
-        { "type": "number", "id": "carts_min", "label": "Lowest", "default": 180 },
-        { "type": "number", "id": "carts_max", "label": "Highest", "default": 520 },
-
-        { "type": "header", "content": "Your own messages" },
-        { "type": "text", "id": "custom_1", "label": "Message 1", "info": "Leave empty to hide. Example: Loved by 1,200+ dippers" },
-        { "type": "text", "id": "custom_2", "label": "Message 2" },
-        { "type": "text", "id": "custom_3", "label": "Message 3" }
+        {
+          "type": "paragraph",
+          "content": "A small pill that rotates through the messages below. Numbers are worked out from the date (India time): the same for every shopper on a day, new each day, and the monthly count restarts on the 1st with a fresh total. Use [n] where the number goes."
+        },
+        {
+          "type": "header",
+          "content": "Behaviour"
+        },
+        {
+          "type": "select",
+          "id": "mode",
+          "label": "Layout",
+          "default": "rotate",
+          "options": [
+            {
+              "value": "rotate",
+              "label": "One at a time (rotating)"
+            },
+            {
+              "value": "stack",
+              "label": "All at once (stacked)"
+            }
+          ]
+        },
+        {
+          "type": "range",
+          "id": "interval",
+          "label": "Change message every",
+          "min": 2,
+          "max": 8,
+          "step": 0.5,
+          "unit": "s",
+          "default": 3.5
+        },
+        {
+          "type": "select",
+          "id": "anim",
+          "label": "Change animation",
+          "default": "slide",
+          "options": [
+            {
+              "value": "slide",
+              "label": "Slide up"
+            },
+            {
+              "value": "fade",
+              "label": "Fade"
+            },
+            {
+              "value": "flip",
+              "label": "Flip"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "id": "order",
+          "label": "Message order",
+          "default": "fixed",
+          "options": [
+            {
+              "value": "fixed",
+              "label": "As listed"
+            },
+            {
+              "value": "shuffle",
+              "label": "Shuffle daily"
+            }
+          ]
+        },
+        {
+          "type": "checkbox",
+          "id": "hover_pause",
+          "label": "Pause while hovered",
+          "default": true
+        },
+        {
+          "type": "header",
+          "content": "Number counter"
+        },
+        {
+          "type": "checkbox",
+          "id": "count_up",
+          "label": "Count up animation",
+          "default": true
+        },
+        {
+          "type": "range",
+          "id": "count_ms",
+          "label": "Count duration",
+          "min": 300,
+          "max": 3000,
+          "step": 100,
+          "unit": "ms",
+          "default": 1100
+        },
+        {
+          "type": "range",
+          "id": "count_from",
+          "label": "Start counting from",
+          "min": 0,
+          "max": 95,
+          "step": 5,
+          "unit": "%",
+          "default": 65,
+          "info": "Percent of the final number the counter starts at."
+        },
+        {
+          "type": "select",
+          "id": "round_to",
+          "label": "Round numbers down to",
+          "default": "10",
+          "options": [
+            {
+              "value": "1",
+              "label": "Exact (193)"
+            },
+            {
+              "value": "10",
+              "label": "Tens (190)"
+            },
+            {
+              "value": "50",
+              "label": "Fifties (150)"
+            },
+            {
+              "value": "100",
+              "label": "Hundreds (100)"
+            }
+          ]
+        },
+        {
+          "type": "checkbox",
+          "id": "plus",
+          "label": "Add \"+\" after the number",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "vary",
+          "label": "Different numbers per product",
+          "default": true,
+          "info": "Each product gets its own level (about 75–125% of the numbers below)."
+        },
+        {
+          "type": "header",
+          "content": "Look"
+        },
+        {
+          "type": "select",
+          "id": "width",
+          "label": "Width",
+          "default": "fit",
+          "options": [
+            {
+              "value": "fit",
+              "label": "Fit the text"
+            },
+            {
+              "value": "full",
+              "label": "Full width"
+            }
+          ]
+        },
+        {
+          "type": "range",
+          "id": "height",
+          "label": "Height",
+          "min": 28,
+          "max": 56,
+          "step": 1,
+          "unit": "px",
+          "default": 38
+        },
+        {
+          "type": "range",
+          "id": "text_size",
+          "label": "Text size",
+          "min": 11,
+          "max": 18,
+          "step": 0.5,
+          "unit": "px",
+          "default": 13.5
+        },
+        {
+          "type": "range",
+          "id": "num_size",
+          "label": "Number size",
+          "min": 12,
+          "max": 26,
+          "step": 0.5,
+          "unit": "px",
+          "default": 16.5
+        },
+        {
+          "type": "checkbox",
+          "id": "icons",
+          "label": "Show icons",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "live_dot",
+          "label": "Live dot on \"sold today\" and \"in carts\"",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "shadow",
+          "label": "Soft shadow",
+          "default": true
+        },
+        {
+          "type": "select",
+          "id": "tone",
+          "label": "Colour style",
+          "default": "cream",
+          "options": [
+            {
+              "value": "cream",
+              "label": "Cream"
+            },
+            {
+              "value": "white",
+              "label": "White"
+            },
+            {
+              "value": "mint",
+              "label": "Mint"
+            },
+            {
+              "value": "custom",
+              "label": "Custom (colours below)"
+            }
+          ]
+        },
+        {
+          "type": "color",
+          "id": "c_bg",
+          "label": "Background",
+          "default": "#fffdf5",
+          "info": "Colours apply when Colour style is Custom."
+        },
+        {
+          "type": "color",
+          "id": "c_border",
+          "label": "Border",
+          "default": "#f0e2b3"
+        },
+        {
+          "type": "color",
+          "id": "c_text",
+          "label": "Text",
+          "default": "#5b5446"
+        },
+        {
+          "type": "color",
+          "id": "c_num",
+          "label": "Number",
+          "default": "#1f7a35"
+        },
+        {
+          "type": "color",
+          "id": "c_icon_bg",
+          "label": "Icon background",
+          "default": "#c8f169"
+        },
+        {
+          "type": "color",
+          "id": "c_icon",
+          "label": "Icon",
+          "default": "#12592a"
+        },
+        {
+          "type": "color",
+          "id": "c_icon_edge",
+          "label": "Icon 3D edge",
+          "default": "#84ad2f"
+        },
+        {
+          "type": "color",
+          "id": "c_dot",
+          "label": "Live dot",
+          "default": "#2fb24c"
+        },
+        {
+          "type": "header",
+          "content": "Sold today"
+        },
+        {
+          "type": "checkbox",
+          "id": "today_on",
+          "label": "Show",
+          "default": true
+        },
+        {
+          "type": "text",
+          "id": "today_text",
+          "label": "Text",
+          "default": "[n] sold today"
+        },
+        {
+          "type": "number",
+          "id": "today_min",
+          "label": "Lowest per day",
+          "default": 120
+        },
+        {
+          "type": "number",
+          "id": "today_max",
+          "label": "Highest per day",
+          "default": 260,
+          "info": "Each day picks a number between these two."
+        },
+        {
+          "type": "header",
+          "content": "Bought this month"
+        },
+        {
+          "type": "checkbox",
+          "id": "month_on",
+          "label": "Show",
+          "default": true
+        },
+        {
+          "type": "text",
+          "id": "month_text",
+          "label": "Text",
+          "default": "[n] bought this month"
+        },
+        {
+          "type": "number",
+          "id": "month_start",
+          "label": "Count on the 1st",
+          "default": 400,
+          "info": "Varies ±15% from month to month."
+        },
+        {
+          "type": "number",
+          "id": "month_min",
+          "label": "Added per day (lowest)",
+          "default": 250
+        },
+        {
+          "type": "number",
+          "id": "month_max",
+          "label": "Added per day (highest)",
+          "default": 420,
+          "info": "Grows every day through the month, then restarts on the 1st."
+        },
+        {
+          "type": "header",
+          "content": "In carts right now"
+        },
+        {
+          "type": "checkbox",
+          "id": "carts_on",
+          "label": "Show",
+          "default": true
+        },
+        {
+          "type": "text",
+          "id": "carts_text",
+          "label": "Text",
+          "default": "Currently in [n] carts"
+        },
+        {
+          "type": "number",
+          "id": "carts_min",
+          "label": "Lowest",
+          "default": 180
+        },
+        {
+          "type": "number",
+          "id": "carts_max",
+          "label": "Highest",
+          "default": 520
+        },
+        {
+          "type": "header",
+          "content": "Your own messages"
+        },
+        {
+          "type": "text",
+          "id": "custom_1",
+          "label": "Message 1",
+          "info": "Leave empty to hide. Example: Loved by 1,200+ dippers"
+        },
+        {
+          "type": "text",
+          "id": "custom_2",
+          "label": "Message 2"
+        },
+        {
+          "type": "text",
+          "id": "custom_3",
+          "label": "Message 3"
+        }
       ]
     },
     {

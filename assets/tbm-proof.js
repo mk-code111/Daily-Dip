@@ -46,6 +46,9 @@
     };
 
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const countOn = root.dataset.count !== 'false';
+    const countMs = Math.max(200, num(root.dataset.countMs, 1100));
+    const countFrom = Math.min(.95, Math.max(0, num(root.dataset.countFrom, 65) / 100));
     const nums = new Map();
     root.querySelectorAll('.tbm-proof__item').forEach((it) => {
       const v = value(it);
@@ -59,10 +62,10 @@
     // count up from ~65% to the number whenever a message comes into view
     const countUp = (it) => {
       const rec = nums.get(it);
-      if (!rec || reduce) return;
+      if (!rec || reduce || !countOn) return;
       const { el, n } = rec;
-      const from = Math.floor(n * 0.65);
-      const dur = 1100;
+      const from = Math.floor(n * countFrom);
+      const dur = countMs;
       const t0 = performance.now();
       cancelAnimationFrame(rec.raf);
       el.classList.add('is-counting');
@@ -78,6 +81,11 @@
 
     const items = [...root.querySelectorAll('.tbm-proof__item')];
     if (!items.length) { root.hidden = true; return; }
+    if (root.dataset.order === 'shuffle') {
+      // same order for everyone on a given day
+      items.sort((a, b) => hash(`${pid}|${day}|o|${a.dataset.kind}|${a.textContent}`) - hash(`${pid}|${day}|o|${b.dataset.kind}|${b.textContent}`));
+      items.forEach((it) => it.parentElement.appendChild(it));
+    }
     root.classList.add('is-ready');
     const track = root.querySelector('.tbm-proof__track');
     const rotate = root.classList.contains('tbm-proof--rotate') && items.length > 1;
@@ -99,7 +107,7 @@
     let k = 0;
     items[0].classList.add('is-on');
     fit(track, items[0]);
-    const ms = Math.max(2, num(root.dataset.interval, 3)) * 1000;
+    const ms = Math.max(2, num(root.dataset.interval, 3.5)) * 1000;
     let t = null;
     const tick = () => {
       const cur = items[k];
@@ -113,8 +121,10 @@
     const start = () => { firstShow(); if (!t) t = setInterval(tick, ms); };
     const stop = () => { clearInterval(t); t = null; };
     watch(root, start, stop);
-    root.addEventListener('mouseenter', stop);
-    root.addEventListener('mouseleave', () => { if (root.dataset.visible === '1') start(); });
+    if (root.dataset.hoverPause !== 'false') {
+      root.addEventListener('mouseenter', stop);
+      root.addEventListener('mouseleave', () => { if (root.dataset.visible === '1') start(); });
+    }
     window.addEventListener('resize', () => fit(track, items[k]), { passive: true });
   };
 
