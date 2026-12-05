@@ -173,29 +173,29 @@
 .tbm-pdp .tbm-tabs__panel { border: 0 !important; border-radius: 22px !important; box-shadow: var(--tbm-frame) !important; margin-top: 18px; padding: 18px 20px; }
 
 /* ---- AG Product Reviews widget (overrides the pasted app CSS) ---- */
-.AirReviews-Widget__V2.AirReviews-Widget__V2.AirReviews-Widget__V2 :is(.AirReviews-Blocks__SummaryInner, .AirReviews-Card) {
+.AirReviews-Widget__V2.AirReviews-Widget__V2.AirReviews-Widget__V2:not(#tbm-r) :is(.AirReviews-Blocks__SummaryInner, .AirReviews-Card) {
   border: 0 !important; box-shadow: var(--tbm-frame) !important;
 }
-.AirReviews-Widget__V2.AirReviews-Widget__V2.AirReviews-Widget__V2 :is(.AirReviews-Blocks--Rate, .AirReviews-Blocks--List) {
+.AirReviews-Widget__V2.AirReviews-Widget__V2.AirReviews-Widget__V2:not(#tbm-r) :is(.AirReviews-Blocks--Rate, .AirReviews-Blocks--List) {
   border: 0 !important; box-shadow: inset 0 0 0 1px rgba(70, 64, 40, .10) !important;
 }
-.AirReviews-Widget__V2.AirReviews-Widget__V2.AirReviews-Widget__V2 .AirReviews-Blocks--List { background: #faf8f2 !important; }
-.AirReviews-Widget__V2.AirReviews-Widget__V2.AirReviews-Widget__V2 .AirReviews-Blocks--Actions {
+.AirReviews-Widget__V2.AirReviews-Widget__V2.AirReviews-Widget__V2:not(#tbm-r) .AirReviews-Blocks--List { background: #faf8f2 !important; }
+.AirReviews-Widget__V2.AirReviews-Widget__V2.AirReviews-Widget__V2:not(#tbm-r) .AirReviews-Blocks--Actions {
   border: 0 !important; background: #fff !important; box-shadow: inset 0 0 0 1.5px rgba(31, 122, 53, .25) !important;
 }
-.AirReviews-Widget__V2.AirReviews-Widget__V2.AirReviews-Widget__V2 .AirReviews-Blocks-Process { border: 0 !important; background: #ece8dc !important; }
-.AirReviews-Widget__V2.AirReviews-Widget__V2.AirReviews-Widget__V2 .AirReviews-NoReview__Wrapper {
+.AirReviews-Widget__V2.AirReviews-Widget__V2.AirReviews-Widget__V2:not(#tbm-r) .AirReviews-Blocks-Process { border: 0 !important; background: #ece8dc !important; }
+.AirReviews-Widget__V2.AirReviews-Widget__V2.AirReviews-Widget__V2:not(#tbm-r) .AirReviews-NoReview__Wrapper {
   border: 0 !important; box-shadow: var(--tbm-frame) !important;
 }
-.AirReviews-Widget__V2.AirReviews-Widget__V2.AirReviews-Widget__V2 .AirReviews-NoReview__Content::before { border: 0 !important; box-shadow: 0 8px 14px -8px rgba(40, 35, 20, .45) !important; }
-.AirReviews-Widget__V2.AirReviews-Widget__V2.AirReviews-Widget__V2 :is([class*="AirReviews-Review"][class*="Item"], [class*="AirReviews-ReviewCard"]) {
+.AirReviews-Widget__V2.AirReviews-Widget__V2.AirReviews-Widget__V2:not(#tbm-r) .AirReviews-NoReview__Content::before { border: 0 !important; box-shadow: 0 8px 14px -8px rgba(40, 35, 20, .45) !important; }
+.AirReviews-Widget__V2.AirReviews-Widget__V2.AirReviews-Widget__V2:not(#tbm-r) :is([class*="AirReviews-Review"][class*="Item"], [class*="AirReviews-ReviewCard"]) {
   border: 0 !important; box-shadow: var(--tbm-frame) !important;
 }
-.AirReviews-Widget__V2.AirReviews-Widget__V2.AirReviews-Widget__V2 :is([class*="AirReviews-Review"][class*="Item"], [class*="AirReviews-ReviewCard"]):hover {
+.AirReviews-Widget__V2.AirReviews-Widget__V2.AirReviews-Widget__V2:not(#tbm-r) :is([class*="AirReviews-Review"][class*="Item"], [class*="AirReviews-ReviewCard"]):hover {
   transform: translateY(-3px); box-shadow: var(--tbm-frame-hover) !important;
 }
 /* review buttons: same 3D green as Add to cart */
-.AirReviews-Widget__V2.AirReviews-Widget__V2.AirReviews-Widget__V2 :is(button, .AirReviews-Button):is([class*="Write"], [class*="Primary"], [class*="primary"]),
+.AirReviews-Widget__V2.AirReviews-Widget__V2.AirReviews-Widget__V2:not(#tbm-r) :is(button, .AirReviews-Button):is([class*="Write"], [class*="Primary"], [class*="primary"]),
 .AirReviews-Modal .AirReviews-Button.AirReviews-Button--primary {
   border: 0 !important; border-radius: var(--tbm-btn-r) !important; color: #fff !important;
   background: linear-gradient(180deg, rgba(255, 255, 255, .16), rgba(255, 255, 255, 0) 46%), linear-gradient(180deg, #23893d, #1f7a35 60%, #1b6c2f) !important;
@@ -238,7 +238,7 @@
 s .tbm-cur, del .tbm-cur, .tbm-price__was .tbm-cur, .tbm-pack__mrp .tbm-cur { transform: translateY(-.12em); font-size: .8em; }
 
 /* Rating rows (5★…1★): soft pills to match the frame, with room for the label */
-.AirReviews-Widget__V2.AirReviews-Widget__V2.AirReviews-Widget__V2 .AirReviews-Blocks--ListItemButton {
+.AirReviews-Widget__V2.AirReviews-Widget__V2.AirReviews-Widget__V2:not(#tbm-r) .AirReviews-Blocks--ListItemButton {
   border: 0 !important;
   box-shadow: var(--tbm-frame-sm) !important;
   background: #fff !important;
@@ -250,96 +250,96 @@ s .tbm-cur, del .tbm-cur, .tbm-price__was .tbm-cur, .tbm-pack__mrp .tbm-cur { tr
    REVIEWS — Grid layout (AG Reviews → Display reviews → Review box → Grid)
    Summary card on the left (sticky), photo cards in a masonry grid on the right.
    ========================================================================== */
-.AirReviews-Widget__V2.AirReviews-Widget__V2.AirReviews-Widget__V2 .AirReviews-Blocks__LayoutGrid { gap: 22px !important; }
+.AirReviews-Widget__V2.AirReviews-Widget__V2.AirReviews-Widget__V2:not(#tbm-r) .AirReviews-Blocks__LayoutGrid { gap: 22px !important; }
 @media (min-width: 990px) {
-  .AirReviews-Widget__V2.AirReviews-Widget__V2.AirReviews-Widget__V2 .AirReviews-Blocks__LayoutGrid {
+  .AirReviews-Widget__V2.AirReviews-Widget__V2.AirReviews-Widget__V2:not(#tbm-r) .AirReviews-Blocks__LayoutGrid {
     display: grid !important;
     grid-template-columns: minmax(300px, 360px) minmax(0, 1fr) !important;
     align-items: start !important;
     gap: 28px !important;
   }
-  .AirReviews-Widget__V2.AirReviews-Widget__V2.AirReviews-Widget__V2 .AirReviews-Blocks__LayoutGrid > .AirReviews-Blocks__Summary {
+  .AirReviews-Widget__V2.AirReviews-Widget__V2.AirReviews-Widget__V2:not(#tbm-r) .AirReviews-Blocks__LayoutGrid > .AirReviews-Blocks__Summary {
     position: sticky; top: 110px; width: 100% !important; margin: 0 !important;
   }
-  .AirReviews-Widget__V2.AirReviews-Widget__V2.AirReviews-Widget__V2 .AirReviews-Blocks__LayoutGrid > .AirReviews-Blocks__List {
+  .AirReviews-Widget__V2.AirReviews-Widget__V2.AirReviews-Widget__V2:not(#tbm-r) .AirReviews-Blocks__LayoutGrid > .AirReviews-Blocks__List {
     width: 100% !important; min-width: 0; margin: 0 !important;
   }
 }
 
 /* masonry columns */
-.AirReviews-Widget__V2.AirReviews-Widget__V2.AirReviews-Widget__V2 .AirReviews-Blocks__LayoutGrid .AirReviews-Blocks__ListReview {
+.AirReviews-Widget__V2.AirReviews-Widget__V2.AirReviews-Widget__V2:not(#tbm-r) .AirReviews-Blocks__LayoutGrid .AirReviews-Blocks__ListReview {
   display: block !important; column-count: 3 !important; column-gap: 16px !important;
 }
 @media (max-width: 749px) {
-  .AirReviews-Widget__V2.AirReviews-Widget__V2.AirReviews-Widget__V2 .AirReviews-Blocks__LayoutGrid .AirReviews-Blocks__ListReview {
+  .AirReviews-Widget__V2.AirReviews-Widget__V2.AirReviews-Widget__V2:not(#tbm-r) .AirReviews-Blocks__LayoutGrid .AirReviews-Blocks__ListReview {
     column-count: 2 !important; column-gap: 10px !important;
   }
 }
-.AirReviews-Widget__V2.AirReviews-Widget__V2.AirReviews-Widget__V2 .AirReviews-Blocks__LayoutGrid .AirReviews-Blocks__ReviewDetails--Wrapper {
+.AirReviews-Widget__V2.AirReviews-Widget__V2.AirReviews-Widget__V2:not(#tbm-r) .AirReviews-Blocks__LayoutGrid .AirReviews-Blocks__ReviewDetails--Wrapper {
   break-inside: avoid; -webkit-column-break-inside: avoid; display: block !important;
   width: 100% !important; padding: 0 0 16px !important; margin: 0 !important;
 }
 @media (max-width: 749px) {
-  .AirReviews-Widget__V2.AirReviews-Widget__V2.AirReviews-Widget__V2 .AirReviews-Blocks__LayoutGrid .AirReviews-Blocks__ReviewDetails--Wrapper { padding-bottom: 10px !important; }
+  .AirReviews-Widget__V2.AirReviews-Widget__V2.AirReviews-Widget__V2:not(#tbm-r) .AirReviews-Blocks__LayoutGrid .AirReviews-Blocks__ReviewDetails--Wrapper { padding-bottom: 10px !important; }
 }
 
 /* the card */
-.AirReviews-Widget__V2.AirReviews-Widget__V2.AirReviews-Widget__V2 .AirReviews-Blocks__LayoutGrid .AirReviews-Blocks__ReviewDetails {
+.AirReviews-Widget__V2.AirReviews-Widget__V2.AirReviews-Widget__V2:not(#tbm-r) .AirReviews-Blocks__LayoutGrid .AirReviews-Blocks__ReviewDetails {
   display: flex !important; flex-direction: column !important;
   background: #fff !important; border: 0 !important; border-radius: 20px !important;
   box-shadow: var(--tbm-frame) !important; overflow: hidden; padding: 0 !important;
   transition: transform .2s ease, box-shadow .2s ease;
 }
-.AirReviews-Widget__V2.AirReviews-Widget__V2.AirReviews-Widget__V2 .AirReviews-Blocks__LayoutGrid .AirReviews-Blocks__ReviewDetails:hover {
+.AirReviews-Widget__V2.AirReviews-Widget__V2.AirReviews-Widget__V2:not(#tbm-r) .AirReviews-Blocks__LayoutGrid .AirReviews-Blocks__ReviewDetails:hover {
   transform: translateY(-3px); box-shadow: var(--tbm-frame-hover) !important;
 }
 
 /* photo on top, edge to edge */
-.AirReviews-Widget__V2.AirReviews-Widget__V2.AirReviews-Widget__V2 .AirReviews-Blocks__LayoutGrid .AirReviews-Blocks__Images {
+.AirReviews-Widget__V2.AirReviews-Widget__V2.AirReviews-Widget__V2:not(#tbm-r) .AirReviews-Blocks__LayoutGrid .AirReviews-Blocks__Images {
   margin: 0 !important; padding: 0 !important; border-radius: 0 !important; background: #f3efe2;
 }
-.AirReviews-Widget__V2.AirReviews-Widget__V2.AirReviews-Widget__V2 .AirReviews-Blocks__LayoutGrid .AirReviews-Blocks__Images img {
+.AirReviews-Widget__V2.AirReviews-Widget__V2.AirReviews-Widget__V2:not(#tbm-r) .AirReviews-Blocks__LayoutGrid .AirReviews-Blocks__Images img {
   display: block; width: 100% !important; height: auto !important; max-height: 360px;
   object-fit: cover; border: 0 !important; border-radius: 0 !important; margin: 0 !important;
 }
 
 /* text block: name, stars, review, date at the bottom */
-.AirReviews-Widget__V2.AirReviews-Widget__V2.AirReviews-Widget__V2 .AirReviews-Blocks__LayoutGrid .AirReviews-Blocks__Information {
+.AirReviews-Widget__V2.AirReviews-Widget__V2.AirReviews-Widget__V2:not(#tbm-r) .AirReviews-Blocks__LayoutGrid .AirReviews-Blocks__Information {
   position: relative; display: flex !important; flex-direction: column; gap: 6px;
   padding: 14px 16px 38px !important; margin: 0 !important; width: auto !important;
 }
-.AirReviews-Widget__V2.AirReviews-Widget__V2.AirReviews-Widget__V2 .AirReviews-Blocks__LayoutGrid .AirReviews-Blocks__ReviewDetails--Heading {
+.AirReviews-Widget__V2.AirReviews-Widget__V2.AirReviews-Widget__V2:not(#tbm-r) .AirReviews-Blocks__LayoutGrid .AirReviews-Blocks__ReviewDetails--Heading {
   display: flex !important; flex-direction: column !important; align-items: flex-start !important; gap: 4px !important; width: 100% !important;
 }
-.AirReviews-Widget__V2.AirReviews-Widget__V2.AirReviews-Widget__V2 .AirReviews-Blocks__LayoutGrid .AirReviews-Blocks__Avatar { display: none !important; }
-.AirReviews-Widget__V2.AirReviews-Widget__V2.AirReviews-Widget__V2 .AirReviews-Blocks__LayoutGrid .AirReviews-Blocks__AuthorName {
+.AirReviews-Widget__V2.AirReviews-Widget__V2.AirReviews-Widget__V2:not(#tbm-r) .AirReviews-Blocks__LayoutGrid .AirReviews-Blocks__Avatar { display: none !important; }
+.AirReviews-Widget__V2.AirReviews-Widget__V2.AirReviews-Widget__V2:not(#tbm-r) .AirReviews-Blocks__LayoutGrid .AirReviews-Blocks__AuthorName {
   font-family: "Fredoka", system-ui, sans-serif !important; font-weight: 600 !important; font-size: 17px !important; color: #1c1c1c !important;
 }
-.AirReviews-Widget__V2.AirReviews-Widget__V2.AirReviews-Widget__V2 .AirReviews-Blocks__LayoutGrid .AirReviews-Blocks__ReviewDetails--StarsBlock {
+.AirReviews-Widget__V2.AirReviews-Widget__V2.AirReviews-Widget__V2:not(#tbm-r) .AirReviews-Blocks__LayoutGrid .AirReviews-Blocks__ReviewDetails--StarsBlock {
   display: block !important; width: auto !important;
 }
-.AirReviews-Widget__V2.AirReviews-Widget__V2.AirReviews-Widget__V2 .AirReviews-Blocks__LayoutGrid .AirReviews-Blocks__Date {
+.AirReviews-Widget__V2.AirReviews-Widget__V2.AirReviews-Widget__V2:not(#tbm-r) .AirReviews-Blocks__LayoutGrid .AirReviews-Blocks__Date {
   position: absolute; left: 16px; bottom: 14px;
   font-size: 12px !important; font-weight: 500; color: #8a8576 !important; margin: 0 !important;
 }
-.AirReviews-Widget__V2.AirReviews-Widget__V2.AirReviews-Widget__V2 .AirReviews-Blocks__LayoutGrid .AirReviews-Blocks__Content {
+.AirReviews-Widget__V2.AirReviews-Widget__V2.AirReviews-Widget__V2:not(#tbm-r) .AirReviews-Blocks__LayoutGrid .AirReviews-Blocks__Content {
   margin: 2px 0 0 !important; font-size: 13.5px !important; line-height: 1.55 !important; color: #4a4a4a !important;
   display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 7; overflow: hidden;
 }
 /* verified badge as a small lime chip */
-.AirReviews-Widget__V2.AirReviews-Widget__V2.AirReviews-Widget__V2 .AirReviews-Blocks__LayoutGrid [class*="Verified"]:not(svg) {
+.AirReviews-Widget__V2.AirReviews-Widget__V2.AirReviews-Widget__V2:not(#tbm-r) .AirReviews-Blocks__LayoutGrid [class*="Verified"]:not(svg) {
   background: #e9f7d0; color: #1f7a35 !important; border-radius: 6px; padding: 1px 6px; font-size: 11px; font-weight: 600;
 }
 @media (max-width: 749px) {
-  .AirReviews-Widget__V2.AirReviews-Widget__V2.AirReviews-Widget__V2 .AirReviews-Blocks__LayoutGrid .AirReviews-Blocks__ReviewDetails { border-radius: 16px !important; }
-  .AirReviews-Widget__V2.AirReviews-Widget__V2.AirReviews-Widget__V2 .AirReviews-Blocks__LayoutGrid .AirReviews-Blocks__Information { padding: 10px 12px 32px !important; }
-  .AirReviews-Widget__V2.AirReviews-Widget__V2.AirReviews-Widget__V2 .AirReviews-Blocks__LayoutGrid .AirReviews-Blocks__AuthorName { font-size: 15px !important; }
-  .AirReviews-Widget__V2.AirReviews-Widget__V2.AirReviews-Widget__V2 .AirReviews-Blocks__LayoutGrid .AirReviews-Blocks__Content { font-size: 12.5px !important; -webkit-line-clamp: 6; }
-  .AirReviews-Widget__V2.AirReviews-Widget__V2.AirReviews-Widget__V2 .AirReviews-Blocks__LayoutGrid .AirReviews-Blocks__Date { left: 12px; bottom: 10px; font-size: 11px !important; }
+  .AirReviews-Widget__V2.AirReviews-Widget__V2.AirReviews-Widget__V2:not(#tbm-r) .AirReviews-Blocks__LayoutGrid .AirReviews-Blocks__ReviewDetails { border-radius: 16px !important; }
+  .AirReviews-Widget__V2.AirReviews-Widget__V2.AirReviews-Widget__V2:not(#tbm-r) .AirReviews-Blocks__LayoutGrid .AirReviews-Blocks__Information { padding: 10px 12px 32px !important; }
+  .AirReviews-Widget__V2.AirReviews-Widget__V2.AirReviews-Widget__V2:not(#tbm-r) .AirReviews-Blocks__LayoutGrid .AirReviews-Blocks__AuthorName { font-size: 15px !important; }
+  .AirReviews-Widget__V2.AirReviews-Widget__V2.AirReviews-Widget__V2:not(#tbm-r) .AirReviews-Blocks__LayoutGrid .AirReviews-Blocks__Content { font-size: 12.5px !important; -webkit-line-clamp: 6; }
+  .AirReviews-Widget__V2.AirReviews-Widget__V2.AirReviews-Widget__V2:not(#tbm-r) .AirReviews-Blocks__LayoutGrid .AirReviews-Blocks__Date { left: 12px; bottom: 10px; font-size: 11px !important; }
 }
 
 /* sort + per-page dropdowns above the grid */
-.AirReviews-Widget__V2.AirReviews-Widget__V2.AirReviews-Widget__V2 .AirReviews-Blocks__LayoutGrid .AirReviews-Select__Input {
+.AirReviews-Widget__V2.AirReviews-Widget__V2.AirReviews-Widget__V2:not(#tbm-r) .AirReviews-Blocks__LayoutGrid .AirReviews-Select__Input {
   border: 0 !important; border-radius: 12px !important; background: #fff !important; box-shadow: var(--tbm-frame-sm) !important;
 }
-.AirReviews-Widget__V2.AirReviews-Widget__V2.AirReviews-Widget__V2 .AirReviews-Blocks__LayoutGrid .AirReviews-Blocks__ListSort { margin-bottom: 14px !important; }
+.AirReviews-Widget__V2.AirReviews-Widget__V2.AirReviews-Widget__V2:not(#tbm-r) .AirReviews-Blocks__LayoutGrid .AirReviews-Blocks__ListSort { margin-bottom: 14px !important; }
