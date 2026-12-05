@@ -99,6 +99,33 @@
             "tab3_title": "",
             "tab3_content": ""
           }
+        },
+        "proof": {
+          "type": "proof",
+          "settings": {
+            "mode": "rotate",
+            "interval": 3,
+            "tone": "cream",
+            "round_to": "10",
+            "plus": true,
+            "vary": true,
+            "today_on": true,
+            "today_text": "[n] sold today",
+            "today_min": 120,
+            "today_max": 260,
+            "month_on": true,
+            "month_text": "[n] bought this month",
+            "month_start": 400,
+            "month_min": 250,
+            "month_max": 420,
+            "carts_on": true,
+            "carts_text": "Currently in [n] carts",
+            "carts_min": 180,
+            "carts_max": 520,
+            "custom_1": "",
+            "custom_2": "",
+            "custom_3": ""
+          }
         }
       },
       "block_order": [
@@ -106,6 +133,7 @@
         "ag_stars",
         "rating",
         "price",
+        "proof",
         "stock",
         "chips",
         "description",
