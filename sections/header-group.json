@@ -140,7 +140,7 @@
         "autoplay": 4,
         "speed": 45,
         "arrows": true,
-        "scallop": true,
+        "edge": "drip",
         "pattern": true,
         "c_bg": "#1f7a35",
         "c_text": "#ffffff",
