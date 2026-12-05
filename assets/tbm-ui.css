@@ -236,3 +236,12 @@
   font-family: "Poppins", system-ui, sans-serif; /* clean ₹ glyph */
 }
 s .tbm-cur, del .tbm-cur, .tbm-price__was .tbm-cur, .tbm-pack__mrp .tbm-cur { transform: translateY(-.12em); font-size: .8em; }
+
+/* Rating rows (5★…1★): soft pills to match the frame, with room for the label */
+.AirReviews-Widget__V2.AirReviews-Widget__V2.AirReviews-Widget__V2 .AirReviews-Blocks--ListItemButton {
+  border: 0 !important;
+  box-shadow: var(--tbm-frame-sm) !important;
+  background: #fff !important;
+  padding: 2px 12px !important;
+  border-radius: 99px !important;
+}
