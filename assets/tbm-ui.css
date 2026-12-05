@@ -98,7 +98,7 @@
 
 /* ---------- tones ---------- */
 /* yellow: Buy it now / secondary yellow */
-:is(.tbm-btn--alt, .tbm-cp__btn--yellow, #offcanvas-search .search-empty .btn, #offcanvas-wishlist .wishlist-empty .btn, #offcanvas-cart .cart-empty .btn) {
+:is(.tbm-btn--alt, .tbm-cp__btn--yellow, .tbm-br__timer.is-running .tbm-br__start, #offcanvas-search .search-empty .btn, #offcanvas-wishlist .wishlist-empty .btn, #offcanvas-cart .cart-empty .btn) {
   --tb-top: #ffde5c; --tb-mid: var(--tbm-yellow, #ffd23f); --tb-bot: #f4c21c;
   --tb-edge: var(--tbm-buy-depth, #c99700); --tb-fg: var(--tbm-ink, #1c1c1c); --tb-glow: rgba(201, 151, 0, .45);
   text-shadow: none !important;
