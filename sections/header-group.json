@@ -1,7 +1,68 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "type": "header",
   "name": "Header Group",
   "sections": {
+    "tbm_announcement": {
+      "type": "tbm-announcement",
+      "blocks": {
+        "message_GmNJLy": {
+          "type": "message",
+          "settings": {
+            "text": "&nbsp;No added sugar&nbsp;",
+            "icon": "none",
+            "code": "",
+            "link": "",
+            "link_label": "Shop now"
+          }
+        },
+        "message_N7xa74": {
+          "type": "message",
+          "settings": {
+            "text": "&nbsp;Zero caffeine&nbsp;",
+            "icon": "none",
+            "code": "",
+            "link": "",
+            "link_label": "Shop now"
+          }
+        },
+        "msg_1": {
+          "type": "message",
+          "settings": {
+            "text": "Free shipping on orders above ₹499",
+            "icon": "truck",
+            "code": "",
+            "link": "",
+            "link_label": "Shop now"
+          }
+        }
+      },
+      "block_order": [
+        "message_GmNJLy",
+        "message_N7xa74",
+        "msg_1"
+      ],
+      "settings": {
+        "mode": "marquee",
+        "autoplay": 4,
+        "speed": 45,
+        "arrows": true,
+        "edge": "stitch",
+        "pattern": true,
+        "c_bg": "#1f7a35",
+        "c_text": "#ffffff",
+        "c_icon": "#c8f169",
+        "c_chip": "#ffd23f"
+      }
+    },
     "announcement_bar_Ge9W3V": {
       "type": "announcement-bar",
       "blocks": {
@@ -23,6 +84,7 @@
         "slide_j46kwk",
         "slide_mwF4Tk"
       ],
+      "disabled": true,
       "settings": {
         "bg_color": "bg-primary",
         "bg_opacity": 100,
@@ -44,8 +106,30 @@
         "pb_mobile": 3,
         "pt_desktop": 3,
         "pb_desktop": 3
-      },
-      "disabled": true
+      }
+    },
+    "tbm_header": {
+      "type": "tbm-header",
+      "settings": {
+        "logo_width": 120,
+        "logo_width_mobile": 96,
+        "menu": "main-menu",
+        "show_search": true,
+        "show_account": true,
+        "show_wishlist": true,
+        "cart_icon": "cart",
+        "cta_label": "Shop",
+        "cta_link": "/collections/all",
+        "float_mode": "home",
+        "frost_over": true,
+        "scroll_mode": "smart",
+        "announcement_scroll": true,
+        "shrink_on_scroll": true,
+        "load_fonts": true,
+        "c_bar": "#ffffff",
+        "c_ring": "#ece7d8",
+        "c_text": "#3d3a33"
+      }
     },
     "navbar": {
       "type": "navbar",
@@ -53,10 +137,9 @@
         "37d4f863-aecd-4a86-87c1-a5887bf87140": {
           "type": "mobile",
           "settings": {
-            "logo": "shopify://shop_images/Logo.png",
             "logo_height": 50,
             "main_menu": "main-menu",
-            "collections_menu": "mobile-menu",
+            "collections_menu": "",
             "collections_menu_img_ratio": "ratio-1x1",
             "social_icons": true,
             "pt": 6,
@@ -66,7 +149,6 @@
         "069e870e-aed4-4929-bf73-c0daca8be18e": {
           "type": "desktop",
           "settings": {
-            "logo": "shopify://shop_images/Logo.png",
             "logo_height": 50,
             "main_menu": "main-menu",
             "megamenu_img_ratio": "ratio-3x4",
@@ -79,6 +161,7 @@
         "37d4f863-aecd-4a86-87c1-a5887bf87140",
         "069e870e-aed4-4929-bf73-c0daca8be18e"
       ],
+      "disabled": true,
       "settings": {
         "bg_color": "bg-white",
         "bg_opacity": 100,
@@ -91,61 +174,6 @@
         "border_opacity": 25,
         "shadow": "shadow-sm",
         "container_max_width": ""
-      },
-      "disabled": true
-    },
-    "tbm_header": {
-      "type": "tbm-header",
-      "settings": {
-        "logo": "shopify://shop_images/Logo.png",
-        "logo_width": 120,
-        "logo_width_mobile": 96,
-        "menu": "main-menu",
-        "show_search": true,
-        "show_account": true,
-        "show_wishlist": true,
-        "cart_icon": "cart",
-        "cta_label": "Shop",
-        "cta_link": "/collections/all",
-        "load_fonts": true,
-        "c_bar": "#ffffff",
-        "c_ring": "#ece7d8",
-        "c_text": "#3d3a33",
-        "float_mode": "home",
-        "frost_over": true,
-        "scroll_mode": "smart",
-        "announcement_scroll": true,
-        "shrink_on_scroll": true
-      }
-    },
-    "tbm_announcement": {
-      "type": "tbm-announcement",
-      "blocks": {
-        "msg_1": {
-          "type": "message",
-          "settings": {
-            "text": "Free shipping on orders above ₹499",
-            "icon": "truck",
-            "code": "",
-            "link": "",
-            "link_label": "Shop now"
-          }
-        }
-      },
-      "block_order": [
-        "msg_1"
-      ],
-      "settings": {
-        "mode": "rotate",
-        "autoplay": 4,
-        "speed": 45,
-        "arrows": true,
-        "edge": "drip",
-        "pattern": true,
-        "c_bg": "#1f7a35",
-        "c_text": "#ffffff",
-        "c_icon": "#c8f169",
-        "c_chip": "#ffd23f"
       }
     }
   },
