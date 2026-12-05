@@ -560,3 +560,22 @@ s .tbm-cur, del .tbm-cur, .tbm-price__was .tbm-cur, .tbm-pack__mrp .tbm-cur { tr
   .tbm-cg__sort-list { left: 0; right: 0; min-width: 0; transform-origin: top center; }
 }
 @media (prefers-reduced-motion: reduce) { .tbm-cg__sort-list { animation: none; } }
+
+/* ==========================================================================
+   PRICE BADGE — green box with a thin dark-green edge and a slim dark-green
+   3D offset (no black). Product page, product cards, search + wishlist drawers.
+   ========================================================================== */
+:root { --tbm-price-edge: #0f4d22; }
+.tbm-price__now:not(#tbm-r) {
+  border: 2px solid var(--tbm-price-edge) !important;
+  box-shadow: 3px 3px 0 var(--tbm-price-edge) !important;
+}
+.tbm-pc__now:not(#tbm-r) {
+  border: clamp(1.5px, .6cqi, 2px) solid var(--tbm-price-edge) !important;
+  box-shadow: clamp(2px, .8cqi, 3px) clamp(2px, .8cqi, 3px) 0 var(--tbm-price-edge) !important;
+}
+:is(#offcanvas-search, #offcanvas-wishlist) .product-card-price-final:not(#tbm-r) {
+  background: var(--tbm-green, #1f7a35) !important;
+  border: 1.5px solid var(--tbm-price-edge) !important;
+  box-shadow: 2px 2px 0 var(--tbm-price-edge) !important;
+}
