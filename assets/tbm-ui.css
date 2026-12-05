@@ -434,3 +434,12 @@ s .tbm-cur, del .tbm-cur, .tbm-price__was .tbm-cur, .tbm-pack__mrp .tbm-cur { tr
 
 /* search / collection page: sort control */
 .tbm-cg__sort { border-color: transparent !important; box-shadow: var(--tbm-frame-sm) !important; }
+
+/* product card heart (wishlist): white 3D icon, turns pink when saved */
+.tbm-pc__wish {
+  border-color: transparent !important;
+  background: linear-gradient(180deg, #ffffff, #ffffff 55%, #f3f0e6);
+  box-shadow: 0 3px 0 #d5cfbf, inset 0 0 0 1px rgba(28, 28, 28, .08), 0 8px 14px -8px rgba(70, 64, 40, .35) !important;
+}
+.tbm-pc__wish:hover, .tbm-pc__wish.active, .tbm-pc__wish[aria-pressed="true"] { background: linear-gradient(180deg, #fff1ef, #ffe3df); }
+.tbm-pc__wish:active { box-shadow: 0 1px 0 #d5cfbf !important; }
