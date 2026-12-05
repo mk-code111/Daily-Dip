@@ -21,7 +21,7 @@
   #offcanvas-search .predictive-search-results .btn:not(.btn-quick-view), #offcanvas-search #predictive-search > .btn,
   #offcanvas-search .search-empty .btn, #offcanvas-wishlist .wishlist-empty .btn, #offcanvas-cart .cart-empty .btn,
   :is(#offcanvas-search, #offcanvas-wishlist) .tbm-search-view,
-  .tbm-sr__chip, .tbm-nf__links a, .tbm-cg__chip, .tbm-ch__pill
+  .tbm-sr__chip, .tbm-nf__links a, .tbm-cg__chip, .tbm-ch__pill, .tbm-tst__tag
 ) {
   --tb-top: #23893d; --tb-mid: var(--tbm-green, #1f7a35); --tb-bot: #1b6c2f;
   --tb-edge: var(--tbm-atc-depth, #12592a); --tb-fg: #fff; --tb-glow: rgba(18, 89, 42, .5); --tb-ring: transparent;
@@ -37,7 +37,7 @@
   #offcanvas-search .predictive-search-results .btn:not(.btn-quick-view), #offcanvas-search #predictive-search > .btn,
   #offcanvas-search .search-empty .btn, #offcanvas-wishlist .wishlist-empty .btn, #offcanvas-cart .cart-empty .btn,
   :is(#offcanvas-search, #offcanvas-wishlist) .tbm-search-view,
-  .tbm-sr__chip, .tbm-nf__links a, .tbm-cg__chip, .tbm-ch__pill
+  .tbm-sr__chip, .tbm-nf__links a, .tbm-cg__chip, .tbm-ch__pill, .tbm-tst__tag
 ) {
   border-color: transparent !important;
   border-radius: var(--tbm-btn-r) !important;
@@ -63,7 +63,7 @@
     #offcanvas-search .predictive-search-results .btn:not(.btn-quick-view), #offcanvas-search #predictive-search > .btn,
     #offcanvas-search .search-empty .btn, #offcanvas-wishlist .wishlist-empty .btn, #offcanvas-cart .cart-empty .btn,
     :is(#offcanvas-search, #offcanvas-wishlist) .tbm-search-view,
-    .tbm-sr__chip, .tbm-nf__links a, .tbm-cg__chip, .tbm-ch__pill
+    .tbm-sr__chip, .tbm-nf__links a, .tbm-cg__chip, .tbm-ch__pill, .tbm-tst__tag
   ):not([disabled]):not([aria-disabled="true"]):hover {
     transform: translateY(-2px);
     filter: brightness(1.04) saturate(1.05);
@@ -84,7 +84,7 @@
   #offcanvas-search .predictive-search-results .btn:not(.btn-quick-view), #offcanvas-search #predictive-search > .btn,
   #offcanvas-search .search-empty .btn, #offcanvas-wishlist .wishlist-empty .btn, #offcanvas-cart .cart-empty .btn,
   :is(#offcanvas-search, #offcanvas-wishlist) .tbm-search-view,
-  .tbm-sr__chip, .tbm-nf__links a, .tbm-cg__chip, .tbm-ch__pill
+  .tbm-sr__chip, .tbm-nf__links a, .tbm-cg__chip, .tbm-ch__pill, .tbm-tst__tag
 ):not([disabled]):active {
   transform: translateY(calc(var(--tbm-btn-depth-px) - 1px));
   filter: none;
@@ -109,13 +109,13 @@
   --tb-edge: #84ad2f; --tb-fg: var(--tbm-ink, #1c1c1c); --tb-glow: rgba(132, 173, 47, .45);
 }
 /* white: quiet secondary buttons */
-:is(.tbm-hw__btn--alt, .tbm-view-cart, .tbm-cg__more-btn, .tbm-sr__chip:not(.is-active), .tbm-nf__links a, .tbm-cg__chip, .tbm-ch__pill:not(.is-active)) {
+:is(.tbm-hw__btn--alt, .tbm-view-cart, .tbm-cg__more-btn, .tbm-sr__chip:not(.is-active), .tbm-nf__links a, .tbm-cg__chip, .tbm-ch__pill:not(.is-active), .tbm-tst__tag) {
   --tb-top: #ffffff; --tb-mid: #ffffff; --tb-bot: #f3f0e6;
   --tb-edge: #d5cfbf; --tb-fg: var(--tbm-ink, #1c1c1c); --tb-glow: rgba(70, 64, 40, .28); --tb-ring: rgba(28, 28, 28, .10);
 }
 
 /* light buttons never use the white text-shadow from the ATC style */
-:is(.tbm-btn--alt, .tbm-cp__btn--yellow, .tbm-hw__btn--main, .tbm-ah__btn--main, .tbm-hw__btn--alt, .tbm-view-cart, .tbm-cg__more-btn, .tbm-search-view, .tbm-sr__chip, .tbm-nf__links a, .tbm-cg__chip, .tbm-ch__pill:not(.is-active), .search-empty .btn, .wishlist-empty .btn, .cart-empty .btn) { text-shadow: none !important; }
+:is(.tbm-btn--alt, .tbm-cp__btn--yellow, .tbm-hw__btn--main, .tbm-ah__btn--main, .tbm-hw__btn--alt, .tbm-view-cart, .tbm-cg__more-btn, .tbm-search-view, .tbm-sr__chip, .tbm-nf__links a, .tbm-cg__chip, .tbm-ch__pill:not(.is-active), .tbm-tst__tag, .search-empty .btn, .wishlist-empty .btn, .cart-empty .btn) { text-shadow: none !important; }
 
 /* round icon buttons (carousel arrows, card arrows) stay round but get the same 3D edge */
 :is(.tbm-car__arrow, .tbm-cs__arrow) {
@@ -372,7 +372,7 @@ s .tbm-cur, del .tbm-cur, .tbm-price__was .tbm-cur, .tbm-pack__mrp .tbm-cur { tr
    SMALL BUTTONS + ICON BUTTONS (search & wishlist drawers, cart, gallery, footer…)
    Same 3D recipe, scaled down: shallower edge, no black outline.
    ========================================================================== */
-:is(.tbm-sr__chip, .tbm-nf__links a, .tbm-cg__chip, .tbm-ch__pill, :is(#offcanvas-search, #offcanvas-wishlist) .tbm-search-view) {
+:is(.tbm-sr__chip, .tbm-nf__links a, .tbm-cg__chip, .tbm-ch__pill, .tbm-tst__tag, :is(#offcanvas-search, #offcanvas-wishlist) .tbm-search-view) {
   --tbm-btn-depth-px: 2px;
 }
 
@@ -380,7 +380,7 @@ s .tbm-cur, del .tbm-cur, .tbm-price__was .tbm-cur, .tbm-pack__mrp .tbm-cur { tr
 :is(
   :is(#offcanvas-search, #offcanvas-wishlist, #offcanvas-cart) .btn-close,
   #offcanvas-cart .btn-line-item-remove, #offcanvas-wishlist .wishlist-product-item-btn-remove,
-  .tbm-cp__remove, .tbm-ft__top, .tbm-gal__arrow, .tbm-cl__arrow, .tbm-sv__play-btn, .tbm-sv__story-btn
+  .tbm-cp__remove, .tbm-ft__top, .tbm-gal__arrow, .tbm-cl__arrow, .tbm-sv__play-btn, .tbm-sv__story-btn, .tbm-sv__sound
 ) {
   border-color: transparent !important;
   background: linear-gradient(180deg, #ffffff, #ffffff 55%, #f3f0e6) !important;
