@@ -175,6 +175,99 @@
 
   if (!customElements.get('tbm-collection')) customElements.define('tbm-collection', TbmCollection);
 
+
+  /* ---------- sort: branded dropdown over the native <select> (the select stays for forms + no-JS) ---------- */
+  const enhanceSort = (root = document) => {
+    root.querySelectorAll('.tbm-cg__sort').forEach((wrap) => {
+      if (wrap.dataset.enhanced) return;
+      const sel = wrap.querySelector('select');
+      if (!sel) return;
+      wrap.dataset.enhanced = '1';
+      wrap.classList.add('tbm-cg__sort--js');
+      const uid = `tbm-sort-${Math.random().toString(36).slice(2, 8)}`;
+
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'tbm-cg__sort-btn';
+      btn.setAttribute('aria-haspopup', 'listbox');
+      btn.setAttribute('aria-expanded', 'false');
+      btn.setAttribute('aria-controls', uid);
+      const lbl = wrap.querySelector('.tbm-cg__sort-lbl');
+      btn.setAttribute('aria-label', `${lbl ? lbl.textContent.trim() + ': ' : ''}${sel.selectedOptions[0]?.text || ''}`);
+      const val = document.createElement('span');
+      val.className = 'tbm-cg__sort-val';
+      btn.appendChild(val);
+
+      const list = document.createElement('ul');
+      list.className = 'tbm-cg__sort-list';
+      list.id = uid;
+      list.setAttribute('role', 'listbox');
+      list.hidden = true;
+      [...sel.options].forEach((o, i) => {
+        const li = document.createElement('li');
+        li.setAttribute('role', 'option');
+        li.id = `${uid}-${i}`;
+        li.dataset.value = o.value;
+        li.tabIndex = -1;
+        li.innerHTML = '<span></span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+        li.firstChild.textContent = o.text;
+        list.appendChild(li);
+      });
+
+      sel.tabIndex = -1;
+      sel.setAttribute('aria-hidden', 'true');
+      sel.after(btn);
+      wrap.appendChild(list);
+
+      const sync = () => {
+        val.textContent = sel.selectedOptions[0]?.text || '';
+        list.querySelectorAll('[role=option]').forEach((li) => li.setAttribute('aria-selected', String(li.dataset.value === sel.value)));
+      };
+      const items = () => [...list.querySelectorAll('[role=option]')];
+      const open = () => {
+        list.hidden = false;
+        btn.setAttribute('aria-expanded', 'true');
+        wrap.classList.add('is-open');
+        (list.querySelector('[aria-selected=true]') || items()[0])?.focus({ preventScroll: true });
+        document.addEventListener('pointerdown', outside, true);
+      };
+      const close = (focus = true) => {
+        list.hidden = true;
+        btn.setAttribute('aria-expanded', 'false');
+        wrap.classList.remove('is-open');
+        document.removeEventListener('pointerdown', outside, true);
+        if (focus) btn.focus({ preventScroll: true });
+      };
+      const outside = (e) => { if (!wrap.contains(e.target)) close(false); };
+      const choose = (li) => {
+        close();
+        if (li.dataset.value === sel.value) return;
+        sel.value = li.dataset.value;
+        sync();
+        sel.dispatchEvent(new Event('change', { bubbles: true }));
+      };
+
+      btn.addEventListener('click', (e) => { e.preventDefault(); list.hidden ? open() : close(); });
+      btn.addEventListener('keydown', (e) => { if (['ArrowDown', 'ArrowUp'].includes(e.key)) { e.preventDefault(); open(); } });
+      list.addEventListener('click', (e) => { e.preventDefault(); const li = e.target.closest('[role=option]'); if (li) choose(li); });
+      list.addEventListener('keydown', (e) => {
+        const all = items(); const i = all.indexOf(document.activeElement);
+        if (e.key === 'ArrowDown') { e.preventDefault(); all[Math.min(i + 1, all.length - 1)].focus(); }
+        else if (e.key === 'ArrowUp') { e.preventDefault(); all[Math.max(i - 1, 0)].focus(); }
+        else if (e.key === 'Home') { e.preventDefault(); all[0].focus(); }
+        else if (e.key === 'End') { e.preventDefault(); all[all.length - 1].focus(); }
+        else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (all[i]) choose(all[i]); }
+        else if (e.key === 'Escape' || e.key === 'Tab') { e.preventDefault(); close(); }
+      });
+      // clicks on the label must not open the hidden native select
+      wrap.addEventListener('click', (e) => { if (e.target === wrap || e.target === lbl) { e.preventDefault(); btn.click(); } });
+      sel.addEventListener('change', sync);
+      sync();
+    });
+  };
+  const runSort = () => enhanceSort();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', runSort); else runSort();
+  document.addEventListener('shopify:section:load', (e) => enhanceSort(e.target));
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initHero); else initHero();
   document.addEventListener('shopify:section:load', initHero);
 })();
