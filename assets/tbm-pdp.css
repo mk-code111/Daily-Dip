@@ -696,49 +696,84 @@
 
 /* ==========================================================================
    "Sold today" social-proof pill (block: proof) — script: assets/tbm-proof.js
+   Compact chip: icon bubble on the left, counting number, soft frame.
+   The pill hugs its text; the width glides between messages.
    ========================================================================== */
 .tbm-proof {
-  --pf-bg: #fffcf0; --pf-ring: rgba(201, 151, 0, .28); --pf-ico: #fff3c4;
-  margin: 2px 0 4px; visibility: hidden;
+  --pf-bg: #fffdf5; --pf-ring: rgba(201, 151, 0, .22);
+  --pf-ico-a: #d9f78a; --pf-ico-b: var(--tbm-lime, #c8f169); --pf-ico-edge: #84ad2f;
+  --pf-h: 38px;
+  margin: 0; visibility: hidden;
 }
 .tbm-proof.is-ready { visibility: visible; }
-.tbm-proof--white { --pf-bg: #fff; --pf-ring: rgba(70, 64, 40, .14); --pf-ico: var(--tbm-chip, #e9f7d0); }
-.tbm-proof--mint  { --pf-bg: color-mix(in srgb, var(--tbm-chip, #e9f7d0) 60%, #fff); --pf-ring: rgba(31, 122, 53, .22); --pf-ico: #fff; }
+.tbm-proof--white { --pf-bg: #fff; --pf-ring: rgba(70, 64, 40, .12); }
+.tbm-proof--mint  { --pf-bg: color-mix(in srgb, var(--tbm-chip, #e9f7d0) 55%, #fff); --pf-ring: rgba(31, 122, 53, .18);
+  --pf-ico-a: #fff; --pf-ico-b: #f4fbe6; --pf-ico-edge: rgba(31, 122, 53, .25); }
 
 .tbm-proof__track { position: relative; }
-.tbm-proof--rotate .tbm-proof__track { height: 46px; overflow: hidden; border-radius: var(--tbm-r-md, 12px); }
-.tbm-proof--stack .tbm-proof__track { display: grid; gap: 8px; }
+.tbm-proof--rotate .tbm-proof__track {
+  display: inline-block; vertical-align: top; height: var(--pf-h); max-width: 100%;
+  overflow: hidden; border-radius: var(--tbm-r-md, 12px);
+  background: var(--pf-bg);
+  box-shadow: inset 0 0 0 1.5px var(--pf-ring), 0 8px 16px -12px rgba(70, 64, 40, .5);
+  transition: width .45s cubic-bezier(.3, 1.1, .5, 1);
+}
+.tbm-proof--stack .tbm-proof__track { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
 
 .tbm-proof__item {
-  display: flex; align-items: center; justify-content: center; gap: 10px;
-  height: 46px; margin: 0; padding: 0 10px 0 16px;
+  display: inline-flex; align-items: center; gap: 9px;
+  height: var(--pf-h); margin: 0; padding: 0 14px 0 5px;
+  font: 500 13.5px/1 var(--tbm-font-body); color: #5b5446; white-space: nowrap;
+}
+.tbm-proof--stack .tbm-proof__item {
   background: var(--pf-bg); border-radius: var(--tbm-r-md, 12px);
-  box-shadow: inset 0 0 0 1.5px var(--pf-ring), 0 8px 18px -12px rgba(70, 64, 40, .45);
-  font: 500 15px/1.2 var(--tbm-font-body); color: #5b5446;
-  white-space: nowrap;
+  box-shadow: inset 0 0 0 1.5px var(--pf-ring), 0 8px 16px -12px rgba(70, 64, 40, .5);
 }
 .tbm-proof--rotate .tbm-proof__item {
-  position: absolute; inset: 0;
-  opacity: 0; transform: translateY(100%);
+  position: absolute; top: 0; left: 0;
+  opacity: 0; transform: translateY(70%);
   transition: transform .45s cubic-bezier(.3, 1.2, .5, 1), opacity .3s ease;
 }
 .tbm-proof--rotate .tbm-proof__item.is-on { opacity: 1; transform: none; }
-.tbm-proof--rotate .tbm-proof__item.is-out { opacity: 0; transform: translateY(-100%); }
+.tbm-proof--rotate .tbm-proof__item.is-out { opacity: 0; transform: translateY(-70%); }
+
+/* icon bubble (left) */
+.tbm-proof__ico {
+  order: -1; position: relative; flex: none;
+  display: grid; place-items: center; width: 28px; height: 28px; border-radius: 9px;
+  color: var(--tbm-green-d, #12592a);
+  background: linear-gradient(180deg, var(--pf-ico-a), var(--pf-ico-b));
+  box-shadow: 0 2px 0 var(--pf-ico-edge), inset 0 1px 0 rgba(255, 255, 255, .55);
+}
+.tbm-proof__ico svg { width: 14px; height: 14px; }
+/* "live" ping on today + carts */
+.tbm-proof__item:is([data-kind="today"], [data-kind="carts"]) .tbm-proof__ico::after {
+  content: ""; position: absolute; top: -3px; right: -3px; width: 8px; height: 8px; border-radius: 50%;
+  background: #2fb24c; box-shadow: 0 0 0 2px var(--pf-bg);
+  animation: tbm-proof-ping 1.8s ease-out infinite;
+}
+@keyframes tbm-proof-ping {
+  0% { box-shadow: 0 0 0 2px var(--pf-bg), 0 0 0 2px rgba(47, 178, 76, .55); }
+  70%, 100% { box-shadow: 0 0 0 2px var(--pf-bg), 0 0 0 8px rgba(47, 178, 76, 0); }
+}
 
 .tbm-proof__txt { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .tbm-proof__n {
-  font: 700 20px/1 var(--tbm-font-head); color: var(--tbm-green, #1f7a35);
-  letter-spacing: -.2px; margin-right: 1px;
+  display: inline-block; min-width: 1ch;
+  font: 700 16.5px/1 var(--tbm-font-head); color: var(--tbm-green, #1f7a35);
+  letter-spacing: -.1px; font-variant-numeric: tabular-nums;
 }
-.tbm-proof__n sup { font-size: .62em; top: -.6em; margin-left: 1px; color: var(--tbm-green, #1f7a35); }
-.tbm-proof__ico {
-  flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 9px;
-  background: var(--pf-ico); color: var(--tbm-green, #1f7a35);
-  box-shadow: inset 0 0 0 1px rgba(31, 122, 53, .12);
-}
+.tbm-proof__n sup { font-size: .6em; top: -.55em; margin-left: 1px; }
+.tbm-proof__n.is-counting { color: color-mix(in srgb, var(--tbm-green, #1f7a35) 80%, #2fb24c); }
+
 @media (max-width: 599px) {
-  .tbm-proof__item { font-size: 14px; height: 42px; }
-  .tbm-proof--rotate .tbm-proof__track { height: 42px; }
-  .tbm-proof__n { font-size: 18px; }
+  .tbm-proof { --pf-h: 34px; }
+  .tbm-proof__item { font-size: 12.5px; gap: 8px; padding-right: 12px; }
+  .tbm-proof__ico { width: 25px; height: 25px; border-radius: 8px; }
+  .tbm-proof__n { font-size: 15px; }
 }
-@media (prefers-reduced-motion: reduce) { .tbm-proof--rotate .tbm-proof__item { transition: opacity .2s ease; transform: none !important; } }
+@media (prefers-reduced-motion: reduce) {
+  .tbm-proof--rotate .tbm-proof__item { transition: opacity .2s ease; transform: none !important; }
+  .tbm-proof--rotate .tbm-proof__track { transition: none; }
+  .tbm-proof__ico::after { animation: none !important; }
+}
