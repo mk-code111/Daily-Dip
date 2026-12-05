@@ -144,6 +144,7 @@
           }
           this.querySelector('.tbm-cg__dfoot')?.replaceWith(fresh.querySelector('.tbm-cg__dfoot'));
         }
+        enhanceSort(this);
         if (push) history.pushState({}, '', url);
         this.querySelectorAll('.tbm-cg__item').forEach((li) => li.classList.add('is-new'));
         if (!this.isOpen()) {
