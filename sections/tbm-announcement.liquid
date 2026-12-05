@@ -19,7 +19,7 @@
 
 {%- assign count = section.blocks.size -%}
 <tbm-announce
-  class="tbm-ann tbm-ann--{{ section.settings.mode }}{% if section.settings.scallop %} tbm-ann--scallop{% endif %}{% if section.settings.pattern %} tbm-ann--pattern{% endif %}"
+  class="tbm-ann tbm-ann--{{ section.settings.mode }} tbm-ann--edge-{{ section.settings.edge | default: "scallop" }}{% if section.settings.pattern %} tbm-ann--pattern{% endif %}"
   data-mode="{{ section.settings.mode }}"
   data-interval="{{ section.settings.autoplay }}"
   data-speed="{{ section.settings.speed }}"
@@ -97,7 +97,15 @@
     { "type": "range", "id": "speed", "label": "Ticker speed", "min": 20, "max": 120, "step": 5, "unit": "px", "default": 45, "info": "Pixels per second. Scrolling ticker only." },
     { "type": "checkbox", "id": "arrows", "label": "Arrows on desktop", "default": true },
     { "type": "header", "content": "Style" },
-    { "type": "checkbox", "id": "scallop", "label": "Scalloped tea-bag edge", "default": true },
+    { "type": "select", "id": "edge", "label": "Bottom edge", "default": "drip",
+      "options": [
+        { "value": "drip", "label": "Tea drips" },
+        { "value": "wave", "label": "Soft wave" },
+        { "value": "stitch", "label": "Tea-bag stitch" },
+        { "value": "zigzag", "label": "Pinked tea-bag edge" },
+        { "value": "scallop", "label": "Scallops" },
+        { "value": "none", "label": "Straight" }
+      ] },
     { "type": "checkbox", "id": "pattern", "label": "Leaf pattern", "default": true },
     { "type": "color", "id": "c_bg", "label": "Background", "default": "#1f7a35" },
     { "type": "color", "id": "c_text", "label": "Text", "default": "#ffffff" },

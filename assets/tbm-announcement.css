@@ -19,12 +19,46 @@
   background-size: 120px 40px;
 }
 
-/* scalloped tea-bag edge hanging under the bar */
-.tbm-ann--scallop::after {
-  content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 6px;
+/* ---------- bottom edge (section setting "Bottom edge") ---------- */
+.tbm-ann[class*="tbm-ann--edge-"]::after {
+  content: ""; position: absolute; left: 0; right: 0; top: 100%;
+  background: var(--tbm-ann-bg, #1f7a35); pointer-events: none;
+  -webkit-mask-repeat: repeat-x; mask-repeat: repeat-x;
+}
+.tbm-ann--edge-none::after, .tbm-ann--edge-stitch::after { content: none; }
+/* scallops */
+.tbm-ann--edge-scallop::after {
+  height: 6px; -webkit-mask: none; mask: none;
   background: radial-gradient(circle at 7px 0, var(--tbm-ann-bg, #1f7a35) 6px, transparent 6.5px) 0 0 / 14px 6px repeat-x;
+}
+/* soft wave */
+.tbm-ann--edge-wave::after {
+  height: 9px;
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='9' viewBox='0 0 48 9'%3E%3Cpath d='M0 0h48v2c-6 0-6 6-12 6S30 2 24 2s-6 6-12 6S6 2 0 2z'/%3E%3C/svg%3E");
+          mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='9' viewBox='0 0 48 9'%3E%3Cpath d='M0 0h48v2c-6 0-6 6-12 6S30 2 24 2s-6 6-12 6S6 2 0 2z'/%3E%3C/svg%3E");
+  -webkit-mask-size: 48px 9px; mask-size: 48px 9px;
+}
+/* tea drips: uneven rounded drops, like tea running off the bar */
+.tbm-ann--edge-drip::after {
+  height: 14px;
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='14' viewBox='0 0 220 14'%3E%3Cpath d='M0 0h220v2H0z'/%3E%3Cpath d='M20 1c2 0 3 2 3 4v4a3.5 3.5 0 0 1-7 0V5c0-2 1-4 4-4zM66 1c2 0 3 2 3 3v1a3 3 0 0 1-6 0V4c0-1 1-3 3-3zM104 1c3 0 5 3 5 5v3a5 5 0 0 1-10 0V6c0-2 2-5 5-5zM150 1c2 0 3 2 3 4a3 3 0 0 1-6 0c0-2 1-4 3-4zM190 1c2 0 4 2 4 4v2a4 4 0 0 1-8 0V5c0-2 2-4 4-4z'/%3E%3C/svg%3E");
+          mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='14' viewBox='0 0 220 14'%3E%3Cpath d='M0 0h220v2H0z'/%3E%3Cpath d='M20 1c2 0 3 2 3 4v4a3.5 3.5 0 0 1-7 0V5c0-2 1-4 4-4zM66 1c2 0 3 2 3 3v1a3 3 0 0 1-6 0V4c0-1 1-3 3-3zM104 1c3 0 5 3 5 5v3a5 5 0 0 1-10 0V6c0-2 2-5 5-5zM150 1c2 0 3 2 3 4a3 3 0 0 1-6 0c0-2 1-4 3-4zM190 1c2 0 4 2 4 4v2a4 4 0 0 1-8 0V5c0-2 2-4 4-4z'/%3E%3C/svg%3E");
+  -webkit-mask-size: 220px 14px; mask-size: 220px 14px;
+}
+/* pinked tea-bag paper edge */
+.tbm-ann--edge-zigzag::after {
+  height: 6px;
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='6' viewBox='0 0 12 6'%3E%3Cpath d='M0 0h12L6 6z'/%3E%3C/svg%3E");
+          mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='6' viewBox='0 0 12 6'%3E%3Cpath d='M0 0h12L6 6z'/%3E%3C/svg%3E");
+  -webkit-mask-size: 12px 6px; mask-size: 12px 6px;
+}
+/* tea-bag stitch: straight bar with a lime stitched seam near the bottom */
+.tbm-ann--edge-stitch::before {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 3px; height: 0;
+  border-top: 2px dashed color-mix(in srgb, var(--tbm-ann-ico, #c8f169) 70%, transparent);
   pointer-events: none;
 }
+.tbm-ann--edge-stitch { box-shadow: 0 4px 10px -6px rgba(15, 77, 34, .45); }
 
 .tbm-ann__inner {
   display: flex; align-items: center; gap: 8px;
