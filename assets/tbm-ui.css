@@ -443,3 +443,16 @@ s .tbm-cur, del .tbm-cur, .tbm-price__was .tbm-cur, .tbm-pack__mrp .tbm-cur { tr
 }
 .tbm-pc__wish:hover, .tbm-pc__wish.active, .tbm-pc__wish[aria-pressed="true"] { background: linear-gradient(180deg, #fff1ef, #ffe3df); }
 .tbm-pc__wish:active { box-shadow: 0 1px 0 #d5cfbf !important; }
+
+/* pack pickers in the cart page + cart drawer: same as the product page pack tiles */
+:is(.tbm-cp__pack, .tbm-vpill) {
+  border-color: transparent !important;
+  background: #fff !important;
+  box-shadow: 0 2px 0 #d5cfbf, inset 0 0 0 1px rgba(28, 28, 28, .10), 0 6px 12px -8px rgba(70, 64, 40, .35) !important;
+}
+:is(.tbm-cp__pack, .tbm-vpill):hover:not(:disabled) { background: linear-gradient(180deg, #f2fbdc, var(--tbm-chip, #e9f7d0)) !important; }
+:is(.tbm-cp__pack, .tbm-vpill)[aria-checked="true"] {
+  background: linear-gradient(180deg, #d9f78a, var(--tbm-lime, #c8f169) 60%, #b6e04e) !important;
+  box-shadow: 0 2px 0 #84ad2f, inset 0 1px 0 rgba(255, 255, 255, .4), 0 6px 12px -8px rgba(132, 173, 47, .5) !important;
+}
+:is(.tbm-cp__pack, .tbm-vpill):disabled { box-shadow: inset 0 0 0 1px rgba(28, 28, 28, .12) !important; background: #f6f4ee !important; }
