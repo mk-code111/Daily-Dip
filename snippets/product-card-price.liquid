@@ -16,17 +16,17 @@
         <span class="visually-hidden">
           {{ 'product.regular_price' | t }} 
         </span>
-        {{ product.compare_at_price | money_without_trailing_zeros }}
+        {% render 'tbm-money', cents: product.compare_at_price %}
       </s>
       <span class="product-card-price-final product-price-final-sale">
         <span class="visually-hidden">
           {{ 'product.sale_price' | t }} 
         </span>
-        {{ product.price | money_without_trailing_zeros }}
+        {% render 'tbm-money', cents: product.price %}
       </span>
     {% else %}
       <span class="product-card-price-final">
-        {{ product.price | money_without_trailing_zeros }}
+        {% render 'tbm-money', cents: product.price %}
       </span>
     {% endif %}
   {% else %}
