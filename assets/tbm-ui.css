@@ -1,0 +1,238 @@
+/* ==========================================================================
+   TBM UI — buttons + soft frames. Buttons: one look for every text button on the site, matching the
+   product page "Add to cart": gradient body, no black border, a coloured 3D
+   edge underneath, a soft glow, lift on hover, press on click, same radius.
+   Tones keep each button's role:  green = main action, yellow = buy now,
+   lime = hero/bright, white = secondary.
+   Loaded once, after all other TBM styles (snippets/styles-scripts.liquid).
+   ========================================================================== */
+:root {
+  --tbm-btn-r: 16px;
+  --tbm-btn-depth-px: 4px;
+}
+
+/* ---------- default tone (green) — zero specificity so the tones below always win ---------- */
+:where(
+  .tbm-btn, .tbm-cp__btn, .tbm-cp__checkout, .tbm-cg__more-btn, .tbm-cg__empty-btn,
+  .tbm-ct__submit, .tbm-ft__submit, .tbm-pw__btn, .tbm-sr__go, .tbm-as__btn,
+  .tbm-hw__btn, .tbm-ah__btn--main, .tbm-view-cart, .tbm-rw__gift-btn,
+  #offcanvas-cart .btn-checkout, #offcanvas-cart .btn-atc
+) {
+  --tb-top: #23893d; --tb-mid: var(--tbm-green, #1f7a35); --tb-bot: #1b6c2f;
+  --tb-edge: var(--tbm-atc-depth, #12592a); --tb-fg: #fff; --tb-glow: rgba(18, 89, 42, .5); --tb-ring: transparent;
+}
+
+/* ---------- shared construction ---------- */
+:is(
+  .tbm-btn, .tbm-cp__btn, .tbm-cp__checkout, .tbm-cg__more-btn, .tbm-cg__empty-btn,
+  .tbm-ct__submit, .tbm-ft__submit, .tbm-pw__btn, .tbm-sr__go, .tbm-as__btn,
+  .tbm-hw__btn, .tbm-ah__btn--main, .tbm-view-cart, .tbm-rw__gift-btn,
+  #offcanvas-cart .btn-checkout, #offcanvas-cart .btn-atc
+) {
+  border-color: transparent !important;
+  border-radius: var(--tbm-btn-r) !important;
+  color: var(--tb-fg) !important;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, .16) 0%, rgba(255, 255, 255, 0) 46%),
+    linear-gradient(180deg, var(--tb-top) 0%, var(--tb-mid) 60%, var(--tb-bot) 100%) !important;
+  background-clip: border-box !important; background-origin: border-box !important; background-repeat: no-repeat !important;
+  box-shadow:
+    0 var(--tbm-btn-depth-px) 0 var(--tb-edge),
+    inset 0 1px 0 rgba(255, 255, 255, .28),
+    inset 0 0 0 1.5px var(--tb-ring),
+    0 9px 16px -9px var(--tb-glow) !important;
+  transition: transform .14s ease, box-shadow .14s ease, filter .2s ease !important;
+}
+@media (hover: hover) {
+  :is(
+    .tbm-btn, .tbm-cp__btn, .tbm-cp__checkout, .tbm-cg__more-btn, .tbm-cg__empty-btn,
+    .tbm-ct__submit, .tbm-ft__submit, .tbm-pw__btn, .tbm-sr__go, .tbm-as__btn,
+    .tbm-hw__btn, .tbm-ah__btn--main, .tbm-view-cart, .tbm-rw__gift-btn,
+    #offcanvas-cart .btn-checkout, #offcanvas-cart .btn-atc
+  ):not([disabled]):not([aria-disabled="true"]):hover {
+    transform: translateY(-2px);
+    filter: brightness(1.04) saturate(1.05);
+    color: var(--tb-fg) !important;
+    box-shadow:
+      0 calc(var(--tbm-btn-depth-px) + 2px) 0 var(--tb-edge),
+      inset 0 1px 0 rgba(255, 255, 255, .32),
+      inset 0 0 0 1.5px var(--tb-ring),
+      0 13px 20px -10px var(--tb-glow) !important;
+  }
+}
+:is(
+  .tbm-btn, .tbm-cp__btn, .tbm-cp__checkout, .tbm-cg__more-btn, .tbm-cg__empty-btn,
+  .tbm-ct__submit, .tbm-ft__submit, .tbm-pw__btn, .tbm-sr__go, .tbm-as__btn,
+  .tbm-hw__btn, .tbm-ah__btn--main, .tbm-view-cart, .tbm-rw__gift-btn,
+  #offcanvas-cart .btn-checkout, #offcanvas-cart .btn-atc
+):not([disabled]):active {
+  transform: translateY(calc(var(--tbm-btn-depth-px) - 1px));
+  filter: none;
+  transition-duration: .05s !important;
+  box-shadow: 0 1px 0 var(--tb-edge), inset 0 2px 4px rgba(0, 0, 0, .16), inset 0 0 0 1.5px var(--tb-ring) !important;
+}
+:is(.tbm-btn, .tbm-cp__btn, .tbm-ct__submit, .tbm-pw__btn, .tbm-cg__more-btn)[disabled][disabled] {
+  --tb-top: #b3b3b3; --tb-mid: #a3a3a3; --tb-bot: #959595; --tb-edge: #767676; --tb-glow: transparent; --tb-fg: #fff;
+  filter: none; cursor: not-allowed;
+}
+
+/* ---------- tones ---------- */
+/* yellow: Buy it now / secondary yellow */
+:is(.tbm-btn--alt, .tbm-cp__btn--yellow) {
+  --tb-top: #ffde5c; --tb-mid: var(--tbm-yellow, #ffd23f); --tb-bot: #f4c21c;
+  --tb-edge: var(--tbm-buy-depth, #c99700); --tb-fg: var(--tbm-ink, #1c1c1c); --tb-glow: rgba(201, 151, 0, .45);
+  text-shadow: none !important;
+}
+/* lime: bright hero buttons */
+:is(.tbm-hw__btn--main, .tbm-ah__btn--main) {
+  --tb-top: #d9f78a; --tb-mid: var(--tbm-lime, #c8f169); --tb-bot: #b6e04e;
+  --tb-edge: #84ad2f; --tb-fg: var(--tbm-ink, #1c1c1c); --tb-glow: rgba(132, 173, 47, .45);
+}
+/* white: quiet secondary buttons */
+:is(.tbm-hw__btn--alt, .tbm-view-cart, .tbm-cg__more-btn) {
+  --tb-top: #ffffff; --tb-mid: #ffffff; --tb-bot: #f3f0e6;
+  --tb-edge: #d5cfbf; --tb-fg: var(--tbm-ink, #1c1c1c); --tb-glow: rgba(70, 64, 40, .28); --tb-ring: rgba(28, 28, 28, .10);
+}
+
+/* light buttons never use the white text-shadow from the ATC style */
+:is(.tbm-btn--alt, .tbm-cp__btn--yellow, .tbm-hw__btn--main, .tbm-ah__btn--main, .tbm-hw__btn--alt, .tbm-view-cart, .tbm-cg__more-btn) { text-shadow: none !important; }
+
+/* round icon buttons (carousel arrows, card arrows) stay round but get the same 3D edge */
+:is(.tbm-car__arrow, .tbm-cs__arrow) {
+  border-color: transparent !important;
+  background: linear-gradient(180deg, #23893d, var(--tbm-green, #1f7a35) 60%, #1b6c2f) !important;
+  color: #fff !important;
+  box-shadow: 0 3px 0 var(--tbm-atc-depth, #12592a), inset 0 1px 0 rgba(255, 255, 255, .28), 0 8px 14px -8px rgba(18, 89, 42, .5) !important;
+}
+.tbm-car__arrow:hover { transform: translateY(calc(-50% - 2px)) !important; filter: brightness(1.05); }
+.tbm-car__arrow:active { transform: translateY(calc(-50% + 2px)) !important; box-shadow: 0 1px 0 var(--tbm-atc-depth, #12592a) !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.tbm-btn, .tbm-cp__btn, .tbm-hw__btn, .tbm-ct__submit, .tbm-ft__submit, .tbm-pw__btn, .tbm-sr__go, .tbm-as__btn):hover { transform: none; }
+}
+
+/* ==========================================================================
+   SOFT FRAME — the product-card border effect, shared
+   No black border: a faint tinted ring around a white card, a white inner
+   highlight and a soft drop shadow (same recipe as .tbm-pc in tbm-cards.css).
+   Used by: collection showcase cards, moments feature strip, trust icons
+   (Shadow = "Soft frame"), product info tabs, review widget.
+   ========================================================================== */
+:root {
+  --tbm-frame:
+    inset 0 0 0 1px rgba(255, 255, 255, .75),
+    0 0 0 1px rgba(70, 64, 40, .07),
+    0 0 0 7px rgba(70, 64, 40, .055),
+    0 18px 34px -20px rgba(70, 64, 40, .38);
+  --tbm-frame-hover:
+    inset 0 0 0 1px rgba(255, 255, 255, .75),
+    0 0 0 1px rgba(70, 64, 40, .08),
+    0 0 0 7px rgba(70, 64, 40, .07),
+    0 24px 40px -20px rgba(70, 64, 40, .45);
+  --tbm-frame-sm: 0 0 0 1px rgba(70, 64, 40, .08), 0 6px 14px -8px rgba(70, 64, 40, .35);
+}
+
+/* ---- collection showcase cards ---- */
+.tbm-cs .tbm-cs__tile { border: 0 !important; box-shadow: var(--tbm-frame) !important; }
+.tbm-cs .tbm-cs__tile:hover { box-shadow: var(--tbm-frame-hover) !important; }
+.tbm-cs--carousel .tbm-cs__media { border-bottom: 0 !important; }
+.tbm-cs .tbm-cs__tag { border: 0 !important; box-shadow: var(--tbm-frame-sm); }
+.tbm-cs .tbm-cs__count { border: 0 !important; box-shadow: inset 0 0 0 1px rgba(31, 122, 53, .25); }
+.tbm-cs .tbm-cs__pack img { border: 0 !important; box-shadow: 0 0 0 3px #fff, 0 10px 18px -8px rgba(40, 35, 20, .45) !important; }
+.tbm-cs .tbm-car__viewport { padding-top: 12px; margin-top: -12px; padding-bottom: 30px; margin-bottom: -30px; }
+.tbm-cs .tbm-car__track { padding-left: 7px; padding-right: 7px; }
+
+/* ---- moments feature strip (100% Natural …) ---- */
+.tbm-mo .tbm-mo__features { border: 0 !important; box-shadow: var(--tbm-frame) !important; }
+.tbm-mo .tbm-mo__ficon { border: 0 !important; box-shadow: inset 0 0 0 1.5px rgba(31, 122, 53, .22), 0 6px 12px -6px rgba(31, 122, 53, .45) !important; }
+
+/* ---- trust icons: Shadow = "Soft frame" ---- */
+.tbm-tr--shadow-frame .tbm-tr__card,
+.tbm-tr--strip.tbm-tr--shadow-frame .tbm-tr__list { border: 0 !important; box-shadow: var(--tbm-frame) !important; }
+.tbm-tr--shadow-frame .tbm-tr__card:hover { transform: translateY(-3px); box-shadow: var(--tbm-frame-hover) !important; }
+.tbm-tr--shadow-frame .tbm-tr__seal { border: 0 !important; box-shadow: inset 0 0 0 1.5px rgba(28, 28, 28, .10), 0 8px 14px -8px rgba(40, 35, 20, .45) !important; }
+.tbm-tr--strip.tbm-tr--shadow-frame .tbm-tr__item { box-shadow: none !important; }
+.tbm-tr--strip.tbm-tr--shadow-frame .tbm-tr__item + .tbm-tr__item { border-left: 1.5px dashed rgba(31, 122, 53, .25) !important; }
+@media (max-width: 749px) {
+  .tbm-tr--strip.tbm-tr--shadow-frame.tbm-tr--swipe .tbm-tr__list { border: 0 !important; }
+}
+
+/* ---- product info tabs (Nutritional info / Ingredients) ---- */
+.tbm-pdp .tbm-tabs__list { gap: 12px; }
+.tbm-pdp .tbm-tab {
+  border: 0 !important; border-radius: var(--tbm-btn-r) !important; background: #fff;
+  box-shadow: inset 0 0 0 1.5px rgba(28, 28, 28, .12), 0 3px 0 #d5cfbf, 0 8px 14px -10px rgba(70, 64, 40, .4) !important;
+  transform: none;
+}
+.tbm-pdp .tbm-tab:hover { transform: translateY(-1px); }
+.tbm-pdp .tbm-tab[aria-selected="true"] {
+  background: linear-gradient(180deg, #ffde5c, var(--tbm-yellow, #ffd23f) 60%, #f4c21c) !important;
+  box-shadow: 0 3px 0 #c99700, inset 0 1px 0 rgba(255, 255, 255, .35), 0 8px 14px -8px rgba(201, 151, 0, .45) !important;
+  transform: none;
+}
+.tbm-pdp .tbm-tabs__panel { border: 0 !important; border-radius: 22px !important; box-shadow: var(--tbm-frame) !important; margin-top: 18px; padding: 18px 20px; }
+
+/* ---- AG Product Reviews widget (overrides the pasted app CSS) ---- */
+.AirReviews-Widget__V2.AirReviews-Widget__V2.AirReviews-Widget__V2 :is(.AirReviews-Blocks__SummaryInner, .AirReviews-Card) {
+  border: 0 !important; box-shadow: var(--tbm-frame) !important;
+}
+.AirReviews-Widget__V2.AirReviews-Widget__V2.AirReviews-Widget__V2 :is(.AirReviews-Blocks--Rate, .AirReviews-Blocks--List) {
+  border: 0 !important; box-shadow: inset 0 0 0 1px rgba(70, 64, 40, .10) !important;
+}
+.AirReviews-Widget__V2.AirReviews-Widget__V2.AirReviews-Widget__V2 .AirReviews-Blocks--List { background: #faf8f2 !important; }
+.AirReviews-Widget__V2.AirReviews-Widget__V2.AirReviews-Widget__V2 .AirReviews-Blocks--Actions {
+  border: 0 !important; background: #fff !important; box-shadow: inset 0 0 0 1.5px rgba(31, 122, 53, .25) !important;
+}
+.AirReviews-Widget__V2.AirReviews-Widget__V2.AirReviews-Widget__V2 .AirReviews-Blocks-Process { border: 0 !important; background: #ece8dc !important; }
+.AirReviews-Widget__V2.AirReviews-Widget__V2.AirReviews-Widget__V2 .AirReviews-NoReview__Wrapper {
+  border: 0 !important; box-shadow: var(--tbm-frame) !important;
+}
+.AirReviews-Widget__V2.AirReviews-Widget__V2.AirReviews-Widget__V2 .AirReviews-NoReview__Content::before { border: 0 !important; box-shadow: 0 8px 14px -8px rgba(40, 35, 20, .45) !important; }
+.AirReviews-Widget__V2.AirReviews-Widget__V2.AirReviews-Widget__V2 :is([class*="AirReviews-Review"][class*="Item"], [class*="AirReviews-ReviewCard"]) {
+  border: 0 !important; box-shadow: var(--tbm-frame) !important;
+}
+.AirReviews-Widget__V2.AirReviews-Widget__V2.AirReviews-Widget__V2 :is([class*="AirReviews-Review"][class*="Item"], [class*="AirReviews-ReviewCard"]):hover {
+  transform: translateY(-3px); box-shadow: var(--tbm-frame-hover) !important;
+}
+/* review buttons: same 3D green as Add to cart */
+.AirReviews-Widget__V2.AirReviews-Widget__V2.AirReviews-Widget__V2 :is(button, .AirReviews-Button):is([class*="Write"], [class*="Primary"], [class*="primary"]),
+.AirReviews-Modal .AirReviews-Button.AirReviews-Button--primary {
+  border: 0 !important; border-radius: var(--tbm-btn-r) !important; color: #fff !important;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .16), rgba(255, 255, 255, 0) 46%), linear-gradient(180deg, #23893d, #1f7a35 60%, #1b6c2f) !important;
+  box-shadow: 0 4px 0 #12592a, inset 0 1px 0 rgba(255, 255, 255, .28), 0 9px 16px -9px rgba(18, 89, 42, .5) !important;
+}
+
+/* ==========================================================================
+   PACK OPTIONS — badges + price pills without black borders
+   ========================================================================== */
+.tbm-pdp .tbm-pack__badge,
+.tbm-pc .tbm-pc__badge {
+  border: 0 !important;
+  border-radius: 8px !important;
+  background: linear-gradient(180deg, #ffe06a, var(--tbm-yellow, #ffd23f) 60%, #f6c624) !important;
+  box-shadow: 0 2px 0 #c99700, 0 6px 10px -6px rgba(201, 151, 0, .6) !important;
+  padding: 3px 9px !important;
+  letter-spacing: .3px;
+}
+.tbm-pc .tbm-pc__badge { padding: .3em .6em !important; border-radius: 6px !important; }
+@media (max-width: 420px) { .tbm-pdp .tbm-pack__badge { padding: 2px 7px !important; } }
+/* price inside each pack: a mini Add-to-cart style pill */
+.tbm-pdp .tbm-pack__pr {
+  border: 0 !important; border-radius: 10px !important; color: #fff;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .16), rgba(255, 255, 255, 0) 46%), linear-gradient(180deg, #23893d, var(--tbm-green, #1f7a35) 60%, #1b6c2f) !important;
+  box-shadow: 0 2px 0 var(--tbm-atc-depth, #12592a), inset 0 1px 0 rgba(255, 255, 255, .25) !important;
+  padding: 3px 11px !important;
+}
+.tbm-pdp .tbm-pack__media { border: 0 !important; box-shadow: inset 0 0 0 1px rgba(70, 64, 40, .12), 0 6px 12px -8px rgba(40, 35, 20, .4); }
+
+/* ==========================================================================
+   PRICES — small rupee symbol before the number (Zepto style)
+   ========================================================================== */
+.tbm-cur {
+  display: inline-block;
+  font-size: .68em; font-weight: 600; line-height: 1;
+  margin-right: .06em;
+  transform: translateY(-.28em);
+  font-family: "Poppins", system-ui, sans-serif; /* clean ₹ glyph */
+}
+s .tbm-cur, del .tbm-cur, .tbm-price__was .tbm-cur, .tbm-pack__mrp .tbm-cur { transform: translateY(-.12em); font-size: .8em; }

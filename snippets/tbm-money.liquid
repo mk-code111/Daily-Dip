@@ -1,0 +1,11 @@
+{%- comment -%}
+  Price with a small ₹ symbol (Zepto style): <span class="tbm-cur">₹</span>299
+  Usage: {% render 'tbm-money', cents: variant.price %}
+  Strips the store's "Rs." / "₹" prefix from money_without_trailing_zeros so the
+  symbol can be styled on its own (.tbm-cur in assets/tbm-ui.css).
+{%- endcomment -%}
+{%- liquid
+  assign m = cents | money_without_trailing_zeros | strip
+  assign m = m | remove_first: 'Rs.' | remove_first: 'Rs' | remove_first: '₹' | remove_first: 'INR' | strip
+-%}
+<span class="tbm-cur">₹</span>{{ m }}

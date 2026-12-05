@@ -1,5 +1,12 @@
 /* TBM PDP — DailyDip product page. Self-contained (no theme JS dependency). */
 (() => {
+  // "Rs. 299" -> <span class="tbm-cur">₹</span>299 (small rupee symbol, see tbm-ui.css)
+  const tbmMoney = window.tbmMoney || (window.tbmMoney = (s) => {
+    const t = String(s || '').replace(/^\s*(Rs\.?|INR|₹)\s*/i, '').trim();
+    if (!t) return '';
+    const esc = t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    return '<span class="tbm-cur">₹</span>' + esc;
+  });
   if (window.TbmCart) return;
 
   const root = (window.Shopify && Shopify.routes && Shopify.routes.root) || '/';
@@ -147,9 +154,9 @@
       if (!v) return;
       if (this.idInput) this.idInput.value = v.id;
 
-      this.querySelectorAll('[data-tbm-price]').forEach((el) => (el.textContent = v.price));
+      this.querySelectorAll('[data-tbm-price]').forEach((el) => (el.innerHTML = tbmMoney(v.price)));
       const cmp = this.querySelector('[data-tbm-compare]');
-      if (cmp) { cmp.textContent = v.compare; cmp.hidden = !v.compare; }
+      if (cmp) { cmp.innerHTML = tbmMoney(v.compare); cmp.hidden = !v.compare; }
       const save = this.querySelector('[data-tbm-save]');
       if (save) { save.textContent = v.save; save.hidden = !v.save; }
       const sv = this.querySelector('[data-tbm-sticky-variant]');

@@ -338,3 +338,6 @@
 }
 .tbm-pc__pack[aria-checked="true"] .tbm-pc__pprice { color: var(--tbm-green); }
 @media (prefers-reduced-motion: reduce) { .tbm-pc__pack[aria-checked="true"] { transform: none; } }
+
+/* phones: arrows can be switched off per section (swipe + dots instead) */
+@media (max-width: 767px) { .tbm-car--m-noarrows .tbm-car__arrow { display: none !important; } }

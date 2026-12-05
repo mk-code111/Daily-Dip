@@ -53,10 +53,12 @@
 
     {%- if count > 0 -%}
       <tbm-carousel
-        class="tbm-car"
+        class="tbm-car{% unless section.settings.m_arrows %} tbm-car--m-noarrows{% endunless %}"
         data-loop="{{ section.settings.loop }}"
         data-autoplay="{{ section.settings.autoplay }}"
         data-speed="{{ section.settings.speed | times: 1000 }}"
+        data-loop-mobile="{{ section.settings.m_loop }}"
+        data-autoplay-mobile="{{ section.settings.m_autoplay }}"
         role="region"
         aria-roledescription="carousel"
         aria-label="{{ section.settings.heading | default: 'Products' | escape }}"
@@ -131,6 +133,10 @@
     { "type": "range", "id": "speed", "label": "Auto-scroll every", "min": 2, "max": 10, "step": 1, "unit": "s", "default": 4 },
     { "type": "checkbox", "id": "show_arrows", "label": "Show arrows", "default": true },
     { "type": "checkbox", "id": "show_dots", "label": "Show dots", "default": true },
+    { "type": "header", "content": "Phone" },
+    { "type": "checkbox", "id": "m_arrows", "label": "Arrows on phones", "default": false, "info": "Off: shoppers swipe, the dots show where they are." },
+    { "type": "checkbox", "id": "m_autoplay", "label": "Auto-scroll on phones", "default": true, "info": "Pauses while the shopper touches it." },
+    { "type": "checkbox", "id": "m_loop", "label": "Loop forever on phones", "default": true },
     { "type": "header", "content": "Card" },
     {
       "type": "select", "id": "ratio", "label": "Image shape", "default": "1",

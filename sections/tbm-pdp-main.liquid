@@ -179,9 +179,9 @@
 
             {%- when 'price' -%}
               <div class="tbm-price" {{ block.shopify_attributes }}>
-                <span class="tbm-price__now" data-tbm-price>{{ current.price | money_without_trailing_zeros }}</span>
+                <span class="tbm-price__now" data-tbm-price>{% render 'tbm-money', cents: current.price %}</span>
                 <s class="tbm-price__mrp" data-tbm-compare {% unless current.compare_at_price > current.price %}hidden{% endunless %}>
-                  {%- if current.compare_at_price > current.price -%}{{ current.compare_at_price | money_without_trailing_zeros }}{%- endif -%}
+                  {%- if current.compare_at_price > current.price -%}{% render 'tbm-money', cents: current.compare_at_price %}{%- endif -%}
                 </s>
                 {%- liquid
                   assign save_now = ''
@@ -272,13 +272,13 @@
                           {%- if v.metafields.custom.subtitle != blank -%}
                             <span class="tbm-pack__sub">{{ v.metafields.custom.subtitle }}</span>
                           {%- endif -%}
-                          <span class="tbm-pack__pr">{{ v.price | money_without_trailing_zeros }}</span>
+                          <span class="tbm-pack__pr">{% render 'tbm-money', cents: v.price %}</span>
                           <span class="tbm-pack__mrp">
-                            {%- if v.compare_at_price > v.price -%}{{ block.settings.mrp_label }} {{ v.compare_at_price | money_without_trailing_zeros }}{%- endif -%}
+                            {%- if v.compare_at_price > v.price -%}{{ block.settings.mrp_label }} {% render 'tbm-money', cents: v.compare_at_price %}{%- endif -%}
                           </span>
                           {%- assign servings = v.metafields.custom.servings.value | plus: 0 -%}
                           {%- if block.settings.show_per_serving and servings > 0 -%}
-                            <span class="tbm-pack__per">{{ v.price | divided_by: servings | money_without_trailing_zeros }} / {{ block.settings.serving_label }}</span>
+                            <span class="tbm-pack__per">{% assign per_cup = v.price | divided_by: servings %}{% render 'tbm-money', cents: per_cup %} / {{ block.settings.serving_label }}</span>
                           {%- endif -%}
                           {%- unless v.available -%}<span class="tbm-pack__per">Sold out</span>{%- endunless -%}
                         </span>
@@ -419,7 +419,7 @@
       {%- endif -%}
       <div class="tbm-sticky__info">
         <div class="tbm-sticky__name">{{ product.title }}</div>
-        <div class="tbm-sticky__price"><span data-tbm-sticky-variant>{% unless product.has_only_default_variant %}{{ current.title }}{% endunless %}</span><span data-tbm-price>{{ current.price | money_without_trailing_zeros }}</span></div>
+        <div class="tbm-sticky__price"><span data-tbm-sticky-variant>{% unless product.has_only_default_variant %}{{ current.title }}{% endunless %}</span><span data-tbm-price>{% render 'tbm-money', cents: current.price %}</span></div>
       </div>
       <div class="tbm-sticky__btns">
         {%- unless sticky_btns == 'buy' -%}

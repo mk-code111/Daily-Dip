@@ -1,5 +1,12 @@
 /* TBM product cards + carousel. Needs window.TbmCart from tbm-pdp.js (loaded first). */
 (() => {
+  // "Rs. 299" -> <span class="tbm-cur">₹</span>299 (small rupee symbol, see tbm-ui.css)
+  const tbmMoney = window.tbmMoney || (window.tbmMoney = (s) => {
+    const t = String(s || '').replace(/^\s*(Rs\.?|INR|₹)\s*/i, '').trim();
+    if (!t) return '';
+    const esc = t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    return '<span class="tbm-cur">₹</span>' + esc;
+  });
   if (customElements.get('tbm-carousel')) return;
 
   const reduceMotion = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -56,9 +63,9 @@
       this.querySelectorAll('[data-tbm-pc-variant]').forEach((b) => b.setAttribute('aria-checked', String(b === pack)));
       const d = pack.dataset;
       const price = this.querySelector('[data-tbm-pc-price]');
-      if (price) price.textContent = d.price;
+      if (price) price.innerHTML = tbmMoney(d.price);
       const was = this.querySelector('[data-tbm-pc-compare]');
-      if (was) { was.textContent = d.compare || ''; was.hidden = !d.compare; }
+      if (was) { was.innerHTML = tbmMoney(d.compare); was.hidden = !d.compare; }
       const off = this.querySelector('[data-tbm-pc-off]');
       if (off) { off.textContent = '-' + d.off + '%'; off.hidden = !(Number(d.off) > 0); }
       const btn = this.querySelector('[data-tbm-pc-add]');
@@ -107,8 +114,16 @@
       this.real = [...this.track.children];
       this.n = this.real.length;
       this.index = 0;
-      this.wantLoop = this.dataset.loop === 'true';
-      this.autoplay = this.dataset.autoplay === 'true' && !reduceMotion;
+      // phone-only overrides: data-loop-mobile / data-autoplay-mobile
+      this.mql = window.matchMedia('(max-width: 767px)');
+      this.readModes = () => {
+        const m = this.mql.matches;
+        this.wantLoop = this.dataset.loop === 'true' || (m && this.dataset.loopMobile === 'true');
+        this.autoplay = (this.dataset.autoplay === 'true' || (m && this.dataset.autoplayMobile === 'true')) && !reduceMotion;
+      };
+      this.readModes();
+      this._mq = () => { this.readModes(); this.build(); };
+      this.mql.addEventListener?.('change', this._mq);
       this.speed = Math.max(1500, Number(this.dataset.speed) || 4000);
       this.pause = new Set();
 
@@ -122,6 +137,7 @@
       });
 
       // pause autoplay while the shopper is interacting or can't see it
+      this.addEventListener('touchstart', () => this.bump(), { passive: true });
       this.addEventListener('mouseenter', () => this.hold('hover'));
       this.addEventListener('mouseleave', () => this.release('hover'));
       this.addEventListener('focusin', () => this.hold('focus'));
@@ -148,6 +164,7 @@
     disconnectedCallback() {
       clearTimeout(this.timer);
       this.ro?.disconnect();
+      this.mql?.removeEventListener?.('change', this._mq);
       this.io?.disconnect();
       document.removeEventListener('visibilitychange', this._vis);
     }

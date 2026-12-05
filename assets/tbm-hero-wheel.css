@@ -175,3 +175,6 @@
 @media (prefers-reduced-motion: reduce) {
   .tbm-hw__wheel, .tbm-hw__ring, .tbm-hw__leaf, .tbm-hw__steam path { animation: none; }
 }
+
+/* hub badge turned off: drop the room that was reserved under the arc for it */
+.tbm-hw--nohub .tbm-hw__stage { --extra: calc(var(--edge-h, 0px) + 6px); }

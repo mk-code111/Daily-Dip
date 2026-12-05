@@ -57,6 +57,7 @@
   </div>
 
   {{ 'tbm-cart.css' | asset_url | stylesheet_tag }}
+  {{ 'tbm-ui.css' | asset_url | stylesheet_tag }}
   <script src="{{ 'tbm-cart.js' | asset_url }}" defer></script>
   {% liquid
     render 'offcanvas-cart'

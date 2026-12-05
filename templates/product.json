@@ -136,7 +136,7 @@
         "c_red": "#ff5a4d",
         "c_chip": "#e9f7d0",
         "c_atc_depth": "#12592a",
-        "c_buy_depth": "#1c1c1c",
+        "c_buy_depth": "#c99700",
         "c_mute": "#6b6557",
         "load_fonts": true,
         "pt": 16,

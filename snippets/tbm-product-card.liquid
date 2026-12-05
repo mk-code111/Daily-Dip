@@ -102,9 +102,9 @@
     <a class="tbm-pc__title" href="{{ p.url }}" title="{{ p.title | escape }}">{{ p.title }}</a>
 
     <div class="tbm-pc__price">
-      <span class="tbm-pc__now" data-tbm-pc-price>{{ current.price | money_without_trailing_zeros }}</span>
+      <span class="tbm-pc__now" data-tbm-pc-price>{% render 'tbm-money', cents: current.price %}</span>
       <s class="tbm-pc__was" data-tbm-pc-compare{% unless current.compare_at_price > current.price %} hidden{% endunless %}>
-        {{- current.compare_at_price | money_without_trailing_zeros -}}
+        {%- render 'tbm-money', cents: current.compare_at_price -%}
       </s>
     </div>
 
@@ -141,9 +141,9 @@
           >
             {%- if v_badge != blank -%}<span class="tbm-pc__badge">{{ v_badge }}</span>{%- endif -%}
             <span class="tbm-pc__pname">{{ v.title }}</span>
-            <span class="tbm-pc__pprice">{{ v.price | money_without_trailing_zeros }}</span>
+            <span class="tbm-pc__pprice">{% render 'tbm-money', cents: v.price %}</span>
             {%- if v.compare_at_price > v.price -%}
-              <s class="tbm-pc__pwas">{{ v.compare_at_price | money_without_trailing_zeros }}</s>
+              <s class="tbm-pc__pwas">{% render 'tbm-money', cents: v.compare_at_price %}</s>
             {%- endif -%}
           </button>
         {%- endfor -%}
