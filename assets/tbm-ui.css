@@ -16,7 +16,7 @@
   .tbm-btn, .tbm-cp__btn, .tbm-cp__checkout, .tbm-cg__more-btn, .tbm-cg__empty-btn,
   .tbm-ct__submit, .tbm-ft__submit, .tbm-pw__btn, .tbm-sr__go, .tbm-as__btn,
   .tbm-hw__btn, .tbm-ah__btn--main, .tbm-view-cart, .tbm-rw__gift-btn,
-  #offcanvas-cart .btn-checkout, #offcanvas-cart .btn-atc,
+  #offcanvas-cart .btn-checkout, #offcanvas-cart .btn-atc, .tbm-ah__btn--ghost,
   .tbm-cg__filter-btn, .tbm-tst__btn, .tbm-ct__faq-btn, .tbm-nf__search button, .tbm-cp__code button, .tbm-br__start,
   #offcanvas-search .predictive-search-results .btn:not(.btn-quick-view), #offcanvas-search #predictive-search > .btn,
   #offcanvas-search .search-empty .btn, #offcanvas-wishlist .wishlist-empty .btn, #offcanvas-cart .cart-empty .btn,
@@ -32,7 +32,7 @@
   .tbm-btn, .tbm-cp__btn, .tbm-cp__checkout, .tbm-cg__more-btn, .tbm-cg__empty-btn,
   .tbm-ct__submit, .tbm-ft__submit, .tbm-pw__btn, .tbm-sr__go, .tbm-as__btn,
   .tbm-hw__btn, .tbm-ah__btn--main, .tbm-view-cart, .tbm-rw__gift-btn,
-  #offcanvas-cart .btn-checkout, #offcanvas-cart .btn-atc,
+  #offcanvas-cart .btn-checkout, #offcanvas-cart .btn-atc, .tbm-ah__btn--ghost,
   .tbm-cg__filter-btn, .tbm-tst__btn, .tbm-ct__faq-btn, .tbm-nf__search button, .tbm-cp__code button, .tbm-br__start,
   #offcanvas-search .predictive-search-results .btn:not(.btn-quick-view), #offcanvas-search #predictive-search > .btn,
   #offcanvas-search .search-empty .btn, #offcanvas-wishlist .wishlist-empty .btn, #offcanvas-cart .cart-empty .btn,
@@ -40,7 +40,7 @@
   .tbm-sr__chip, .tbm-nf__links a, .tbm-cg__chip, .tbm-ch__pill, .tbm-tst__tag
 ) {
   border-color: transparent !important;
-  border-radius: var(--tbm-btn-r) !important;
+  border-radius: var(--tb-r, var(--tbm-btn-r)) !important;
   color: var(--tb-fg) !important;
   background:
     linear-gradient(180deg, rgba(255, 255, 255, .16) 0%, rgba(255, 255, 255, 0) 46%),
@@ -58,7 +58,7 @@
     .tbm-btn, .tbm-cp__btn, .tbm-cp__checkout, .tbm-cg__more-btn, .tbm-cg__empty-btn,
     .tbm-ct__submit, .tbm-ft__submit, .tbm-pw__btn, .tbm-sr__go, .tbm-as__btn,
     .tbm-hw__btn, .tbm-ah__btn--main, .tbm-view-cart, .tbm-rw__gift-btn,
-    #offcanvas-cart .btn-checkout, #offcanvas-cart .btn-atc,
+    #offcanvas-cart .btn-checkout, #offcanvas-cart .btn-atc, .tbm-ah__btn--ghost,
     .tbm-cg__filter-btn, .tbm-tst__btn, .tbm-ct__faq-btn, .tbm-nf__search button, .tbm-cp__code button, .tbm-br__start,
     #offcanvas-search .predictive-search-results .btn:not(.btn-quick-view), #offcanvas-search #predictive-search > .btn,
     #offcanvas-search .search-empty .btn, #offcanvas-wishlist .wishlist-empty .btn, #offcanvas-cart .cart-empty .btn,
@@ -79,7 +79,7 @@
   .tbm-btn, .tbm-cp__btn, .tbm-cp__checkout, .tbm-cg__more-btn, .tbm-cg__empty-btn,
   .tbm-ct__submit, .tbm-ft__submit, .tbm-pw__btn, .tbm-sr__go, .tbm-as__btn,
   .tbm-hw__btn, .tbm-ah__btn--main, .tbm-view-cart, .tbm-rw__gift-btn,
-  #offcanvas-cart .btn-checkout, #offcanvas-cart .btn-atc,
+  #offcanvas-cart .btn-checkout, #offcanvas-cart .btn-atc, .tbm-ah__btn--ghost,
   .tbm-cg__filter-btn, .tbm-tst__btn, .tbm-ct__faq-btn, .tbm-nf__search button, .tbm-cp__code button, .tbm-br__start,
   #offcanvas-search .predictive-search-results .btn:not(.btn-quick-view), #offcanvas-search #predictive-search > .btn,
   #offcanvas-search .search-empty .btn, #offcanvas-wishlist .wishlist-empty .btn, #offcanvas-cart .cart-empty .btn,
@@ -109,13 +109,13 @@
   --tb-edge: #84ad2f; --tb-fg: var(--tbm-ink, #1c1c1c); --tb-glow: rgba(132, 173, 47, .45);
 }
 /* white: quiet secondary buttons */
-:is(.tbm-hw__btn--alt, .tbm-view-cart, .tbm-cg__more-btn, .tbm-sr__chip:not(.is-active), .tbm-nf__links a, .tbm-cg__chip, .tbm-ch__pill:not(.is-active), .tbm-tst__tag) {
+:is(.tbm-hw__btn--alt, .tbm-ah__btn--ghost, .tbm-view-cart, .tbm-cg__more-btn, .tbm-sr__chip:not(.is-active), .tbm-nf__links a, .tbm-cg__chip, .tbm-ch__pill:not(.is-active), .tbm-tst__tag) {
   --tb-top: #ffffff; --tb-mid: #ffffff; --tb-bot: #f3f0e6;
   --tb-edge: #d5cfbf; --tb-fg: var(--tbm-ink, #1c1c1c); --tb-glow: rgba(70, 64, 40, .28); --tb-ring: rgba(28, 28, 28, .10);
 }
 
 /* light buttons never use the white text-shadow from the ATC style */
-:is(.tbm-btn--alt, .tbm-cp__btn--yellow, .tbm-hw__btn--main, .tbm-ah__btn--main, .tbm-hw__btn--alt, .tbm-view-cart, .tbm-cg__more-btn, .tbm-search-view, .tbm-sr__chip, .tbm-nf__links a, .tbm-cg__chip, .tbm-ch__pill:not(.is-active), .tbm-tst__tag, .search-empty .btn, .wishlist-empty .btn, .cart-empty .btn) { text-shadow: none !important; }
+:is(.tbm-btn--alt, .tbm-cp__btn--yellow, .tbm-hw__btn--main, .tbm-ah__btn--main, .tbm-hw__btn--alt, .tbm-ah__btn--ghost, .tbm-view-cart, .tbm-cg__more-btn, .tbm-search-view, .tbm-sr__chip, .tbm-nf__links a, .tbm-cg__chip, .tbm-ch__pill:not(.is-active), .tbm-tst__tag, .search-empty .btn, .wishlist-empty .btn, .cart-empty .btn) { text-shadow: none !important; }
 
 /* round icon buttons (carousel arrows, card arrows) stay round but get the same 3D edge */
 :is(.tbm-car__arrow, .tbm-cs__arrow) {
@@ -471,3 +471,40 @@ s .tbm-cur, del .tbm-cur, .tbm-price__was .tbm-cur, .tbm-pack__mrp .tbm-cur { tr
 :is(.tbm-cp__pack-name, .tbm-vpill__name) { font-weight: 500; }
 @media (prefers-reduced-motion: reduce) { :is(.tbm-cp__pack, .tbm-vpill)[aria-checked="true"] { transform: none; } }
 .tbm-cp__packs { gap: 10px !important; margin-top: 10px !important; padding: 4px 2px; }
+
+
+/* ==========================================================================
+   CORNER RADIUS — no more full "pill" shapes. Rounded rectangles sized to
+   the element:  big (buttons, bars, search fields) 16px · buttons inside a
+   field 12px · chips, tags, eyebrows, badges 10px · tiny labels 6px.
+   (:not(#tbm-r) lifts specificity over the section stylesheets.)
+   ========================================================================== */
+:root { --tbm-r-md: 12px; --tbm-r-sm: 10px; --tbm-r-xs: 6px; }
+
+/* big: bars, search / newsletter fields */
+:is(.tbm-cg__bar, .tbm-ft__field, .tbm-sr__form, .tbm-nf__search, .tbm-ah__btn--ghost):not(#tbm-r) {
+  border-radius: var(--tbm-btn-r) !important;
+}
+:is(.tbm-ft__field, .tbm-sr__form, .tbm-nf__search):not(#tbm-r) :is(input, input:focus) { border-radius: var(--tbm-r-md) !important; }
+
+/* buttons that sit inside a field: slightly smaller so the corners nest */
+:is(.tbm-sr__go, .tbm-ft__submit, .tbm-nf__search button) { --tb-r: var(--tbm-r-md); }
+.tbm-cg__sort:not(#tbm-r) { border-radius: var(--tbm-r-md) !important; }
+
+/* chips, tags, eyebrows, badges */
+:is(
+  .tbm-ch__crumbs, .tbm-ch__count, .tbm-ch__chip, .tbm-ch__pill, [class*="__eyebrow"],
+  .tbm-ft__news-badge, .tbm-sv__chip, .tbm-sv__views, .tbm-tst__ver, .tbm-tst__tag,
+  .tbm-ig__tag, .tbm-ig__goods span, .tbm-gal__tag, .tbm-price__save,
+  .tbm-cp__saved, .tbm-cp__count, .tbm-cp__codes li, .tbm-cp__gift,
+  .tbm-as__chips li, .tbm-br__facts li, .tbm-ct__pill span, .tbm-ct__reply,
+  .tbm-sr__chip, .tbm-nf__links a, .tbm-cg__chip, .tbm-cg__badge, .tbm-cg__gcount, .tbm-cl__count,
+  .tbm-sr__doc-type, .tbm-reviews__tags span, .tbm-mq__item--sticker,
+  :is(#offcanvas-search, #offcanvas-wishlist) .tbm-search-view
+):not(#tbm-r) {
+  --tb-r: var(--tbm-r-sm);
+  border-radius: var(--tbm-r-sm) !important;
+}
+/* tiny labels on images / inside rows */
+:is(.tbm-cs__count, .tbm-cs__tag, .cart-item-variant-change-btn):not(#tbm-r) { border-radius: var(--tbm-r-xs) !important; }
+.AirReviews-Widget__V2.AirReviews-Widget__V2.AirReviews-Widget__V2:not(#tbm-r) .AirReviews-Blocks--ListItemButton { border-radius: var(--tbm-r-sm) !important; }
