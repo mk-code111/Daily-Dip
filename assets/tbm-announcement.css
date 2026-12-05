@@ -40,10 +40,10 @@
 }
 /* tea drips: uneven rounded drops, like tea running off the bar */
 .tbm-ann--edge-drip::after {
-  height: 14px;
-  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='14' viewBox='0 0 220 14'%3E%3Cpath d='M0 0h220v2H0z'/%3E%3Cpath d='M20 1c2 0 3 2 3 4v4a3.5 3.5 0 0 1-7 0V5c0-2 1-4 4-4zM66 1c2 0 3 2 3 3v1a3 3 0 0 1-6 0V4c0-1 1-3 3-3zM104 1c3 0 5 3 5 5v3a5 5 0 0 1-10 0V6c0-2 2-5 5-5zM150 1c2 0 3 2 3 4a3 3 0 0 1-6 0c0-2 1-4 3-4zM190 1c2 0 4 2 4 4v2a4 4 0 0 1-8 0V5c0-2 2-4 4-4z'/%3E%3C/svg%3E");
-          mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='14' viewBox='0 0 220 14'%3E%3Cpath d='M0 0h220v2H0z'/%3E%3Cpath d='M20 1c2 0 3 2 3 4v4a3.5 3.5 0 0 1-7 0V5c0-2 1-4 4-4zM66 1c2 0 3 2 3 3v1a3 3 0 0 1-6 0V4c0-1 1-3 3-3zM104 1c3 0 5 3 5 5v3a5 5 0 0 1-10 0V6c0-2 2-5 5-5zM150 1c2 0 3 2 3 4a3 3 0 0 1-6 0c0-2 1-4 3-4zM190 1c2 0 4 2 4 4v2a4 4 0 0 1-8 0V5c0-2 2-4 4-4z'/%3E%3C/svg%3E");
-  -webkit-mask-size: 220px 14px; mask-size: 220px 14px;
+  height: 16px;
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='16' viewBox='0 0 220 16'%3E%3Cpath d='M0 0h220v3H0z M15.5 0h13c-3 0-3 1.5-3 4v4a3.5 3.5 0 0 1-7 0v-4c0-2.5 0-4-3-4z M62.5 0h11c-3 0-3 1.5-3 4v1.5a2.5 2.5 0 0 1-5 0v-1.5c0-2.5 0-4-3-4z M100.5 0h15c-3 0-3 1.5-3 4v6a4.5 4.5 0 0 1-9 0v-6c0-2.5 0-4-3-4z M146.0 0h12c-3 0-3 1.5-3 4v2.5a3.0 3.0 0 0 1-6 0v-2.5c0-2.5 0-4-3-4z M185.5 0h13c-3 0-3 1.5-3 4v3.5a3.5 3.5 0 0 1-7 0v-3.5c0-2.5 0-4-3-4z'/%3E%3C/svg%3E");
+          mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='16' viewBox='0 0 220 16'%3E%3Cpath d='M0 0h220v3H0z M15.5 0h13c-3 0-3 1.5-3 4v4a3.5 3.5 0 0 1-7 0v-4c0-2.5 0-4-3-4z M62.5 0h11c-3 0-3 1.5-3 4v1.5a2.5 2.5 0 0 1-5 0v-1.5c0-2.5 0-4-3-4z M100.5 0h15c-3 0-3 1.5-3 4v6a4.5 4.5 0 0 1-9 0v-6c0-2.5 0-4-3-4z M146.0 0h12c-3 0-3 1.5-3 4v2.5a3.0 3.0 0 0 1-6 0v-2.5c0-2.5 0-4-3-4z M185.5 0h13c-3 0-3 1.5-3 4v3.5a3.5 3.5 0 0 1-7 0v-3.5c0-2.5 0-4-3-4z'/%3E%3C/svg%3E");
+  -webkit-mask-size: 220px 16px; mask-size: 220px 16px;
 }
 /* pinked tea-bag paper edge */
 .tbm-ann--edge-zigzag::after {
