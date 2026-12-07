@@ -492,7 +492,9 @@
 #offcanvas-cart { max-width: calc(100vw - 12px); box-sizing: border-box; }
 #offcanvas-cart .cart-container,
 #offcanvas-cart .offcanvas-body,
-#offcanvas-cart .offcanvas-footer { min-width: 0; max-width: 100%; overflow-x: hidden; }
+#offcanvas-cart .offcanvas-footer { min-width: 0; max-width: 100%; overflow-x: clip; }
+#offcanvas-cart .offcanvas-body { overflow-x: hidden; }
+#offcanvas-cart .offcanvas-footer { overflow-y: visible; }
 #offcanvas-cart .offcanvas-header { min-width: 0; gap: 8px; }
 #offcanvas-cart .offcanvas-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 #offcanvas-cart .row { margin-left: 0; margin-right: 0; }
