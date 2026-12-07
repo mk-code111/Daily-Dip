@@ -610,7 +610,8 @@ s .tbm-cur, del .tbm-cur, .tbm-price__was .tbm-cur, .tbm-pack__mrp .tbm-cur { tr
   max-width: calc(100vw - 12px); box-sizing: border-box;
 }
 :is(#offcanvas-search, #offcanvas-wishlist, #offcanvas-recently-viewed, #offcanvas-collection-filters, #offcanvas-menu, #offcanvas-blog-tags) .offcanvas-body,
-.tbm-cg__form, .tbm-hd__panel > :not(:first-child) { overflow-x: hidden; min-width: 0; }
+.tbm-cg__form { overflow-x: hidden; min-width: 0; }
+.tbm-hd__panel > * { overflow-x: clip; min-width: 0; }
 :is(#offcanvas-search, #offcanvas-wishlist, #offcanvas-recently-viewed, #offcanvas-collection-filters, #offcanvas-menu, #offcanvas-blog-tags) :is(.offcanvas-header, .offcanvas-footer),
 .tbm-cg__dhead { min-width: 0; gap: 8px; }
 :is(#offcanvas-search, #offcanvas-wishlist, #offcanvas-recently-viewed, #offcanvas-collection-filters, #offcanvas-menu, #offcanvas-blog-tags) .offcanvas-title,
