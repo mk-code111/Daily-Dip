@@ -579,3 +579,64 @@ s .tbm-cur, del .tbm-cur, .tbm-price__was .tbm-cur, .tbm-pack__mrp .tbm-cur { tr
   border: 1.5px solid var(--tbm-price-edge) !important;
   box-shadow: 2px 2px 0 var(--tbm-price-edge) !important;
 }
+
+/* ==========================================================================
+   REVIEWS GRID — cards sit close together, so use a slim outline + soft drop
+   shadow instead of the 7px halo (halos met in the gaps and looked stacked).
+   ========================================================================== */
+.AirReviews-Widget__V2.AirReviews-Widget__V2.AirReviews-Widget__V2:not(#tbm-r) .AirReviews-Blocks__LayoutGrid .AirReviews-Blocks__ListReview { column-gap: 18px !important; }
+.AirReviews-Widget__V2.AirReviews-Widget__V2.AirReviews-Widget__V2:not(#tbm-r) .AirReviews-Blocks__LayoutGrid .AirReviews-Blocks__ReviewDetails--Wrapper {
+  margin-bottom: 18px !important;
+  box-shadow: 0 0 0 1px rgba(70, 64, 40, .10), 0 10px 22px -16px rgba(70, 64, 40, .5) !important;
+}
+.AirReviews-Widget__V2.AirReviews-Widget__V2.AirReviews-Widget__V2:not(#tbm-r) .AirReviews-Blocks__LayoutGrid .AirReviews-Blocks__ReviewDetails--Wrapper:hover {
+  box-shadow: 0 0 0 1px rgba(31, 122, 53, .28), 0 16px 26px -16px rgba(70, 64, 40, .55) !important;
+}
+@media (max-width: 749px) {
+  .AirReviews-Widget__V2.AirReviews-Widget__V2.AirReviews-Widget__V2:not(#tbm-r) .AirReviews-Blocks__LayoutGrid .AirReviews-Blocks__ListReview { column-gap: 12px !important; }
+  .AirReviews-Widget__V2.AirReviews-Widget__V2.AirReviews-Widget__V2:not(#tbm-r) .AirReviews-Blocks__LayoutGrid .AirReviews-Blocks__ReviewDetails--Wrapper { margin-bottom: 12px !important; }
+}
+/* rating rows: outline only — their drop shadows overlapped the next row */
+.AirReviews-Widget__V2.AirReviews-Widget__V2.AirReviews-Widget__V2:not(#tbm-r) .AirReviews-Blocks--ListItemButton {
+  box-shadow: 0 0 0 1px rgba(70, 64, 40, .10) !important;
+}
+
+/* ==========================================================================
+   ALL DRAWERS on small phones (search, wishlist, menu, filters, recently viewed,
+   blog tags + our own menu/filter drawers): never wider than the screen, no
+   sideways scrolling, titles never clipped.
+   ========================================================================== */
+:is(#offcanvas-search, #offcanvas-wishlist, #offcanvas-recently-viewed, #offcanvas-collection-filters, #offcanvas-menu, #offcanvas-blog-tags, .tbm-cg__drawer, .tbm-hd__panel) {
+  max-width: calc(100vw - 12px); box-sizing: border-box;
+}
+:is(#offcanvas-search, #offcanvas-wishlist, #offcanvas-recently-viewed, #offcanvas-collection-filters, #offcanvas-menu, #offcanvas-blog-tags) .offcanvas-body,
+.tbm-cg__form, .tbm-hd__panel > :not(:first-child) { overflow-x: hidden; min-width: 0; }
+:is(#offcanvas-search, #offcanvas-wishlist, #offcanvas-recently-viewed, #offcanvas-collection-filters, #offcanvas-menu, #offcanvas-blog-tags) :is(.offcanvas-header, .offcanvas-footer),
+.tbm-cg__dhead { min-width: 0; gap: 8px; }
+:is(#offcanvas-search, #offcanvas-wishlist, #offcanvas-recently-viewed, #offcanvas-collection-filters, #offcanvas-menu, #offcanvas-blog-tags) .offcanvas-title,
+.tbm-cg__dtitle { min-width: 0; white-space: nowrap; overflow: visible; line-height: 1.25; }
+:is(#offcanvas-search, #offcanvas-wishlist, #offcanvas-recently-viewed, #offcanvas-collection-filters, #offcanvas-menu, #offcanvas-blog-tags) :is(.btn-close, .offcanvas-header > button),
+.tbm-cg__x { flex: none; }
+:is(#offcanvas-search, #offcanvas-wishlist, #offcanvas-recently-viewed, #offcanvas-collection-filters, #offcanvas-menu, #offcanvas-blog-tags) .row { margin-left: 0; margin-right: 0; }
+:is(#offcanvas-search, #offcanvas-wishlist, #offcanvas-recently-viewed) :is(.list-group-item-action, .wishlist-product-item) > *,
+:is(#offcanvas-search, #offcanvas-wishlist, #offcanvas-recently-viewed) .row > * { min-width: 0; }
+:is(#offcanvas-search, #offcanvas-wishlist, #offcanvas-recently-viewed) :is(.product-card-title, .list-group-item-action h3, .list-group-item-action h4, .wishlist-product-item h3) { overflow-wrap: anywhere; }
+:is(#offcanvas-search, #offcanvas-wishlist) .predictive-search-results-queries-list,
+:is(#offcanvas-search, #offcanvas-wishlist) .product-card-price { display: flex; flex-wrap: wrap; gap: 6px; }
+:is(#offcanvas-search, #offcanvas-wishlist, #offcanvas-recently-viewed, #offcanvas-menu) img { max-width: 100%; }
+
+@media (max-width: 360px) {
+  :is(#offcanvas-search, #offcanvas-wishlist, #offcanvas-recently-viewed, #offcanvas-collection-filters, #offcanvas-menu, #offcanvas-blog-tags).offcanvas-end {
+    top: 4px !important; bottom: 4px !important; right: 4px !important; width: calc(100% - 8px) !important; max-width: calc(100vw - 8px);
+  }
+  :is(#offcanvas-search, #offcanvas-wishlist, #offcanvas-recently-viewed, #offcanvas-collection-filters, #offcanvas-menu, #offcanvas-blog-tags) .offcanvas-header { padding: 8px 8px 8px 12px !important; }
+  :is(#offcanvas-search, #offcanvas-wishlist, #offcanvas-recently-viewed, #offcanvas-collection-filters, #offcanvas-menu, #offcanvas-blog-tags) .offcanvas-body { padding-left: 10px !important; padding-right: 10px !important; }
+  :is(#offcanvas-search, #offcanvas-wishlist, #offcanvas-recently-viewed, #offcanvas-collection-filters, #offcanvas-menu, #offcanvas-blog-tags) .offcanvas-title { font-size: 18px; }
+  :is(#offcanvas-search, #offcanvas-wishlist) .predictive-search-results-products-list img,
+  #offcanvas-wishlist .wishlist-product-item img { width: 52px !important; height: 52px !important; }
+  .tbm-cg__drawer { top: 4px; bottom: 4px; right: 4px; width: calc(100vw - 8px); border-radius: 20px; }
+  .tbm-cg__dhead { padding: 12px 12px 10px 16px; }
+  .tbm-cg__dtitle { font-size: 19px; }
+  .tbm-cg__form { padding: 4px 12px 14px; }
+  .tbm-hd__panel { top: 4px; bottom: 4px; left: 4px; width: calc(100vw - 8px); }
+}

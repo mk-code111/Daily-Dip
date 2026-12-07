@@ -496,7 +496,8 @@
 #offcanvas-cart .offcanvas-body { overflow-x: hidden; }
 #offcanvas-cart .offcanvas-footer { overflow-y: visible; }
 #offcanvas-cart .offcanvas-header { min-width: 0; gap: 8px; }
-#offcanvas-cart .offcanvas-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* title + count badge: never clip (no overflow:hidden here — it cut the bottom of the text and the badge) */
+#offcanvas-cart .offcanvas-title { min-width: 0; white-space: nowrap; overflow: visible; line-height: 1.25; padding-block: 2px; }
 #offcanvas-cart .row { margin-left: 0; margin-right: 0; }
 #offcanvas-cart .cart-item > .row > :last-child,
 #offcanvas-cart .cart-item .d-flex,
