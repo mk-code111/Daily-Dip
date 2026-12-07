@@ -483,3 +483,80 @@
   transform: translateY(2px); filter: none; transition-duration: .05s;
   box-shadow: 0 1px 0 var(--tbm-btn-depth), inset 0 2px 4px rgba(0, 0, 0, .18);
 }
+
+/* ==========================================================================
+   SMALL PHONES — nothing may push the drawer wider than the screen
+   (320–414px). Clamp the drawer, let every row shrink/wrap, and step sizes
+   down again at 360px and 330px.
+   ========================================================================== */
+#offcanvas-cart { max-width: calc(100vw - 12px); box-sizing: border-box; }
+#offcanvas-cart .cart-container,
+#offcanvas-cart .offcanvas-body,
+#offcanvas-cart .offcanvas-footer { min-width: 0; max-width: 100%; overflow-x: hidden; }
+#offcanvas-cart .offcanvas-header { min-width: 0; gap: 8px; }
+#offcanvas-cart .offcanvas-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#offcanvas-cart .row { margin-left: 0; margin-right: 0; }
+#offcanvas-cart .cart-item > .row > :last-child,
+#offcanvas-cart .cart-item .d-flex,
+#offcanvas-cart .cart-item .d-flex > * { min-width: 0; }
+#offcanvas-cart .cart-item .d-flex.pt-4 { flex-wrap: wrap; row-gap: 6px; column-gap: 8px; }
+#offcanvas-cart .cart-item-product-title,
+#offcanvas-cart .cart-item-variant-title,
+#offcanvas-cart .cart-item-stock-info,
+#offcanvas-cart .cart-announcement,
+#offcanvas-cart .cart-announcement *,
+#offcanvas-cart .cart-discounts,
+#offcanvas-cart .tbm-rw__msg,
+#offcanvas-cart .tbm-tm__msg { white-space: normal !important; overflow-wrap: anywhere; }
+#offcanvas-cart .cart-item-stock-info { flex-wrap: wrap; gap: 4px; }
+#offcanvas-cart .cart-subtotal { flex-wrap: wrap; row-gap: 2px; }
+#offcanvas-cart .cart-subtotal > :last-child { margin-left: auto; white-space: nowrap; }
+#offcanvas-cart img, #offcanvas-cart svg { max-width: 100%; }
+#offcanvas-cart .btn-checkout, #offcanvas-cart .tbm-view-cart { max-width: 100%; white-space: normal; }
+/* upsell / gift carousels must scroll inside the drawer, not widen it */
+#offcanvas-cart :is(.cart-upsells, .cart-gift-upsell, [data-cart-upsells-list], .swiper, .flickity-viewport) { max-width: 100%; overflow: hidden; }
+
+@media (max-width: 360px) {
+  #offcanvas-cart { top: 4px; bottom: 4px; right: 4px; width: calc(100% - 8px); max-width: calc(100vw - 8px); border-radius: 18px; }
+  #offcanvas-cart .offcanvas-header { padding: 8px 8px 8px 12px; }
+  #offcanvas-cart .offcanvas-title { font-size: 17px; }
+  #offcanvas-cart .offcanvas-body { padding: 8px 8px 12px !important; }
+  #offcanvas-cart .offcanvas-footer { padding: 8px 8px 10px !important; }
+  #offcanvas-cart .cart-announcement { padding: 6px 8px !important; font-size: 11.5px; }
+
+  #offcanvas-cart .tbm-rw { padding: 8px 8px 4px; }
+  #offcanvas-cart .tbm-rw__msg { font-size: 12px; }
+  #offcanvas-cart .tbm-rw__track, #offcanvas-cart .tbm-rw__tiers { margin-left: 2px; margin-right: 16px; }
+  #offcanvas-cart .tbm-rw__icon { width: 25px; height: 25px; left: -12.5px; }
+  #offcanvas-cart .tbm-rw__icon .tbm-rw-icon { width: 13px; height: 13px; }
+  #offcanvas-cart .tbm-rw__tiers { height: 50px; margin-top: -18px; }
+  #offcanvas-cart .tbm-rw__label { top: 28px; font-size: 8.5px; }
+  #offcanvas-cart .tbm-rw__label strong { font-size: 9.5px; }
+  #offcanvas-cart .tbm-rw__tier:last-child .tbm-rw__label { right: -12px; }
+  /* first label: keep it inside the left edge too */
+  #offcanvas-cart .tbm-rw__tier:first-child .tbm-rw__label { left: -12px; transform: none; align-items: flex-start; text-align: left; }
+
+  #offcanvas-cart .cart-item { padding: 7px !important; }
+  #offcanvas-cart .cart-item > .row { grid-template-columns: 54px minmax(0, 1fr); gap: 8px; }
+  #offcanvas-cart .cart-item img, #offcanvas-cart .cart-item .ratio { width: 54px; }
+  #offcanvas-cart .cart-item img { height: 54px; }
+  #offcanvas-cart .cart-item .me-10 { margin-right: 30px !important; }
+  #offcanvas-cart .cart-item-product-title { font-size: 13.5px; }
+  #offcanvas-cart .cart-item-stock-info { font-size: 11px; }
+  #offcanvas-cart .cart-item-price-final { font-size: 13.5px; }
+  .tbm-vpills { grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: 4px; }
+  #offcanvas-cart .collapse-wrapper > button { padding: 8px 10px; font-size: 13px; }
+
+  #offcanvas-cart .cart-discounts { font-size: 11.5px; padding: 6px 8px !important; }
+  #offcanvas-cart .cart-subtotal { font-size: 13.5px; }
+  #offcanvas-cart .cart-subtotal b { font-size: 17px; }
+  #offcanvas-cart .cart-subtotal s { font-size: 12px; }
+  #offcanvas-cart .btn-checkout { padding: 10px 10px; font-size: 15px; letter-spacing: .3px; }
+  #offcanvas-cart .tbm-view-cart { font-size: 13.5px; }
+}
+@media (max-width: 330px) {
+  #offcanvas-cart .cart-item-variant-change-btn { margin-left: 0; }
+  #offcanvas-cart .qty-input-wrapper .btn { width: 24px; }
+  #offcanvas-cart .qty-input-wrapper .form-control { width: 26px; }
+  #offcanvas-cart .cart-subtotal .opacity-70 { width: 100%; }
+}
