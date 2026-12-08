@@ -1,0 +1,19 @@
+{%- comment -%}
+  TBM · Site texture — fixed backdrop behind the whole site.
+  Settings: Theme settings → "TBM · Site texture". Off = site looks exactly as before.
+{%- endcomment -%}
+{%- if settings.tex_on -%}
+  {%- liquid
+    case settings.tex_strength
+      when 'light'
+        assign tex_o = '.05'
+      when 'bold'
+        assign tex_o = '.11'
+      else
+        assign tex_o = '.075'
+    endcase
+  -%}
+  <div class="tbm-sitetex{% unless settings.tex_fixed %} tbm-sitetex--scroll{% endunless %}{% if settings.tex_glows %} tbm-sitetex--glow{% endif %}"
+    style="--tex-bg: {{ settings.tex_bg }}; --tex-o: {{ tex_o }};" aria-hidden="true"></div>
+  <script src="{{ 'tbm-texture.js' | asset_url }}"></script>
+{%- endif -%}

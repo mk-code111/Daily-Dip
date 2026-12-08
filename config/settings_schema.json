@@ -2269,6 +2269,77 @@
     ]
   },
   {
+    "name": "TBM · Site texture",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "A fixed backdrop behind the whole site: cream base, faint tea-leaf pattern and soft glows. Plain white and cream sections become see-through so they float on it. Turn it off to go back to exactly how the site looked before."
+      },
+      {
+        "type": "checkbox",
+        "id": "tex_on",
+        "label": "Show site texture",
+        "default": true
+      },
+      {
+        "type": "select",
+        "id": "tex_patterned",
+        "label": "Sections that already have a pattern",
+        "default": "keep",
+        "info": "Trust badges, policy pages and other sections with their own leaf/dot pattern.",
+        "options": [
+          {
+            "value": "keep",
+            "label": "Keep their own pattern (as before)"
+          },
+          {
+            "value": "blend",
+            "label": "Blend into the site texture"
+          }
+        ]
+      },
+      {
+        "type": "select",
+        "id": "tex_strength",
+        "label": "Pattern strength",
+        "default": "medium",
+        "options": [
+          {
+            "value": "light",
+            "label": "Light"
+          },
+          {
+            "value": "medium",
+            "label": "Medium"
+          },
+          {
+            "value": "bold",
+            "label": "Bold"
+          }
+        ]
+      },
+      {
+        "type": "checkbox",
+        "id": "tex_glows",
+        "label": "Soft lime / yellow glows",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "tex_fixed",
+        "label": "Keep texture still while scrolling",
+        "default": true,
+        "info": "On: sections float over a still background. Off: the texture scrolls with the page."
+      },
+      {
+        "type": "color",
+        "id": "tex_bg",
+        "label": "Base colour",
+        "default": "#fbf8ef"
+      }
+    ]
+  },
+  {
     "name": "Features",
     "settings": [
       {

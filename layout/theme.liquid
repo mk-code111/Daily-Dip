@@ -1,7 +1,7 @@
 <!doctype html>
 <html 
   lang="{{ request.locale.iso_code }}"
-  class="{% if request.design_mode %}design-mode{% endif %}">
+  class="{% if settings.tex_on %}tbm-tex-on{% if settings.tex_patterned == 'blend' %} tbm-tex-blend{% endif %} {% endif %}{% if request.design_mode %}design-mode{% endif %}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -37,6 +37,7 @@
 </head>
 
 <body class="{{ request.page_type | prepend: 'page-type-' }}">
+  {%- render 'tbm-site-texture' -%}
   <a class="visually-hidden-focusable" href="#main">
     {{ 'general.accessibility.skip_content' | t }}
   </a>
@@ -58,6 +59,7 @@
 
   {{ 'tbm-cart.css' | asset_url | stylesheet_tag }}
   {{ 'tbm-ui.css' | asset_url | stylesheet_tag }}
+  {%- if settings.tex_on -%}{{ 'tbm-texture.css' | asset_url | stylesheet_tag }}{%- endif -%}
   <script src="{{ 'tbm-cart.js' | asset_url }}" defer></script>
   {% liquid
     render 'offcanvas-cart'

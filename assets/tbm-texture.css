@@ -1,0 +1,47 @@
+/* ==========================================================================
+   TBM · Site texture (Theme settings → "TBM · Site texture")
+   One fixed backdrop behind the whole site: cream base, faint tea-leaf line
+   pattern and soft lime/yellow glows. Plain white/cream sections turn
+   see-through (assets/tbm-texture.js) so they float on it.
+   Turning the setting off removes all of this: the site looks as before.
+   ========================================================================== */
+html.tbm-tex-on { background-color: var(--tex-bg, #fbf8ef) !important; }
+/* body must stay transparent, otherwise it paints over the texture layer */
+html.tbm-tex-on body { background: transparent !important; }
+.tbm-sitetex {
+  position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden;
+  background-color: var(--tex-bg, #fbf8ef);
+  contain: strict; transform: translateZ(0);
+}
+.tbm-sitetex::before {
+  content: ""; position: absolute; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='220' viewBox='0 0 260 220'%3E%3Cg fill='none' stroke='%231f7a35' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M30 72c0-16 11-27 27-27 0 16-11 27-27 27zM30 72l16-16'/%3E%3Cpath d='M168 160c10-3 20 4 22 14-10 3-20-4-22-14zM168 160l14 10'/%3E%3Cpath d='M108 112c-2-10 4-18 14-20 2 10-4 18-14 20zM108 112l10-12'/%3E%3Cpath d='M212 26v10M205 36h14v16h-14z'/%3E%3Cpath d='M150 92c-4-5 4-8 0-13s4-8 0-13'/%3E%3Cpath d='M40 176c6-8 16-8 22 0'/%3E%3Ccircle cx='122' cy='30' r='2'/%3E%3Ccircle cx='88' cy='158' r='2'/%3E%3Ccircle cx='240' cy='112' r='2'/%3E%3Ccircle cx='18' cy='200' r='1.6'/%3E%3Ccircle cx='200' cy='204' r='1.6'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 260px 220px; background-position: 0 0;
+  opacity: var(--tex-o, .07);
+}
+.tbm-sitetex--glow::after {
+  content: ""; position: absolute; inset: 0;
+  background:
+    radial-gradient(38vmax 30vmax at 4% 6%, color-mix(in srgb, var(--tbm-lime, #c8f169) 34%, transparent), transparent 70%),
+    radial-gradient(34vmax 28vmax at 98% 46%, color-mix(in srgb, var(--tbm-yellow, #ffd23f) 22%, transparent), transparent 70%),
+    radial-gradient(40vmax 30vmax at 22% 102%, color-mix(in srgb, var(--tbm-lime, #c8f169) 26%, transparent), transparent 70%);
+}
+/* scrolling instead of fixed */
+html.tbm-tex-on body { position: relative; }
+.tbm-sitetex--scroll { position: absolute; inset: 0; min-height: 100%; contain: none; }
+.tbm-sitetex--scroll.tbm-sitetex--glow::after { background-attachment: scroll; }
+
+/* phones: lighter and a smaller tile */
+@media (max-width: 749px) {
+  .tbm-sitetex::before { opacity: calc(var(--tex-o, .07) * .7); background-size: 200px 170px; }
+  .tbm-sitetex--glow::after { opacity: .75; }
+}
+
+/* sections that sit on the texture */
+.tbm-tex-clear { background-color: transparent !important; }
+/* "Blend" mode: sections that had their own pattern drop it (and their edge scallops) */
+html.tbm-tex-blend .tbm-tex-clear.tbm-tex-patterned { background-image: none !important; }
+html.tbm-tex-blend .tbm-tex-clear.tbm-tex-patterned::before,
+html.tbm-tex-blend .tbm-tex-clear.tbm-tex-patterned::after { display: none !important; }
+html.tbm-tex-blend.page-type-policy #main, html.tbm-tex-blend .page-type-policy #main { background: transparent !important; }
+@media print { .tbm-sitetex { display: none; } }
