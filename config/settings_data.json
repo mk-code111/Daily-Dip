@@ -50,6 +50,7 @@
     "cart_upsells_collection": "best-selling",
     "cart_upsells_limit": 8,
     "cart_upsells_btn_color": "btn-light-primary",
+    "tex_pattern": "mix",
     "social_facebook": "#",
     "social_instagram": "#",
     "social_x": "#",
