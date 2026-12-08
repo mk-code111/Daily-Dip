@@ -13,7 +13,7 @@
         assign tex_o = '.075'
     endcase
   -%}
-  <div class="tbm-sitetex{% unless settings.tex_fixed %} tbm-sitetex--scroll{% endunless %}{% if settings.tex_glows %} tbm-sitetex--glow{% endif %}"
+  <div class="tbm-sitetex tbm-sitetex--p-{{ settings.tex_pattern | default: 'leaves' }}{% unless settings.tex_fixed %} tbm-sitetex--scroll{% endunless %}{% if settings.tex_glows %} tbm-sitetex--glow{% endif %}"
     style="--tex-bg: {{ settings.tex_bg }}; --tex-o: {{ tex_o }};" aria-hidden="true"></div>
   <script src="{{ 'tbm-texture.js' | asset_url }}"></script>
 {%- endif -%}

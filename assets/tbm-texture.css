@@ -9,6 +9,7 @@ html.tbm-tex-on { background-color: var(--tex-bg, #fbf8ef) !important; }
 /* body must stay transparent, otherwise it paints over the texture layer */
 html.tbm-tex-on body { background: transparent !important; }
 .tbm-sitetex {
+  --tex-leaf: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='220' viewBox='0 0 260 220'%3E%3Cg fill='none' stroke='%231f7a35' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M30 72c0-16 11-27 27-27 0 16-11 27-27 27zM30 72l16-16'/%3E%3Cpath d='M168 160c10-3 20 4 22 14-10 3-20-4-22-14zM168 160l14 10'/%3E%3Cpath d='M108 112c-2-10 4-18 14-20 2 10-4 18-14 20zM108 112l10-12'/%3E%3Cpath d='M212 26v10M205 36h14v16h-14z'/%3E%3Cpath d='M150 92c-4-5 4-8 0-13s4-8 0-13'/%3E%3Cpath d='M40 176c6-8 16-8 22 0'/%3E%3Ccircle cx='122' cy='30' r='2'/%3E%3Ccircle cx='88' cy='158' r='2'/%3E%3Ccircle cx='240' cy='112' r='2'/%3E%3Ccircle cx='18' cy='200' r='1.6'/%3E%3Ccircle cx='200' cy='204' r='1.6'/%3E%3C/g%3E%3C/svg%3E");
   position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden;
   background-color: var(--tex-bg, #fbf8ef);
   contain: strict; transform: translateZ(0);
@@ -45,3 +46,32 @@ html.tbm-tex-blend .tbm-tex-clear.tbm-tex-patterned::before,
 html.tbm-tex-blend .tbm-tex-clear.tbm-tex-patterned::after { display: none !important; }
 html.tbm-tex-blend.page-type-policy #main, html.tbm-tex-blend .page-type-policy #main { background: transparent !important; }
 @media print { .tbm-sitetex { display: none; } }
+
+
+/* ---------- texture styles (Theme settings → Texture style) ---------- */
+/* dots — same as the policy pages */
+.tbm-sitetex--p-dots::before {
+  background-image: radial-gradient(circle, #1f7a35 1.4px, transparent 1.9px);
+  background-size: 22px 22px; opacity: calc(var(--tex-o, .075) * 1.1);
+}
+/* leaves + dots */
+.tbm-sitetex--p-mix::before {
+  background-image: var(--tex-leaf), radial-gradient(circle, #1f7a35 1.2px, transparent 1.7px);
+  background-size: 260px 220px, 26px 26px;
+}
+/* soft tea-steam waves */
+.tbm-sitetex--p-waves::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='48' viewBox='0 0 120 48'%3E%3Cg fill='none' stroke='%231f7a35' stroke-width='1.5' stroke-linecap='round'%3E%3Cpath d='M0 12c10 0 10-7 20-7s10 7 20 7 10-7 20-7 10 7 20 7 10-7 20-7 10 7 20 7'/%3E%3Cpath d='M0 36c10 0 10-7 20-7s10 7 20 7 10-7 20-7 10 7 20 7 10-7 20-7 10 7 20 7' stroke-dasharray='2 6'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 120px 48px;
+}
+/* paper grain (no shapes, calm and premium) */
+.tbm-sitetex--p-grain::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .12  0 0 0 0 .3  0 0 0 0 .16  0 0 0 1.1 -.35'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 220px 220px; opacity: calc(var(--tex-o, .075) * 3.2);
+}
+@media (max-width: 749px) {
+  .tbm-sitetex--p-dots::before { background-size: 18px 18px; opacity: calc(var(--tex-o, .075) * .8); }
+  .tbm-sitetex--p-mix::before { background-size: 200px 170px, 22px 22px; }
+  .tbm-sitetex--p-waves::before { background-size: 96px 38px; }
+  .tbm-sitetex--p-grain::before { opacity: calc(var(--tex-o, .075) * 2.6); }
+}

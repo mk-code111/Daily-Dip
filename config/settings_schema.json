@@ -2283,6 +2283,34 @@
       },
       {
         "type": "select",
+        "id": "tex_pattern",
+        "label": "Texture style",
+        "default": "leaves",
+        "options": [
+          {
+            "value": "leaves",
+            "label": "Tea leaves (line doodles)"
+          },
+          {
+            "value": "dots",
+            "label": "Dots (like the policy pages)"
+          },
+          {
+            "value": "mix",
+            "label": "Tea leaves + dots"
+          },
+          {
+            "value": "waves",
+            "label": "Soft tea-steam waves"
+          },
+          {
+            "value": "grain",
+            "label": "Paper grain (no shapes)"
+          }
+        ]
+      },
+      {
+        "type": "select",
         "id": "tex_patterned",
         "label": "Sections that already have a pattern",
         "default": "keep",
