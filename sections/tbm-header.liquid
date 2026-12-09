@@ -44,7 +44,7 @@
     --tbm-hd-text: {{ section.settings.c_text }};
   }
   @media (min-width: 990px) {
-    #shopify-section-{{ section.id }} { --tbm-hd-logo-w: {{ section.settings.logo_width }}px; --tbm-hd-logo-h: {{ section.settings.logo_height | default: 58 }}px; }
+    #shopify-section-{{ section.id }} { --tbm-hd-logo-w: {{ section.settings.logo_width }}px; --tbm-hd-logo-h: {{ section.settings.logo_height | default: 64 }}px; }
   }
 </style>
 
@@ -291,7 +291,7 @@
     { "type": "image_picker", "id": "logo", "label": "Logo" },
     { "type": "select", "id": "logo_size_by", "label": "Size the logo by", "default": "height",
       "options": [{ "value": "height", "label": "Height (best for round / square logos)" }, { "value": "width", "label": "Width (best for wide text logos)" }] },
-    { "type": "range", "id": "logo_height", "label": "Logo height: desktop", "min": 32, "max": 96, "step": 2, "unit": "px", "default": 58 },
+    { "type": "range", "id": "logo_height", "label": "Logo height: desktop", "min": 32, "max": 96, "step": 2, "unit": "px", "default": 64 },
     { "type": "range", "id": "logo_height_mobile", "label": "Logo height: phone", "min": 28, "max": 72, "step": 2, "unit": "px", "default": 44 },
     { "type": "range", "id": "logo_width", "label": "Logo width: desktop", "min": 60, "max": 240, "step": 4, "unit": "px", "default": 120, "info": "Used when 'Size the logo by' is Width." },
     { "type": "range", "id": "logo_width_mobile", "label": "Logo width: phone", "min": 50, "max": 180, "step": 2, "unit": "px", "default": 96 },
