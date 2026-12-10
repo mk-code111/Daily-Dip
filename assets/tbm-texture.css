@@ -21,7 +21,7 @@ html.tbm-tex-on body { background: transparent !important; }
   opacity: var(--tex-o, .07);
 }
 .tbm-sitetex--glow::after {
-  content: ""; position: absolute; inset: 0;
+  content: ""; position: absolute; inset: 0; opacity: var(--tex-glow-o, 1);
   background:
     radial-gradient(38vmax 30vmax at 4% 6%, color-mix(in srgb, var(--tbm-lime, #c8f169) 34%, transparent), transparent 70%),
     radial-gradient(34vmax 28vmax at 98% 46%, color-mix(in srgb, var(--tbm-yellow, #ffd23f) 22%, transparent), transparent 70%),
@@ -35,7 +35,7 @@ html.tbm-tex-on body { position: relative; }
 /* phones: lighter and a smaller tile */
 @media (max-width: 749px) {
   .tbm-sitetex::before { opacity: calc(var(--tex-o, .07) * .7); background-size: 200px 170px; }
-  .tbm-sitetex--glow::after { opacity: .75; }
+  .tbm-sitetex--glow::after { opacity: calc(var(--tex-glow-o, 1) * .75); }
 }
 
 /* sections that sit on the texture */

@@ -4,16 +4,12 @@
 {%- endcomment -%}
 {%- if settings.tex_on -%}
   {%- liquid
-    case settings.tex_strength
-      when 'light'
-        assign tex_o = '.05'
-      when 'bold'
-        assign tex_o = '.11'
-      else
-        assign tex_o = '.075'
-    endcase
+    assign tex_pct = settings.tex_opacity | default: 8
+    assign tex_o = tex_pct | divided_by: 100.0
+    assign glow_pct = settings.tex_glow_opacity | default: 100
+    assign glow_o = glow_pct | divided_by: 100.0
   -%}
   <div class="tbm-sitetex tbm-sitetex--p-{{ settings.tex_pattern | default: 'leaves' }}{% unless settings.tex_fixed %} tbm-sitetex--scroll{% endunless %}{% if settings.tex_glows %} tbm-sitetex--glow{% endif %}"
-    style="--tex-bg: {{ settings.tex_bg }}; --tex-o: {{ tex_o }};" aria-hidden="true"></div>
+    style="--tex-bg: {{ settings.tex_bg }}; --tex-o: {{ tex_o }}; --tex-glow-o: {{ glow_o }};" aria-hidden="true"></div>
   <script src="{{ 'tbm-texture.js' | asset_url }}"></script>
 {%- endif -%}

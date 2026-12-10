@@ -2327,30 +2327,31 @@
         ]
       },
       {
-        "type": "select",
-        "id": "tex_strength",
-        "label": "Pattern strength",
-        "default": "medium",
-        "options": [
-          {
-            "value": "light",
-            "label": "Light"
-          },
-          {
-            "value": "medium",
-            "label": "Medium"
-          },
-          {
-            "value": "bold",
-            "label": "Bold"
-          }
-        ]
+        "type": "range",
+        "id": "tex_opacity",
+        "label": "Texture opacity",
+        "min": 1,
+        "max": 30,
+        "step": 1,
+        "unit": "%",
+        "default": 8,
+        "info": "How visible the pattern is. 4–6% is subtle, 8% is the default, 12%+ is bold. On phones it shows a little lighter."
       },
       {
         "type": "checkbox",
         "id": "tex_glows",
         "label": "Soft lime / yellow glows",
         "default": true
+      },
+      {
+        "type": "range",
+        "id": "tex_glow_opacity",
+        "label": "Glow opacity",
+        "min": 10,
+        "max": 100,
+        "step": 5,
+        "unit": "%",
+        "default": 100
       },
       {
         "type": "checkbox",
