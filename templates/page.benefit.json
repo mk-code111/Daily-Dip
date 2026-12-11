@@ -1,0 +1,216 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero": {
+      "type": "tbm-benefit-hero",
+      "blocks": {
+        "pt1": {
+          "type": "point",
+          "settings": {
+            "position": "tl",
+            "icon": "sprout",
+            "title": "Bold flavours, natural ingredients"
+          }
+        },
+        "pt2": {
+          "type": "point",
+          "settings": {
+            "position": "tr",
+            "icon": "no_sugar",
+            "title": "Zero added sugar"
+          }
+        },
+        "pt3": {
+          "type": "point",
+          "settings": {
+            "position": "bl",
+            "icon": "recycle",
+            "title": "Plant based, plastic-free pyramid bags"
+          }
+        },
+        "pt4": {
+          "type": "point",
+          "settings": {
+            "position": "br",
+            "icon": "cup",
+            "title": "Tastes fresh & bold"
+          }
+        }
+      },
+      "block_order": [
+        "pt1",
+        "pt2",
+        "pt3",
+        "pt4"
+      ],
+      "settings": {
+        "eyebrow": "Inside every dip",
+        "title": "Why you'll love <em>this blend</em>",
+        "text": "",
+        "img_w": 340,
+        "img_w_mobile": 200,
+        "float": true,
+        "float_speed": 5,
+        "glow": true,
+        "arrows": true,
+        "link_points": true,
+        "mobile_layout": "grid",
+        "c_icon_bg": "#e4f5c8",
+        "c_icon": "#1f7a35",
+        "c_title": "#1b5e2b",
+        "c_arrow": "#1f7a35",
+        "pt": 40,
+        "pb": 56
+      }
+    },
+    "details": {
+      "type": "tbm-benefit-details",
+      "blocks": {
+        "b1": {
+          "type": "point",
+          "settings": {
+            "icon": "sprout",
+            "title": "Bold flavours, natural ingredients",
+            "text": "<p>Five real botanicals — blue pea flower, ginger, cinnamon, fennel and dandelion root — blended for a gentle, gut-friendly cup.</p>",
+            "chips": "Blue pea,Ginger,Cinnamon,Fennel,Dandelion"
+          }
+        },
+        "b2": {
+          "type": "point",
+          "settings": {
+            "icon": "no_sugar",
+            "title": "Zero added sugar",
+            "text": "<p>Nothing sweetened, nothing hidden. Just the natural taste of the herbs, so you can enjoy a cup any time of day.</p>",
+            "chips": ""
+          }
+        },
+        "b3": {
+          "type": "point",
+          "settings": {
+            "icon": "recycle",
+            "title": "Plant based, plastic-free pyramid bags",
+            "text": "<p>Our roomy pyramid bags are made from plant-based material, so the leaves have space to open up and there's no plastic in your cup.</p>",
+            "chips": "Plant based,Plastic free"
+          }
+        },
+        "b4": {
+          "type": "point",
+          "settings": {
+            "icon": "cup",
+            "title": "Tastes fresh & bold",
+            "text": "<p>Small-batch blends packed fresh, for a bright, full-flavoured cup in 3–5 minutes.</p>",
+            "chips": ""
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4"
+      ],
+      "settings": {
+        "eyebrow": "What it means",
+        "title": "Every benefit, <em>explained</em>",
+        "text": "Here's what each point means for your daily cup.",
+        "layout": "cards",
+        "numbers": true,
+        "note": "These statements describe traditional uses and are not intended to diagnose, treat or cure any condition.",
+        "c_icon_bg": "#e4f5c8",
+        "c_icon": "#1f7a35",
+        "pt": 32,
+        "pb": 56
+      }
+    },
+    "ingredients": {
+      "type": "tbm-benefit-ingredients",
+      "blocks": {
+        "i1": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Blue Pea Flower",
+            "tag": "Colourful",
+            "art": "flower",
+            "benefit": "Gives the cup its natural colour; traditionally enjoyed for its antioxidants.",
+            "good_for": "Antioxidants,Colour",
+            "tint": "#9ec5ff"
+          }
+        },
+        "i2": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Ginger",
+            "tag": "Warming",
+            "art": "ginger",
+            "benefit": "Traditionally used to support comfortable digestion.",
+            "good_for": "Digestion,Warmth",
+            "tint": "#ffd98a"
+          }
+        },
+        "i3": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Cinnamon",
+            "tag": "Sweet spice",
+            "art": "cinnamon",
+            "benefit": "Adds natural warmth and sweetness without sugar.",
+            "good_for": "Flavour,Warmth",
+            "tint": "#f3b98a"
+          }
+        },
+        "i4": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Fennel",
+            "tag": "Gut friendly",
+            "art": "fennel",
+            "benefit": "Traditionally sipped after meals for a settled stomach.",
+            "good_for": "Digestion",
+            "tint": "#c8f169"
+          }
+        },
+        "i5": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Dandelion Root",
+            "tag": "Earthy",
+            "art": "root",
+            "benefit": "A classic herbal ingredient traditionally used in cleansing blends.",
+            "good_for": "Cleanse",
+            "tint": "#e9d8a6"
+          }
+        }
+      },
+      "block_order": [
+        "i1",
+        "i2",
+        "i3",
+        "i4",
+        "i5"
+      ],
+      "settings": {
+        "eyebrow": "What's inside",
+        "title": "What's in your <em>cup</em>",
+        "text": "Real botanicals, nothing hidden. Tap a card to see what each one does.",
+        "flip_hint": "tap to see what it does",
+        "cols_desktop": 5,
+        "note": "Traditional uses shown. Not intended to diagnose, treat or cure any condition.",
+        "pt": 40,
+        "pb": 64
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "details",
+    "ingredients"
+  ]
+}

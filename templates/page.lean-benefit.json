@@ -9,235 +9,184 @@
  */
 {
   "sections": {
-    "hero_carousel_tdHVay": {
-      "type": "hero-carousel",
+    "hero": {
+      "type": "tbm-benefit-hero",
       "blocks": {
-        "slide_eGdG3z": {
-          "type": "slide",
+        "pt1": {
+          "type": "point",
           "settings": {
-            "img_mobile": "shopify://shop_images/pexels-pavel-danilyuk-8001234_4c7e434f-184b-4589-90ed-46048cf57904.jpg",
-            "img_desktop": "shopify://shop_images/pexels-pavel-danilyuk-8038354_b7f7b141-5fb9-4785-bae3-0b4c98c1b88f.jpg",
-            "overlay_color": "bs-body-color-rgb",
-            "overlay_opacity": 30,
-            "overlay_blur": 0,
-            "caption_position_mobile": "carousel-caption-mobile-center",
-            "caption_text_align_mobile": "text-center",
-            "caption_position_desktop": "carousel-caption-desktop-center",
-            "caption_text_align_desktop": "text-desktop-center",
-            "caption_max_width": "900",
-            "caption_animation": "animate__fadeInUp",
-            "subtitle": "Developed By Jhango",
-            "subtitle_font_size": "fs-md",
-            "title": "The Most Versatile Shopify Theme",
-            "title_font_size": "h2",
-            "description": "<p>Best in class for customization options, yet extreme performance</p>",
-            "description_font_size": "fs-lg",
-            "btn_primary_text": "",
-            "btn_primary_color": "btn-primary",
-            "btn_primary_font_size": "fs-md",
-            "btn_primary_url": "",
-            "btn_secondary_text": "",
-            "btn_secondary_color": "btn-secondary",
-            "btn_secondary_font_size": "fs-md",
-            "btn_secondary_url": ""
+            "position": "tl",
+            "icon": "sprout",
+            "title": "Bold flavours, natural ingredients"
+          }
+        },
+        "pt2": {
+          "type": "point",
+          "settings": {
+            "position": "tr",
+            "icon": "no_sugar",
+            "title": "Zero added sugar"
+          }
+        },
+        "pt3": {
+          "type": "point",
+          "settings": {
+            "position": "bl",
+            "icon": "recycle",
+            "title": "Plant based, plastic-free pyramid bags"
+          }
+        },
+        "pt4": {
+          "type": "point",
+          "settings": {
+            "position": "br",
+            "icon": "flame",
+            "title": "Supports your active routine"
           }
         }
       },
       "block_order": [
-        "slide_eGdG3z"
+        "pt1",
+        "pt2",
+        "pt3",
+        "pt4"
       ],
       "settings": {
-        "border_top_width": 0,
-        "border_bottom_width": 0,
-        "border_color": "border-body",
-        "border_opacity": 100,
-        "text_color": "text-white",
-        "carousel_controls": true,
-        "carousel_indicators": true,
-        "carousel_transition": "slide",
-        "carousel_transition_duration": 500,
-        "carousel_autoplay": 5,
-        "carousel_effect": "carousel-zoom-in",
-        "media_mobile_height": 400,
-        "media_desktop_height": 500,
-        "media_adapt": false,
-        "media_full": false,
-        "pt": 0,
-        "pb": 0
+        "eyebrow": "Inside every dip",
+        "title": "Why you'll love <em>Daily Lean</em>",
+        "text": "",
+        "img_w": 340,
+        "img_w_mobile": 200,
+        "float": true,
+        "float_speed": 5,
+        "glow": true,
+        "arrows": true,
+        "link_points": true,
+        "mobile_layout": "grid",
+        "c_icon_bg": "#e4f5c8",
+        "c_icon": "#1f7a35",
+        "c_title": "#1b5e2b",
+        "c_arrow": "#1f7a35",
+        "pt": 40,
+        "pb": 56
       }
     },
-    "18e3bb8e-f1ba-421c-91c3-37c1c5b25a2a": {
-      "type": "separator",
-      "disabled": true,
-      "settings": {
-        "bg_color": "bg-body text-body",
-        "bg_opacity": 10,
-        "height": 1,
-        "container": "true",
-        "container_max_width": "",
-        "pt": 0,
-        "pb": 0
-      }
-    },
-    "91fa2e27-741f-431f-b658-c6ce03d0f6eb": {
-      "type": "page-content",
-      "settings": {
-        "bg_color": "bg-body",
-        "bg_opacity": 100,
-        "bg_gradient_opacity": 5,
-        "bg_gradient_direction": 180,
-        "text_color": "text-body",
-        "border_top_width": 0,
-        "border_bottom_width": 0,
-        "border_color": "border-body",
-        "border_opacity": 10,
-        "container_max_width": "800",
-        "show_title": true,
-        "title_font_size": "h1",
-        "description_font_size": "fs-md",
-        "pt": 9,
-        "pb": 9
-      }
-    },
-    "54fb0ae0-8c55-432c-8b0a-1211e6ba4a0e": {
-      "type": "card-list",
+    "details": {
+      "type": "tbm-benefit-details",
       "blocks": {
-        "template--15889379819659__54fb0ae0-8c55-432c-8b0a-1211e6ba4a0e-item-1": {
-          "type": "item",
+        "b1": {
+          "type": "point",
           "settings": {
-            "img": "shopify://shop_images/pexels-pavel-danilyuk-8001285_90ae7f40-9b94-40a6-a6ef-4f51b60a7fe2.jpg",
-            "title": "John Doe",
-            "description": "<p>CEO & Founder</p>",
-            "btn_text": "Learn more",
-            "btn_url": ""
+            "icon": "sprout",
+            "title": "Bold flavours, natural ingredients",
+            "text": "<p>[Sample] A short line about the botanicals in Daily Lean. Replace with the real ingredients.</p>",
+            "chips": ""
           }
         },
-        "template--15889379819659__54fb0ae0-8c55-432c-8b0a-1211e6ba4a0e-item-2": {
-          "type": "item",
+        "b2": {
+          "type": "point",
           "settings": {
-            "img": "shopify://shop_images/pexels-pavel-danilyuk-8001234_4c7e434f-184b-4589-90ed-46048cf57904.jpg",
-            "title": "Jane Doe",
-            "description": "<p>Marketing</p>",
-            "btn_text": "Learn more",
-            "btn_url": ""
+            "icon": "no_sugar",
+            "title": "Zero added sugar",
+            "text": "<p>Nothing sweetened, nothing hidden. Just the natural taste of the herbs, so you can enjoy a cup any time of day.</p>",
+            "chips": ""
           }
         },
-        "template--15889379819659__54fb0ae0-8c55-432c-8b0a-1211e6ba4a0e-item-4": {
-          "type": "item",
+        "b3": {
+          "type": "point",
           "settings": {
-            "img": "shopify://shop_images/pexels-pavel-danilyuk-8038354_b7f7b141-5fb9-4785-bae3-0b4c98c1b88f.jpg",
-            "title": "Jim Doe",
-            "description": "<p>Sales</p>",
-            "btn_text": "Learn more",
-            "btn_url": ""
+            "icon": "recycle",
+            "title": "Plant based, plastic-free pyramid bags",
+            "text": "<p>Our roomy pyramid bags are made from plant-based material, so the leaves have space to open up and there's no plastic in your cup.</p>",
+            "chips": "Plant based,Plastic free"
           }
         },
-        "template--15889379819659__54fb0ae0-8c55-432c-8b0a-1211e6ba4a0e-item-3": {
-          "type": "item",
+        "b4": {
+          "type": "point",
           "settings": {
-            "img": "shopify://shop_images/pexels-pavel-danilyuk-8001065.jpg",
-            "title": "Jill Doe",
-            "description": "<p>Developer</p>",
-            "btn_text": "Learn more",
-            "btn_url": ""
+            "icon": "flame",
+            "title": "Supports your active routine",
+            "text": "<p>[Sample] A light, zero-sugar cup that fits around meals and workouts. Replace with your approved wording.</p>",
+            "chips": ""
           }
         }
       },
       "block_order": [
-        "template--15889379819659__54fb0ae0-8c55-432c-8b0a-1211e6ba4a0e-item-1",
-        "template--15889379819659__54fb0ae0-8c55-432c-8b0a-1211e6ba4a0e-item-2",
-        "template--15889379819659__54fb0ae0-8c55-432c-8b0a-1211e6ba4a0e-item-4",
-        "template--15889379819659__54fb0ae0-8c55-432c-8b0a-1211e6ba4a0e-item-3"
+        "b1",
+        "b2",
+        "b3",
+        "b4"
       ],
       "settings": {
-        "bg_color": "bg-body",
-        "bg_opacity": 0,
-        "bg_gradient_opacity": 5,
-        "bg_gradient_direction": 0,
-        "text_color": "text-primary",
-        "border_top_width": 0,
-        "border_bottom_width": 0,
-        "border_color": "border-primary",
-        "border_opacity": 50,
-        "container_max_width": "",
-        "header_title": "Our Team",
-        "header_title_font_size": "h3",
-        "header_description": "<p>Add on optional description for this section</p>",
-        "header_description_font_size": "fs-md",
-        "item_bg_color": "bg-body",
-        "item_bg_opacity": 100,
-        "item_bg_gradient_opacity": 0,
-        "item_bg_gradient_direction": 180,
-        "item_text_color": "text-primary",
-        "item_border_width": 0,
-        "item_border_color": "border-primary",
-        "item_border_opacity": 100,
-        "item_shadow": "shadow-md",
-        "item_text_align": "text-center",
-        "item_img_ratio": "ratio-4x3",
-        "item_title_font_size": "h5",
-        "item_description_font_size": "fs-md",
-        "item_btn_color": "btn-primary",
-        "item_btn_size": "btn-sm",
-        "breakpoint_mobile": 1,
-        "breakpoint_tablet": 2,
-        "breakpoint_desktop": 4,
-        "pt": 5,
-        "pb": 10
+        "eyebrow": "What it means",
+        "title": "Every benefit, <em>explained</em>",
+        "text": "Here's what each point means for your daily cup.",
+        "layout": "cards",
+        "numbers": true,
+        "note": "These statements describe traditional uses and are not intended to diagnose, treat or cure any condition.",
+        "c_icon_bg": "#e4f5c8",
+        "c_icon": "#1f7a35",
+        "pt": 32,
+        "pb": 56
       }
     },
-    "664feedb-7180-4e8f-a84d-1cf45bc1dd42": {
-      "type": "richtext",
+    "ingredients": {
+      "type": "tbm-benefit-ingredients",
+      "blocks": {
+        "i1": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Ingredient 1",
+            "tag": "Sample",
+            "art": "leaf",
+            "benefit": "[Sample] Replace with what this ingredient does.",
+            "good_for": "Tag",
+            "tint": "#c8f169"
+          }
+        },
+        "i2": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Ingredient 2",
+            "tag": "Sample",
+            "art": "ginger",
+            "benefit": "[Sample] Replace with what this ingredient does.",
+            "good_for": "Tag",
+            "tint": "#ffd98a"
+          }
+        },
+        "i3": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Ingredient 3",
+            "tag": "Sample",
+            "art": "citrus",
+            "benefit": "[Sample] Replace with what this ingredient does.",
+            "good_for": "Tag",
+            "tint": "#ffe27a"
+          }
+        }
+      },
+      "block_order": [
+        "i1",
+        "i2",
+        "i3"
+      ],
       "settings": {
-        "bg_color": "bg-body",
-        "bg_opacity": 100,
-        "bg_gradient_opacity": 5,
-        "bg_gradient_direction": 180,
-        "text_color": "text-primary",
-        "border_top_width": 0,
-        "border_bottom_width": 0,
-        "border_color": "border-body",
-        "border_opacity": 100,
-        "container_max_width": "900",
-        "text_align": "text-center",
-        "subtitle": "Optional Subtitle",
-        "subtitle_font_size": "fs-md",
-        "title": "Want to get in touch?!",
-        "title_font_size": "h3",
-        "description": "<p>Please contact us anytime from Monday to Friday</p>",
-        "description_font_size": "",
-        "btn_primary_text": "Contact us",
-        "btn_primary_url": "shopify://pages/contact-us",
-        "btn_primary_color": "btn-light-primary",
-        "btn_primary_size": "btn-md",
-        "btn_secondary_text": "",
-        "btn_secondary_url": "",
-        "btn_secondary_color": "btn-secondary",
-        "btn_secondary_size": "btn-md",
-        "pt": 8,
-        "pb": 12
-      }
-    },
-    "cfc6ff50-e3a5-4219-8350-f2db73f829c8": {
-      "type": "separator",
-      "disabled": true,
-      "settings": {
-        "bg_color": "bg-light text-body",
-        "bg_opacity": 10,
-        "height": 1,
-        "container": "container",
-        "container_max_width": "",
-        "pt": 0,
-        "pb": 0
+        "eyebrow": "What's inside",
+        "title": "What's in your <em>cup</em>",
+        "text": "Real botanicals, nothing hidden. Tap a card to see what each one does.",
+        "flip_hint": "tap to see what it does",
+        "cols_desktop": 5,
+        "note": "Traditional uses shown. Not intended to diagnose, treat or cure any condition.",
+        "pt": 40,
+        "pb": 64
       }
     }
   },
   "order": [
-    "hero_carousel_tdHVay",
-    "18e3bb8e-f1ba-421c-91c3-37c1c5b25a2a",
-    "91fa2e27-741f-431f-b658-c6ce03d0f6eb",
-    "54fb0ae0-8c55-432c-8b0a-1211e6ba4a0e",
-    "664feedb-7180-4e8f-a84d-1cf45bc1dd42",
-    "cfc6ff50-e3a5-4219-8350-f2db73f829c8"
+    "hero",
+    "details",
+    "ingredients"
   ]
 }
