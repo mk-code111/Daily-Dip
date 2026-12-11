@@ -1,6 +1,12 @@
 /* ==========================================================================
    TBM · Blog + TBM · Article (sections/tbm-blog.liquid, sections/tbm-article.liquid)
    ========================================================================== */
+.tbm-bl {
+  --tbm-ink: #1c1c1c; --tbm-green: #1f7a35; --tbm-lime: #c8f169; --tbm-yellow: #ffd23f; --tbm-chip: #e9f7d0; --tbm-cream: #fbf8ef;
+  --tbm-font-head: "Fredoka", "Arial Rounded MT Bold", system-ui, sans-serif;
+  --tbm-font-body: "Poppins", system-ui, sans-serif;
+}
+.tbm-bl *, .tbm-bl *::before, .tbm-bl *::after { box-sizing: border-box; }
 .tbm-bl { padding: var(--bl-pt, 32px) 0 var(--bl-pb, 64px); color: var(--tbm-ink, #1c1c1c); font-family: var(--tbm-font-body); }
 .tbm-bl__wrap { max-width: 1200px; margin: 0 auto; padding: 0 16px; }
 
