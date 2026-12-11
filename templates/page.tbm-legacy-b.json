@@ -1,0 +1,239 @@
+{
+  "sections": {
+    "s9_image_compare": {
+      "type": "image-compare",
+      "settings": {},
+      "blocks": {
+        "b0": {
+          "type": "image",
+          "settings": {}
+        },
+        "b1": {
+          "type": "text",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "b0",
+        "b1"
+      ]
+    },
+    "s10_lookbook": {
+      "type": "lookbook",
+      "settings": {}
+    },
+    "s11_parallax_media": {
+      "type": "parallax-media",
+      "settings": {}
+    },
+    "s12_sticky_media": {
+      "type": "sticky-media",
+      "settings": {},
+      "blocks": {
+        "b0": {
+          "type": "slide",
+          "settings": {}
+        },
+        "b1": {
+          "type": "slide",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "b0",
+        "b1"
+      ]
+    },
+    "s13_testimonials": {
+      "type": "testimonials",
+      "settings": {},
+      "blocks": {
+        "b0": {
+          "type": "item",
+          "settings": {
+            "title": "First Testimonial",
+            "description": "<p>\"Shopping at [Store Name] has been an absolute delight! The carefully curated selection of products is a testament to the store's commitment to quality. From trendy fashion pieces to unique home decor items, every product exudes style and craftsmanship.\"</p>"
+          }
+        },
+        "b1": {
+          "type": "item",
+          "settings": {
+            "title": "Second Testimonial",
+            "description": "<p>\"Shopping at [Store Name] has been an absolute delight! The carefully curated selection of products is a testament to the store's commitment to quality. From trendy fashion pieces to unique home decor items, every product exudes style and craftsmanship.\"</p>"
+          }
+        },
+        "b2": {
+          "type": "item",
+          "settings": {
+            "title": "Third Testimonial",
+            "description": "<p>\"Shopping at [Store Name] has been an absolute delight! The carefully curated selection of products is a testament to the store's commitment to quality. From trendy fashion pieces to unique home decor items, every product exudes style and craftsmanship.\"</p>"
+          }
+        },
+        "b3": {
+          "type": "item",
+          "settings": {
+            "title": "Fourth Testimonial",
+            "description": "<p>\"Shopping at [Store Name] has been an absolute delight! The carefully curated selection of products is a testament to the store's commitment to quality. From trendy fashion pieces to unique home decor items, every product exudes style and craftsmanship.\"</p>"
+          }
+        },
+        "b4": {
+          "type": "item",
+          "settings": {
+            "title": "Fifth Testimonial",
+            "description": "<p>\"Shopping at [Store Name] has been an absolute delight! The carefully curated selection of products is a testament to the store's commitment to quality. From trendy fashion pieces to unique home decor items, every product exudes style and craftsmanship.\"</p>"
+          }
+        },
+        "b5": {
+          "type": "item",
+          "settings": {
+            "title": "Sixth Testimonial",
+            "description": "<p>\"Shopping at [Store Name] has been an absolute delight! The carefully curated selection of products is a testament to the store's commitment to quality. From trendy fashion pieces to unique home decor items, every product exudes style and craftsmanship.\"</p>"
+          }
+        }
+      },
+      "block_order": [
+        "b0",
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5"
+      ]
+    },
+    "s14_trust_icons": {
+      "type": "trust-icons",
+      "settings": {},
+      "blocks": {
+        "b0": {
+          "type": "item",
+          "settings": {
+            "title": "Outstanding Quality",
+            "description": "<p>We pride ourselves to offer only the best quality in class. No compromises.</p>"
+          }
+        },
+        "b1": {
+          "type": "item",
+          "settings": {
+            "title": "Free Shipping",
+            "description": "<p>Enjoy free shipping on every order above \u20b9499.</p>"
+          }
+        },
+        "b2": {
+          "type": "item",
+          "settings": {
+            "title": "Free Retuns",
+            "description": "<p>Have peace of mind with our free return policy. Terms may apply.</p>"
+          }
+        },
+        "b3": {
+          "type": "item",
+          "settings": {
+            "title": "Secure payments",
+            "description": "<p>100% secure and protected payments. Shop with your preferred option.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "b0",
+        "b1",
+        "b2",
+        "b3"
+      ]
+    },
+    "s15_countdown": {
+      "type": "countdown",
+      "settings": {},
+      "blocks": {
+        "b0": {
+          "type": "countdown",
+          "settings": {}
+        },
+        "b1": {
+          "type": "text",
+          "settings": {
+            "subtitle": "Optional Subtitle",
+            "title": "Countdown",
+            "description": "<p>Use this section to showcase your latest offers that require a sense of urgency.</p>",
+            "btn_primary_text": "Primary button",
+            "btn_secondary_text": "Secondary button"
+          }
+        }
+      },
+      "block_order": [
+        "b0",
+        "b1"
+      ]
+    },
+    "s16_faq": {
+      "type": "faq",
+      "settings": {},
+      "blocks": {
+        "b0": {
+          "type": "item",
+          "settings": {
+            "title": "Where do you ship?",
+            "description": "<p>We ship all around the world... Please provide here you own shipping information, including times, prices, options etc.</p>"
+          }
+        },
+        "b1": {
+          "type": "item",
+          "settings": {
+            "title": "How long will it take to receive my order",
+            "description": "<p>This depends on whether it is an International or a Domestic order. All orders within the U.S. are considered domestic orders and they are shipped and delivered within 2-5 business days. Please see International Orders for more details.</p>"
+          }
+        },
+        "b2": {
+          "type": "item",
+          "settings": {
+            "title": "What payment methods do you support?",
+            "description": "<p>We accept PayPal, Visa, MasterCard, Discover, and American Express but feel free to contact us for other payment options.</p>"
+          }
+        },
+        "b3": {
+          "type": "item",
+          "settings": {
+            "title": "How can I track my order?",
+            "description": "<p>We will send tracking information to the e-mail address associated with your order once the item has shipped. If you have not received your tracking information and it has been over 2 business day, please contact us at (012) 123 - 4567</p>"
+          }
+        },
+        "b4": {
+          "type": "item",
+          "settings": {
+            "title": "Can I order as a gift for someone else?",
+            "description": "<p>When ordering as a gift for someone, be sure to enter in your email address to receive all summary information but enter in the recipient\u2019s name and shipping information. We will be sure to keep all prices and receipts out of the package.</p>"
+          }
+        },
+        "b5": {
+          "type": "item",
+          "settings": {
+            "title": "How can I get a refund for my order?",
+            "description": "<p>If for any reason you are not completely satisfied with your purchase, within 30 days of placing your order, we will refund you for your purchase with no questions asked.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "b0",
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5"
+      ]
+    },
+    "s17_contact_form": {
+      "type": "contact-form",
+      "settings": {}
+    }
+  },
+  "order": [
+    "s9_image_compare",
+    "s10_lookbook",
+    "s11_parallax_media",
+    "s12_sticky_media",
+    "s13_testimonials",
+    "s14_trust_icons",
+    "s15_countdown",
+    "s16_faq",
+    "s17_contact_form"
+  ]
+}
