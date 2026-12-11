@@ -1,0 +1,127 @@
+{%- comment -%}
+  TBM · Article — a single story in the DailyDip style: back link, tags, title,
+  meta, rounded cover, readable content, share row, comments and related stories.
+  Styles: assets/tbm-blog.css
+{%- endcomment -%}
+{{ 'tbm-blog.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign s = section.settings
+  assign words = article.content | strip_html | split: ' ' | size
+  assign mins = words | divided_by: 200 | at_least: 1
+  assign share_url = shop.url | append: article.url
+-%}
+<style>
+  #shopify-section-{{ section.id }} { --bl-pt: {{ s.pt }}px; --bl-pb: {{ s.pb }}px; }
+</style>
+
+<article class="tbm-bl tbm-ar">
+  <div class="tbm-bl__wrap tbm-ar__wrap">
+    <a class="tbm-ar__back" href="{{ blog.url }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>Back to {{ blog.title | escape }}</a>
+
+    <header class="tbm-ar__head">
+      {%- if s.show_tags and article.tags.size > 0 -%}
+        <ul class="tbm-ar__tags" role="list">
+          {%- for t in article.tags -%}<li><a class="tbm-bl__chip" href="{{ blog.url }}/tagged/{{ t | handleize }}">{{ t | escape }}</a></li>{%- endfor -%}
+        </ul>
+      {%- endif -%}
+      <h1 class="tbm-ar__h1">{{ article.title | escape }}</h1>
+      <p class="tbm-bl__meta tbm-ar__meta">
+        <time datetime="{{ article.published_at | date: '%Y-%m-%d' }}">{{ article.published_at | date: '%d %B %Y' }}</time>
+        {%- if s.show_author and article.author != blank -%}<span aria-hidden="true">·</span><span>By {{ article.author | escape }}</span>{%- endif -%}
+        <span aria-hidden="true">·</span><span>{{ mins }} min read</span>
+      </p>
+    </header>
+
+    {%- if s.show_image and article.image -%}
+      <figure class="tbm-ar__cover">
+        {{ article.image | image_url: width: 1600 | image_tag: loading: 'eager', widths: '600, 900, 1200, 1600', sizes: '(min-width: 990px) 900px, 100vw', alt: article.image.alt | default: article.title }}
+      </figure>
+    {%- endif -%}
+
+    <div class="tbm-ar__rte">{{ article.content }}</div>
+
+    {%- if s.show_share -%}
+      <div class="tbm-ar__share">
+        <span class="tbm-ar__share-l">Share this story</span>
+        <a class="tbm-ar__sb" href="https://wa.me/?text={{ article.title | url_encode }}%20{{ share_url | url_encode }}" target="_blank" rel="noopener" aria-label="Share on WhatsApp"><svg viewBox="0 0 24 24"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 1c-1-.5-2-1.5-2.5-2.5l1-1-1-2z"/></svg></a>
+        <a class="tbm-ar__sb" href="https://www.facebook.com/sharer/sharer.php?u={{ share_url | url_encode }}" target="_blank" rel="noopener" aria-label="Share on Facebook"><svg viewBox="0 0 24 24"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H8v4h2v6h4v-6h3l1-4h-4V8z"/></svg></a>
+        <a class="tbm-ar__sb" href="https://twitter.com/intent/tweet?text={{ article.title | url_encode }}&url={{ share_url | url_encode }}" target="_blank" rel="noopener" aria-label="Share on X"><svg viewBox="0 0 24 24"><path d="M4 4l16 16M20 4L4 20"/></svg></a>
+        <button type="button" class="tbm-ar__sb" data-tbm-copy="{{ share_url }}" aria-label="Copy link"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></button>
+        <span class="tbm-ar__copied" role="status" aria-live="polite"></span>
+      </div>
+    {%- endif -%}
+
+    {%- if s.show_comments and blog.comments_enabled? -%}
+      <section class="tbm-ar__comments" aria-labelledby="tbm-ar-c">
+        <h2 class="tbm-ar__h2" id="tbm-ar-c">Comments{% if article.comments_count > 0 %} ({{ article.comments_count }}){% endif %}</h2>
+        {%- paginate article.comments by 10 -%}
+          {%- for comment in article.comments -%}
+            <div class="tbm-ar__c">
+              <p class="tbm-ar__c-who">{{ comment.author | escape }} <span>{{ comment.created_at | date: '%d %b %Y' }}</span></p>
+              <div class="tbm-ar__c-body">{{ comment.content }}</div>
+            </div>
+          {%- endfor -%}
+        {%- endpaginate -%}
+        {%- form 'new_comment', article, class: 'tbm-ar__form' -%}
+          {%- if form.posted_successfully? -%}
+            <p class="tbm-ar__ok">{% if blog.moderated? %}Thanks! Your comment will show once it's approved.{% else %}Thanks for your comment!{% endif %}</p>
+          {%- endif -%}
+          {%- if form.errors -%}<p class="tbm-ar__err">{{ form.errors | default_errors }}</p>{%- endif -%}
+          <div class="tbm-ar__row">
+            <label>Name<input type="text" name="comment[author]" value="{{ form.author }}" autocomplete="name" required></label>
+            <label>Email<input type="email" name="comment[email]" value="{{ form.email }}" autocomplete="email" required></label>
+          </div>
+          <label>Comment<textarea name="comment[body]" rows="4" required>{{ form.body }}</textarea></label>
+          <button type="submit" class="tbm-btn tbm-ar__submit">Post comment</button>
+        {%- endform -%}
+      </section>
+    {%- endif -%}
+  </div>
+
+  {%- if s.show_related -%}
+    {%- assign shown = 0 -%}
+    {%- capture rel -%}
+      {%- for a in blog.articles -%}
+        {%- if a.id != article.id and shown < 3 -%}
+          {%- assign shown = shown | plus: 1 -%}
+          {%- render 'tbm-article-card', article: a, featured: false, show_excerpt: false, show_date: true, show_read_time: true, i: shown -%}
+        {%- endif -%}
+      {%- endfor -%}
+    {%- endcapture -%}
+    {%- if shown > 0 -%}
+      <div class="tbm-bl__wrap tbm-ar__related">
+        <h2 class="tbm-ar__h2 tbm-ar__rel-h">{{ s.related_title | escape }}</h2>
+        <ul class="tbm-bl__grid" role="list" style="--bl-cols: 3;">{{ rel }}</ul>
+      </div>
+    {%- endif -%}
+  {%- endif -%}
+</article>
+
+<script>
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-tbm-copy]'); if (!b) return;
+    var out = b.parentNode.querySelector('.tbm-ar__copied');
+    var done = function () { if (out) { out.textContent = 'Link copied'; setTimeout(function () { out.textContent = ''; }, 2000); } };
+    if (navigator.clipboard) navigator.clipboard.writeText(b.dataset.tbmCopy).then(done, done); else done();
+  });
+</script>
+
+{% schema %}
+{
+  "name": "TBM · Article",
+  "tag": "div",
+  "class": "tbm-ar-section",
+  "settings": [
+    { "type": "checkbox", "id": "show_image", "label": "Show cover image", "default": true },
+    { "type": "checkbox", "id": "show_tags", "label": "Show tags", "default": true },
+    { "type": "checkbox", "id": "show_author", "label": "Show author", "default": true },
+    { "type": "checkbox", "id": "show_share", "label": "Show share buttons", "default": true },
+    { "type": "checkbox", "id": "show_comments", "label": "Show comments (when the blog allows them)", "default": true },
+    { "type": "checkbox", "id": "show_related", "label": "Show more stories", "default": true },
+    { "type": "text", "id": "related_title", "label": "More stories title", "default": "More from the blog" },
+    { "type": "range", "id": "pt", "label": "Top padding", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 28 },
+    { "type": "range", "id": "pb", "label": "Bottom padding", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 64 }
+  ],
+  "enabled_on": { "templates": [ "article" ] }
+}
+{% endschema %}
