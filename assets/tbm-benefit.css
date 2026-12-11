@@ -308,7 +308,7 @@ a.tbm-bh__pt:focus-visible { outline: 2px solid var(--tbm-green, #1f7a35); outli
   .tbm-bh { --bh-ring: calc(min(var(--bh-img-w, 340px), 30vw) * 1.08); }
 }
 @media (max-width: 749px) {
-  .tbm-bh { --bh-ring: calc(var(--bh-img-w-m, 200px) * 1.12); }
+  .tbm-bh { --bh-ring: min(calc(var(--bh-img-w-m, 200px) * 1.1), calc(50vw - 22px)); }
   .tbm-bh--m-orbit { --bh-ring: calc(min(var(--bh-img-w-m, 160px), 32vw) * 1.12); }
   .tbm-bh__chips { gap: 8px; margin-top: 14px; }
   .tbm-bh__chips li { padding: 7px 11px; font-size: 12px; }
