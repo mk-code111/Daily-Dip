@@ -1,0 +1,55 @@
+{
+  "sections": {
+    "s0_product_main": {
+      "type": "product-main",
+      "settings": {}
+    },
+    "s1_product_main_v2": {
+      "type": "product-main-v2",
+      "settings": {}
+    },
+    "s2_cross_sells": {
+      "type": "cross-sells",
+      "settings": {},
+      "blocks": {
+        "b0": {
+          "type": "product",
+          "settings": {}
+        },
+        "b1": {
+          "type": "product",
+          "settings": {}
+        },
+        "b2": {
+          "type": "product",
+          "settings": {}
+        },
+        "b3": {
+          "type": "product",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "b0",
+        "b1",
+        "b2",
+        "b3"
+      ]
+    },
+    "s3_recommended_products": {
+      "type": "recommended-products",
+      "settings": {}
+    },
+    "s4_sticky_atc": {
+      "type": "sticky-atc",
+      "settings": {}
+    }
+  },
+  "order": [
+    "s0_product_main",
+    "s1_product_main_v2",
+    "s2_cross_sells",
+    "s3_recommended_products",
+    "s4_sticky_atc"
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "sections": {
+    "s0_collection_header": {
+      "type": "collection-header",
+      "settings": {},
+      "blocks": {
+        "b0": {
+          "type": "mobile",
+          "settings": {}
+        },
+        "b1": {
+          "type": "desktop",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "b0",
+        "b1"
+      ]
+    },
+    "s1_collection_utilities": {
+      "type": "collection-utilities",
+      "settings": {}
+    },
+    "s2_collection_products": {
+      "type": "collection-products",
+      "settings": {}
+    },
+    "s3_collection_bundle": {
+      "type": "collection-bundle",
+      "settings": {},
+      "blocks": {
+        "b0": {
+          "type": "tier",
+          "settings": {
+            "qty": 3,
+            "discount": 10
+          }
+        },
+        "b1": {
+          "type": "tier",
+          "settings": {
+            "qty": 6,
+            "discount": 20
+          }
+        },
+        "b2": {
+          "type": "tier",
+          "settings": {
+            "qty": 9,
+            "discount": 30
+          }
+        }
+      },
+      "block_order": [
+        "b0",
+        "b1",
+        "b2"
+      ]
+    }
+  },
+  "order": [
+    "s0_collection_header",
+    "s1_collection_utilities",
+    "s2_collection_products",
+    "s3_collection_bundle"
+  ]
+}
