@@ -12,7 +12,7 @@
     --bx-pt: {{ s.pt }}px; --bx-pb: {{ s.pb }}px;
   }
 </style>
-<section data-tbm-benefits class="tbm-pdp tbm-bx tbm-bx--{{ s.layout }}{% if s.c_bg == blank %} tbm-bx--clear{% endif %}">
+<section id="tbm-benefits-{{ section.id }}" data-tbm-benefits class="tbm-pdp tbm-bx tbm-bx--{{ s.layout }}{% if s.c_bg == blank %} tbm-bx--clear{% endif %}">
   <div class="tbm-pdp__wrap">
     {%- if s.eyebrow != blank or s.title != blank or s.text != blank -%}
       <header class="tbm-bx__head" data-tbm-reveal>

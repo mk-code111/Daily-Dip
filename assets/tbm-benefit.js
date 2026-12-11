@@ -11,6 +11,15 @@
       }), { threshold: 0.18, rootMargin: '0px 0px -6% 0px' })
     : null;
 
+  // scroll helper: works with or without a smooth-scroll library on the page
+  const goTo = (t) => {
+    const head = document.querySelector('.tbm-hd, header.tbm-header, .shopify-section-group-header-group');
+    const off = Math.min(140, (head ? head.getBoundingClientRect().height : 80) + 16);
+    const y = Math.max(0, t.getBoundingClientRect().top + window.scrollY - off);
+    if (window.lenis && typeof window.lenis.scrollTo === 'function') { window.lenis.scrollTo(y); return; }
+    window.scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' });
+  };
+
   const init = (scope = document) => {
     scope.querySelectorAll('[data-tbm-reveal]').forEach((el) => {
       if (el.dataset.revealReady) return;
@@ -27,7 +36,7 @@
     if (!t) return;
     e.preventDefault();
     t.classList.add('is-in');
-    t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    goTo(t);
     t.classList.remove('is-flash'); void t.offsetWidth; t.classList.add('is-flash');
     history.replaceState(null, '', a.getAttribute('href'));
   });
@@ -42,7 +51,7 @@
       || (hero && hero.nextElementSibling);
     if (!t) return;
     e.preventDefault();
-    t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    goTo(t);
   });
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => init()); else init();
