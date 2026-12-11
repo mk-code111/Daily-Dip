@@ -320,3 +320,6 @@ a.tbm-bh__pt:focus-visible { outline: 2px solid var(--tbm-green, #1f7a35); outli
   .tbm-bh--c-dotted .tbm-bh__arrow { clip-path: none !important; }
 }
 .tbm-bx { scroll-margin-top: 96px; }
+/* decorative layers never block taps */
+.tbm-bh__media::before, .tbm-bh__shadow, .tbm-bh__ring { pointer-events: none; }
+.tbm-bh__more-wrap { position: relative; z-index: 3; }
