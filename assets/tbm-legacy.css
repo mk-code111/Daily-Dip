@@ -176,4 +176,4 @@
 
 /* boxes drawn with the old theme's border utilities: soft hairline + white card */
 .tbm-legacy :is(.border-body, .border-primary, .border-secondary, .border-dark) { border-color: rgba(70, 64, 40, .12) !important; --bs-border-opacity: 1 !important; }
-.tbm-legacy .bg-body:is([class*="shadow"], [class*="border-"]):not(section) { --bs-body-bg-rgb: 255, 255, 255; border-radius: 18px; box-shadow: var(--tl-card) !important; }
+.tbm-legacy :not(.tbm-legacy) > .bg-body:is([class*="shadow"], [class*="border-"]):not(section) { --bs-body-bg-rgb: 255, 255, 255; border-radius: 18px; box-shadow: var(--tl-card) !important; }
