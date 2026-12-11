@@ -59,6 +59,7 @@
 
   {{ 'tbm-cart.css' | asset_url | stylesheet_tag }}
   {{ 'tbm-ui.css' | asset_url | stylesheet_tag }}
+  {{ 'tbm-legacy.css' | asset_url | stylesheet_tag }}
   {%- if settings.tex_on -%}{{ 'tbm-texture.css' | asset_url | stylesheet_tag }}{%- endif -%}
   <script src="{{ 'tbm-cart.js' | asset_url }}" defer></script>
   {% liquid
