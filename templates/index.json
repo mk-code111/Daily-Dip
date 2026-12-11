@@ -388,7 +388,7 @@
             "video": "shopify://files/videos/t2.mp4",
             "video_autoplay": true,
             "caption": "gut care, sorted",
-            "product": "malanchi-pappaya-body-whitening",
+            "product": "daily-sleep",
             "product_bg_color": "#fff8e6",
             "product_text_color": "#1c1c1c",
             "button_action": "view",
@@ -639,7 +639,7 @@
             "location": "Pune",
             "rating": 4,
             "quote": "I swapped my evening coffee for Daily Sleep and I'm actually winding down now. Tastes lovely too.",
-            "product": "malanchi-pappaya-body-whitening",
+            "product": "daily-sleep",
             "product_label": "Daily Sleep",
             "verified": true,
             "tone": "auto"
@@ -704,7 +704,7 @@
             "location": "Chennai",
             "rating": 5,
             "quote": "Two weeks of Sleep and I fall asleep without scrolling for an hour. Big win.",
-            "product": "malanchi-pappaya-body-whitening",
+            "product": "daily-sleep",
             "product_label": "Daily Sleep",
             "verified": true,
             "tone": "auto"
