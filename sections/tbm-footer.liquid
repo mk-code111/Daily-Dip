@@ -234,6 +234,26 @@
           {%- assign year = 'now' | date: '%Y' -%}
           {{ s.copyright | replace: '[year]', year | escape }}
         {%- endif -%}
+        {%- comment -%}
+          ==================================================================
+          DEVELOPER CREDIT — "Developed by The Bronco Media"
+          Shown next to the copyright in the footer bottom bar.
+          Edit in Theme editor → TBM · Footer → "Developer credit" settings
+          (credit_show / credit_text / credit_name / credit_link / credit_new_tab).
+          Styles: assets/tbm-footer.css → search "DEVELOPER CREDIT".
+          ==================================================================
+        {%- endcomment -%}
+        {%- if s.credit_show and s.credit_name != blank -%}
+          <span class="tbm-ft__credit">
+            {%- if s.credit_text != blank -%}{{ s.credit_text | escape }} {% endif -%}
+            {%- if s.credit_link != blank -%}
+              <a class="tbm-ft__credit-link" href="{{ s.credit_link | escape }}"{% if s.credit_new_tab %} target="_blank" rel="noopener"{% endif %}>{{ s.credit_name | escape }}</a>
+            {%- else -%}
+              <strong class="tbm-ft__credit-link">{{ s.credit_name | escape }}</strong>
+            {%- endif -%}
+          </span>
+        {%- endif -%}
+        {%- comment -%} ===== END DEVELOPER CREDIT ===== {%- endcomment -%}
       </p>
       {%- if s.show_policies and shop.policies.size > 0 -%}
         <ul class="tbm-ft__policies" role="list">
@@ -318,6 +338,13 @@
     { "type": "checkbox", "id": "show_wordmark", "label": "Big wordmark", "default": true, "info": "Large outlined brand name that fills with tea as it scrolls into view." },
     { "type": "text", "id": "wordmark_text", "label": "Wordmark text", "info": "Leave empty to use the store name." },
     { "type": "text", "id": "copyright", "label": "Copyright", "default": "© [year] DailyDip. Brewed with care in India.", "info": "[year] becomes the current year." },
+    { "type": "header", "content": "Developer credit" },
+    { "type": "checkbox", "id": "credit_show", "label": "Show developer credit", "default": true, "info": "Line next to the copyright: “Developed by The Bronco Media”." },
+    { "type": "text", "id": "credit_text", "label": "Text before the name", "default": "Developed by" },
+    { "type": "text", "id": "credit_name", "label": "Name", "default": "The Bronco Media" },
+    { "type": "text", "id": "credit_link", "label": "Name link", "default": "https://www.instagram.com/thebroncomedia/", "info": "Full web address. Leave empty to show the name without a link." },
+    { "type": "checkbox", "id": "credit_new_tab", "label": "Open link in a new tab", "default": true },
+    { "type": "header", "content": "Bottom links" },
     { "type": "checkbox", "id": "show_policies", "label": "Policy links", "default": true },
     { "type": "checkbox", "id": "show_payment_icons", "label": "Payment icons", "default": true },
     { "type": "checkbox", "id": "show_scroll_top_btn", "label": "Back to top button", "default": true },

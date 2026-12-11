@@ -245,3 +245,20 @@ a.tbm-ft__crow:hover > span:last-child { text-decoration: underline; text-underl
   .tbm-ft__wave svg, .tbm-ft__leaf, .tbm-ft__top:hover .tbm-icon { animation: none; }
   .tbm-ft__mark-fill { transition: none; }
 }
+
+/* ==========================================================================
+   DEVELOPER CREDIT — "Developed by The Bronco Media" (next to the copyright)
+   Markup: sections/tbm-footer.liquid → search "DEVELOPER CREDIT"
+   ========================================================================== */
+.tbm-ft__credit { white-space: nowrap; }
+.tbm-ft__credit::before { content: "·"; margin: 0 8px; opacity: .7; }
+.tbm-ft .tbm-ft__credit-link {
+  font-weight: 600; color: inherit; text-decoration: underline;
+  text-decoration-color: var(--tbm-ft-accent); text-decoration-thickness: 2px; text-underline-offset: 3px;
+  transition: color .2s ease;
+}
+.tbm-ft a.tbm-ft__credit-link:hover { color: var(--tbm-ft-accent); }
+@media (max-width: 749px) {
+  .tbm-ft__credit { display: block; margin-top: 4px; }
+  .tbm-ft__credit::before { content: none; }
+}
