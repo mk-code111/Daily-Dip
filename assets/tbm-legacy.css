@@ -177,3 +177,13 @@
 /* boxes drawn with the old theme's border utilities: soft hairline + white card */
 .tbm-legacy :is(.border-body, .border-primary, .border-secondary, .border-dark) { border-color: rgba(70, 64, 40, .12) !important; --bs-border-opacity: 1 !important; }
 .tbm-legacy :not(.tbm-legacy) > .bg-body:is([class*="shadow"], [class*="border-"]):not(section) { --bs-body-bg-rgb: 255, 255, 255; border-radius: 18px; box-shadow: var(--tl-card) !important; }
+
+/* option pills (pack / variant pickers) */
+.tbm-legacy .btn-check + .btn, .tbm-legacy .btn-check + label {
+  color: var(--tbm-green) !important; background: #fff !important; border-radius: 12px !important;
+  box-shadow: inset 0 0 0 1.5px rgba(31, 122, 53, .3) !important; font-family: var(--tbm-font-body) !important; font-weight: 600 !important;
+}
+.tbm-legacy .btn-check:checked + .btn, .tbm-legacy .btn-check:checked + label {
+  color: #fff !important; background: var(--tbm-green) !important; box-shadow: 0 3px 0 #12592a !important;
+}
+.tbm-legacy .btn-check:focus-visible + .btn { outline: 3px solid var(--tbm-lime); outline-offset: 2px; }
