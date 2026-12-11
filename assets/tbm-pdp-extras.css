@@ -150,3 +150,20 @@
   .tbm-art__steam, .tbm-art__hand, .tbm-art__drip, .tbm-ig__art, .tbm-br__tag { animation: none !important; }
   .tbm-ig__inner, .tbm-br__step, .tbm-ig__item { transition: none !important; }
 }
+
+/* ---------- flip-card fix: the floating icon must stay on its face ----------
+   An animated child inside a 3D-flipping card gets its own GPU layer; on phones
+   (Chrome/Safari) that layer could freeze mid-flip or vanish after the card turned
+   back. Each face now sits on its own 3D plane, the icon inherits the face's
+   backface rules, and long-press no longer selects or drags the picture. */
+.tbm-ig__card { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; touch-action: manipulation; }
+.tbm-ig__inner { will-change: transform; }
+.tbm-ig__front { transform: rotateY(0deg) translateZ(1px); }
+.tbm-ig__back { transform: rotateY(180deg) translateZ(1px); }
+.tbm-ig__front, .tbm-ig__back { transform-style: preserve-3d; }
+.tbm-ig__art {
+  -webkit-backface-visibility: hidden; backface-visibility: hidden;
+  will-change: transform; transform: translateZ(0);
+}
+.tbm-ig__art svg, .tbm-ig__art img { pointer-events: none; -webkit-user-drag: none; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+@keyframes tbm-ig-float { 0%, 100% { transform: translateZ(0); } 50% { transform: translate3d(0, -5px, 0) rotate(-4deg); } }
