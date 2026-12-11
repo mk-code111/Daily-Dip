@@ -187,3 +187,10 @@
   color: #fff !important; background: var(--tbm-green) !important; box-shadow: 0 3px 0 #12592a !important;
 }
 .tbm-legacy .btn-check:focus-visible + .btn { outline: 3px solid var(--tbm-lime); outline-offset: 2px; }
+
+/* collection name band over the picture */
+.tbm-legacy :is(.collection-card-title-left, .collection-card-title-top, .collection-card-title-bottom) {
+  background: rgba(31, 122, 53, .92) !important; color: #fff !important; border-radius: 14px; font-family: var(--tbm-font-head) !important;
+  backdrop-filter: blur(4px);
+}
+.tbm-legacy .collection-card-link:hover :is(.collection-card-title-left, .collection-card-title-top, .collection-card-title-bottom) { background: var(--tbm-green) !important; }
