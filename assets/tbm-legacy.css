@@ -26,11 +26,12 @@
   --bs-box-shadow-md: var(--bs-box-shadow);
   --bs-box-shadow-lg: 0 22px 34px -22px rgba(70, 64, 40, .7);
   --tl-card: 0 0 0 1px rgba(70, 64, 40, .09), 0 16px 28px -22px rgba(70, 64, 40, .6);
+  --swiper-navigation-size: 46px;
   font-family: var(--tbm-font-body);
   color: var(--tbm-ink);
 }
 /* sections painted plain white by the old theme let the site texture through */
-.tbm-legacy :is(.bg-body, .bg-white) { --bs-bg-opacity: 0 !important; }
+.tbm-legacy > :is(section, div):is(.bg-body, .bg-white), .tbm-legacy > :is(section, div) > :is(.bg-body, .bg-white):not(.card) { --bs-bg-opacity: 0 !important; }
 .tbm-legacy .bg-primary { --bs-bg-opacity: 1; }
 
 /* ---------- type ---------- */
@@ -86,13 +87,16 @@
   border: 0 !important; border-radius: 22px !important; background-color: #fff; box-shadow: var(--tl-card); overflow: hidden;
 }
 .tbm-legacy .img-thumbnail { padding: 0 !important; }
+.tbm-legacy .card { background-color: #fff !important; }
+.tbm-legacy .rounded-circle { border-radius: 50% !important; }
 .tbm-legacy .card { transition: transform .25s cubic-bezier(.3, 1.3, .5, 1), box-shadow .25s ease; }
 @media (hover: hover) { .tbm-legacy .card:hover { transform: translateY(-3px); box-shadow: 0 0 0 1px rgba(31, 122, 53, .2), 0 22px 34px -22px rgba(70, 64, 40, .7); } }
 .tbm-legacy .card-body { padding: 20px; }
 .tbm-legacy .card-body .btn { width: 100%; }
 .tbm-legacy .product-card-title { font-size: 17px; }
 .tbm-legacy :is(.price, .product-card-price, .price-item) { font-family: var(--tbm-font-head); font-weight: 600; color: var(--tbm-green); }
-.tbm-legacy img.rounded-circle, .tbm-legacy .rounded-circle { box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--tbm-lime); }
+
+.tbm-legacy img.rounded-circle, .tbm-legacy .img-thumbnail.rounded-circle { box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--tbm-lime); }
 /* collection title band over pictures */
 .tbm-legacy .collection-title.bg-body, .tbm-legacy .card .collection-title { background: rgba(31, 122, 53, .92) !important; color: #fff !important; border-radius: 14px; }
 
@@ -105,7 +109,7 @@
 
 /* ---------- sliders: arrows, dots, scrollbar ---------- */
 .tbm-legacy :is(.swiper-button-prev, .swiper-button-next, .carousel-control) {
-  width: 46px !important; height: 46px !important; border: 0 !important; border-radius: 50% !important;
+  width: var(--swiper-navigation-size) !important; height: var(--swiper-navigation-size) !important; border: 0 !important; border-radius: 50% !important;
   color: #fff !important; background: linear-gradient(180deg, #23893d, #1f7a35 60%, #1b6c2f) !important;
   box-shadow: 0 4px 0 #12592a, 0 10px 16px -10px rgba(18, 89, 42, .6) !important; opacity: 1 !important;
   display: grid; place-items: center; transition: transform .15s ease;
@@ -121,13 +125,13 @@
 .tbm-legacy .carousel-indicators .active { background: var(--tbm-lime); opacity: 1; }
 
 /* ---------- tabs (e.g. Latest / Best-selling) ---------- */
-.tbm-legacy :is(.nav-tabs, .nav-pills) { border: 0; gap: 8px; justify-content: center; }
-.tbm-legacy :is(.nav-tabs, .nav-pills) .nav-link {
+.tbm-legacy :is(.nav-tabs, .nav-pills, [role="tablist"]) { border: 0; gap: 8px; justify-content: center; }
+.tbm-legacy :is(.nav-tabs, .nav-pills, [role="tablist"]) .nav-link {
   min-height: 40px; padding: 0 16px; border: 0 !important; border-radius: 12px !important;
   font: 600 14px/40px var(--tbm-font-head); text-transform: none; color: var(--tbm-green) !important; background: #fff;
   box-shadow: 0 0 0 1px rgba(70, 64, 40, .12);
 }
-.tbm-legacy :is(.nav-tabs, .nav-pills) .nav-link.active { color: #fff !important; background: var(--tbm-green) !important; box-shadow: 0 3px 0 #12592a; }
+.tbm-legacy :is(.nav-tabs, .nav-pills, [role="tablist"]) .nav-link.active { color: #fff !important; background: var(--tbm-green) !important; box-shadow: 0 3px 0 #12592a; }
 
 /* ---------- forms ---------- */
 .tbm-legacy :is(.form-control, .form-select) {
@@ -166,3 +170,5 @@
 .tbm-legacy .page-item.active .page-link { color: #fff; background: var(--tbm-green); box-shadow: 0 3px 0 #12592a; }
 .tbm-legacy .countdown-item, .tbm-legacy [class*="countdown"] .h1, .tbm-legacy [class*="countdown"] .display-4 { font-family: var(--tbm-font-head); }
 .tbm-legacy .ratio > iframe, .tbm-legacy video { border-radius: 22px; }
+
+.tbm-legacy .swiper-slider .swiper-controls { min-height: calc(var(--swiper-navigation-size) + 8px); }
