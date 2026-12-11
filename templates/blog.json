@@ -1,5 +1,9 @@
 {
   "sections": {
+    "tbm_blog": {
+      "type": "tbm-blog",
+      "settings": {}
+    },
     "blog_header_7BFLtm": {
       "type": "blog-header",
       "settings": {
@@ -18,14 +22,15 @@
         "img_overlay_opacity": 30,
         "img_overlay_blur": 0,
         "title_font_size": "h2",
-        "description": "<p>Inspiring e-commerce since 2008!<\/p>",
+        "description": "<p>Inspiring e-commerce since 2008!</p>",
         "description_font_size": "fs-md",
         "breadcrumb": true,
         "pt": 11,
         "pb": 11,
         "pt_desktop": 13,
         "pb_desktop": 12
-      }
+      },
+      "disabled": true
     },
     "template-blog": {
       "type": "blog-main",
@@ -56,10 +61,12 @@
         "breakpoint_desktop": 3,
         "pt": 0,
         "pb": 10
-      }
+      },
+      "disabled": true
     }
   },
   "order": [
+    "tbm_blog",
     "blog_header_7BFLtm",
     "template-blog"
   ]

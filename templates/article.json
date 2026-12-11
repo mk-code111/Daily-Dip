@@ -1,5 +1,9 @@
 {
   "sections": {
+    "tbm_article": {
+      "type": "tbm-article",
+      "settings": {}
+    },
     "template-article": {
       "type": "article-main",
       "settings": {
@@ -21,7 +25,8 @@
         "show_tags": true,
         "pt": 8,
         "pb": 10
-      }
+      },
+      "disabled": true
     },
     "blog_slider_8CCbek": {
       "type": "blog-slider",
@@ -37,7 +42,7 @@
         "container_max_width": "",
         "header_title": "Latest Posts",
         "header_title_font_size": "h2",
-        "header_description": "<p>Add on optional description for this section<\/p>",
+        "header_description": "<p>Add on optional description for this section</p>",
         "header_description_font_size": "fs-md",
         "slider_speed": 300,
         "slider_navigation": true,
@@ -60,10 +65,12 @@
         "breakpoint_desktop": 3,
         "pt": 6,
         "pb": 11
-      }
+      },
+      "disabled": true
     }
   },
   "order": [
+    "tbm_article",
     "template-article",
     "blog_slider_8CCbek"
   ]
