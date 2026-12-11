@@ -246,3 +246,77 @@ a.tbm-bh__pt:focus-visible { outline: 2px solid var(--tbm-green, #1f7a35); outli
   .tbm-bh__media, .tbm-bh__pt > *, .tbm-bx [data-tbm-reveal] { opacity: 1 !important; transform: none !important; }
   .tbm-bh__arrow path { stroke-dashoffset: 0 !important; }
 }
+
+/* ==========================================================================
+   Hero v2: eyebrow dot, tags, accent glow, dotted ring, dotted connectors,
+   “See every benefit” link
+   ========================================================================== */
+.tbm-bh__eyebrow { display: inline-flex; align-items: center; gap: 7px; }
+.tbm-bh__dot { width: 8px; height: 8px; border-radius: 50%; background: var(--bh-accent, #c8f169); box-shadow: 0 0 0 1.5px rgba(31, 122, 53, .35); }
+.tbm-bh__title em { background: linear-gradient(transparent 58%, var(--bh-accent, #c8f169) 58% 92%, transparent 92%); }
+
+.tbm-bh__chips { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 18px 0 0; padding: 0; }
+.tbm-bh__chips li {
+  display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px;
+  font: 600 13px/1.1 var(--tbm-font-body); color: var(--tbm-green, #1f7a35);
+  background: #fff; border-radius: var(--tbm-r-sm, 10px);
+  box-shadow: 0 0 0 1px rgba(70, 64, 40, .1), 0 6px 12px -10px rgba(70, 64, 40, .5);
+}
+.tbm-bh__chips svg { width: 15px; height: 15px; flex: none; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+
+/* glow: white centre melting into the accent colour */
+.tbm-bh--glow .tbm-bh__media::before {
+  inset: -22%;
+  background: radial-gradient(closest-side, rgba(255, 255, 255, .95) 0%, color-mix(in srgb, var(--bh-accent, #c8f169) 50%, transparent) 62%, transparent 100%);
+}
+
+/* dotted ring that turns slowly around the bag */
+.tbm-bh { --bh-ring: calc(var(--bh-img-w, 340px) * 1.08); }
+.tbm-bh__ring {
+  position: absolute; left: 50%; top: 50%; z-index: -1; width: var(--bh-ring); height: var(--bh-ring);
+  margin: calc(var(--bh-ring) / -2) 0 0 calc(var(--bh-ring) / -2);
+  border-radius: 50%; border: 2px dashed color-mix(in srgb, var(--bh-arrow, #1f7a35) 32%, transparent);
+  pointer-events: none; opacity: 0; transition: opacity .8s ease .3s;
+}
+.tbm-bh__ring i { position: absolute; border-radius: 50%; }
+.tbm-bh__ring i:first-child { left: 50%; top: -6px; width: 11px; height: 11px; margin-left: -5.5px; background: var(--bh-arrow, #1f7a35); }
+.tbm-bh__ring i:last-child { left: 9%; top: 76%; width: 9px; height: 9px; background: var(--bh-accent, #c8f169); box-shadow: 0 0 0 2px #fff, 0 0 0 3px rgba(31, 122, 53, .25); }
+.tbm-bh.is-in .tbm-bh__ring { opacity: 1; animation: tbm-bh-spin 40s linear infinite; }
+.tbm-bh--still .tbm-bh__ring { animation: none !important; }
+@keyframes tbm-bh-spin { to { transform: rotate(360deg); } }
+
+/* dotted connectors with a dot at the bag end */
+.tbm-bh__end { display: none; }
+.tbm-bh--c-dotted .tbm-bh__tip { display: none; }
+.tbm-bh--c-dotted .tbm-bh__arrow path { stroke-width: 2.2; stroke-dasharray: .03 .045; stroke-dashoffset: 0; transition: none; }
+.tbm-bh--c-dotted .tbm-bh__end { display: block; fill: #fff; stroke: var(--bh-arrow, #1f7a35); stroke-width: 2.5; vector-effect: non-scaling-stroke; }
+.tbm-bh--c-dotted .tbm-bh__arrow { clip-path: inset(-20% -20% -20% 100%); transition: clip-path .8s ease; transition-delay: calc(.55s + var(--i, 0) * .28s); }
+.tbm-bh--c-dotted.is-in .tbm-bh__arrow { clip-path: inset(-20% -20% -20% -20%); }
+
+/* “See every benefit” */
+.tbm-bh__more-wrap { display: flex; justify-content: center; margin-top: 34px; }
+.tbm-bh__more {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 6px;
+  font: 600 15px/1 var(--tbm-font-body); color: var(--tbm-green, #1f7a35); text-decoration: none;
+}
+.tbm-bh__more svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; animation: tbm-bh-nudge 1.8s ease-in-out infinite; }
+.tbm-bh__more:hover { color: #15592a; text-decoration: underline; text-underline-offset: 4px; }
+.tbm-bh__more:focus-visible { outline: 2px solid var(--tbm-green, #1f7a35); outline-offset: 4px; border-radius: 8px; }
+@keyframes tbm-bh-nudge { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(4px); } }
+
+@media (max-width: 1100px) {
+  .tbm-bh { --bh-ring: calc(min(var(--bh-img-w, 340px), 30vw) * 1.08); }
+}
+@media (max-width: 749px) {
+  .tbm-bh { --bh-ring: calc(var(--bh-img-w-m, 200px) * 1.12); }
+  .tbm-bh--m-orbit { --bh-ring: calc(min(var(--bh-img-w-m, 160px), 32vw) * 1.12); }
+  .tbm-bh__chips { gap: 8px; margin-top: 14px; }
+  .tbm-bh__chips li { padding: 7px 11px; font-size: 12px; }
+  .tbm-bh--m-orbit .tbm-bh__end { display: none; }
+  .tbm-bh__more-wrap { margin-top: 22px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tbm-bh__ring { opacity: 1 !important; }
+  .tbm-bh--c-dotted .tbm-bh__arrow { clip-path: none !important; }
+}
+.tbm-bx { scroll-margin-top: 96px; }

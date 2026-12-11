@@ -14,23 +14,36 @@
 <style>
   #shopify-section-{{ section.id }} {
     --bh-bg: {{ s.c_bg }}; --bh-img-w: {{ s.img_w }}px; --bh-img-w-m: {{ s.img_w_mobile }}px;
-    --bh-icon-bg: {{ s.c_icon_bg }}; --bh-icon: {{ s.c_icon }}; --bh-title: {{ s.c_title }}; --bh-arrow: {{ s.c_arrow }};
+    --bh-icon-bg: {{ s.c_icon_bg }}; --bh-icon: {{ s.c_icon }}; --bh-title: {{ s.c_title }}; --bh-arrow: {{ s.c_arrow }}; --bh-accent: {{ s.c_accent }};
     --bh-float: {{ s.float_speed }}s; --bh-pt: {{ s.pt }}px; --bh-pb: {{ s.pb }}px;
   }
 </style>
 
-<section class="tbm-pdp tbm-bh tbm-bh--m-{{ s.mobile_layout }}{% if s.c_bg == blank or s.c_bg == 'rgba(0,0,0,0)' %} tbm-bh--clear{% endif %}{% unless s.float %} tbm-bh--still{% endunless %}{% unless s.arrows %} tbm-bh--noarrows{% endunless %}{% if s.glow %} tbm-bh--glow{% endif %}" data-tbm-reveal>
+<section class="tbm-pdp tbm-bh tbm-bh--m-{{ s.mobile_layout }}{% if s.c_bg == blank or s.c_bg == 'rgba(0,0,0,0)' %} tbm-bh--clear{% endif %}{% unless s.float %} tbm-bh--still{% endunless %}{% unless s.arrows %} tbm-bh--noarrows{% endunless %}{% if s.glow %} tbm-bh--glow{% endif %}{% if s.ring %} tbm-bh--ring{% endif %} tbm-bh--c-{{ s.connector | default: 'dotted' }}" data-tbm-reveal>
   <div class="tbm-pdp__wrap tbm-bh__wrap">
-    {%- if s.eyebrow != blank or s.title != blank or s.text != blank -%}
+    {%- assign chips = '' -%}
+    {%- if s.chip_1 != blank -%}{%- assign chips = chips | append: s.chip_1 | append: '|~|' -%}{%- endif -%}
+    {%- if s.chip_2 != blank -%}{%- assign chips = chips | append: s.chip_2 | append: '|~|' -%}{%- endif -%}
+    {%- if s.chip_3 != blank -%}{%- assign chips = chips | append: s.chip_3 | append: '|~|' -%}{%- endif -%}
+    {%- assign chips = chips | split: '|~|' -%}
+    {%- if s.eyebrow != blank or s.title != blank or s.text != blank or chips.size > 0 -%}
       <header class="tbm-bh__head">
-        {%- if s.eyebrow != blank -%}<p class="tbm-bh__eyebrow">{{ s.eyebrow | escape }}</p>{%- endif -%}
+        {%- if s.eyebrow != blank -%}<p class="tbm-bh__eyebrow"><span class="tbm-bh__dot" aria-hidden="true"></span>{{ s.eyebrow | escape }}</p>{%- endif -%}
         {%- if s.title != blank -%}<h1 class="tbm-bh__title">{{ s.title }}</h1>{%- endif -%}
         {%- if s.text != blank -%}<p class="tbm-bh__text">{{ s.text | escape }}</p>{%- endif -%}
+        {%- if chips.size > 0 -%}
+          <ul class="tbm-bh__chips">
+            {%- for c in chips -%}
+              <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>{{ c | escape }}</li>
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
       </header>
     {%- endif -%}
 
     <div class="tbm-bh__stage">
       <div class="tbm-bh__media">
+        {%- if s.ring -%}<span class="tbm-bh__ring" aria-hidden="true"><i></i><i></i></span>{%- endif -%}
         <div class="tbm-bh__float">
           {%- if s.image != blank -%}
             {{ s.image | image_url: width: 1000 | image_tag: class: 'tbm-bh__img', widths: '360, 540, 720, 1000', sizes: '(min-width: 990px) 420px, 60vw', alt: s.image.alt | default: s.title, loading: 'eager' }}
@@ -76,6 +89,7 @@
                 <svg class="tbm-bh__arrow" viewBox="0 0 130 64" aria-hidden="true" focusable="false">
                   <path pathLength="1" d="M124 58C100 20 62 8 16 18"/>
                   <path pathLength="1" class="tbm-bh__tip" d="M30 8L14 18l14 11"/>
+                  <circle class="tbm-bh__end" cx="124" cy="58" r="5"/>
                 </svg>
               {%- if s.link_points -%}</a>{%- else -%}</div>{%- endif -%}
             {%- endif -%}
@@ -84,6 +98,15 @@
         {%- if cell != blank -%}<div class="tbm-bh__cell tbm-bh__cell--{{ pos }}">{{ cell }}</div>{%- endif -%}
       {%- endfor -%}
     </div>
+
+    {%- if s.more_show and s.more_label != blank -%}
+      <div class="tbm-bh__more-wrap">
+        <a class="tbm-bh__more" href="#tbm-benefits" data-tbm-more>
+          {{- s.more_label | escape -}}
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+        </a>
+      </div>
+    {%- endif -%}
 
     {%- if section.blocks.size == 0 and request.design_mode -%}
       <p class="tbm-bh__empty">Add up to 6 “Point” blocks and choose where each sits around the bag.</p>
@@ -118,7 +141,27 @@
     {
       "type": "text",
       "id": "text",
-      "label": "Text"
+      "label": "Subheading",
+      "default": "Four reasons it belongs in your daily cup. Tap any point to read more."
+    },
+    {
+      "type": "text",
+      "id": "chip_1",
+      "label": "Tag 1",
+      "default": "No added sugar",
+      "info": "Small boxes under the subheading. Leave a tag empty to hide it."
+    },
+    {
+      "type": "text",
+      "id": "chip_2",
+      "label": "Tag 2",
+      "default": "Plastic-free bags"
+    },
+    {
+      "type": "text",
+      "id": "chip_3",
+      "label": "Tag 3",
+      "default": "100% natural"
     },
     {
       "type": "header",
@@ -173,14 +216,31 @@
       "default": true
     },
     {
+      "type": "checkbox",
+      "id": "ring",
+      "label": "Dotted circle around the image",
+      "info": "Turns slowly around the bag.",
+      "default": true
+    },
+    {
       "type": "header",
       "content": "Points"
     },
     {
       "type": "checkbox",
       "id": "arrows",
-      "label": "Curved arrows",
+      "label": "Show connecting lines",
       "default": true
+    },
+    {
+      "type": "select",
+      "id": "connector",
+      "label": "Line style",
+      "default": "dotted",
+      "options": [
+        { "value": "dotted", "label": "Dotted line with a dot" },
+        { "value": "arrow", "label": "Curved arrow" }
+      ]
     },
     {
       "type": "checkbox",
@@ -188,6 +248,19 @@
       "label": "Tap a point to jump to its explanation",
       "default": true,
       "info": "Jumps to the matching row of “TBM · Benefit details” (1st point → 1st row, and so on)."
+    },
+    {
+      "type": "checkbox",
+      "id": "more_show",
+      "label": "Show “See every benefit” link",
+      "default": true,
+      "info": "Scrolls down to “TBM · Benefit details”."
+    },
+    {
+      "type": "text",
+      "id": "more_label",
+      "label": "Link text",
+      "default": "See every benefit"
     },
     {
       "type": "select",
@@ -217,6 +290,12 @@
     },
     {
       "type": "color",
+      "id": "c_accent",
+      "label": "Accent (title highlight, glow, dot)",
+      "default": "#c8f169"
+    },
+    {
+      "type": "color",
       "id": "c_icon_bg",
       "label": "Icon circle",
       "default": "#e4f5c8"
@@ -236,7 +315,7 @@
     {
       "type": "color",
       "id": "c_arrow",
-      "label": "Arrows",
+      "label": "Lines and ring",
       "default": "#1f7a35"
     },
     {

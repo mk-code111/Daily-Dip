@@ -32,6 +32,19 @@
     history.replaceState(null, '', a.getAttribute('href'));
   });
 
+  // “See every benefit” → scroll to the Benefit details section below
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[data-tbm-more]');
+    if (!a) return;
+    const hero = a.closest('.shopify-section') || a.closest('.tbm-bh');
+    const all = Array.from(document.querySelectorAll('[data-tbm-benefits]'));
+    const t = all.find((el) => hero && (hero.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING)) || all[0]
+      || (hero && hero.nextElementSibling);
+    if (!t) return;
+    e.preventDefault();
+    t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+  });
+
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => init()); else init();
   document.addEventListener('shopify:section:load', (e) => init(e.target));
 })();
