@@ -154,7 +154,7 @@
         "show_wordmark": true,
         "wordmark_text": "",
         "copyright": "© [year] DailyDip. Brewed with care in India.",
-        "show_policies": true,
+        "show_policies": false,
         "show_payment_icons": true,
         "show_scroll_top_btn": true,
         "wave": true,
