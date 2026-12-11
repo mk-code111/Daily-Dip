@@ -1,0 +1,459 @@
+{%- comment -%}
+  TBM · Benefit hero — product (tea bag) in the middle, benefit points around it with
+  drawn arrows. The bag floats; arrows draw in and the points pop in one by one.
+  Blocks: "Point" (up to 6) — position, icon, title. Points can link to the
+  matching row of "TBM · Benefit details" (same order).
+  Styles: assets/tbm-benefit.css · Script: assets/tbm-benefit.js
+{%- endcomment -%}
+{{ 'tbm-benefit.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'tbm-benefit.js' | asset_url }}" defer></script>
+{%- liquid
+  assign s = section.settings
+  assign positions = 'tl,tr,ml,mr,bl,br' | split: ','
+-%}
+<style>
+  #shopify-section-{{ section.id }} {
+    --bh-bg: {{ s.c_bg }}; --bh-img-w: {{ s.img_w }}px; --bh-img-w-m: {{ s.img_w_mobile }}px;
+    --bh-icon-bg: {{ s.c_icon_bg }}; --bh-icon: {{ s.c_icon }}; --bh-title: {{ s.c_title }}; --bh-arrow: {{ s.c_arrow }};
+    --bh-float: {{ s.float_speed }}s; --bh-pt: {{ s.pt }}px; --bh-pb: {{ s.pb }}px;
+  }
+</style>
+
+<section class="tbm-pdp tbm-bh tbm-bh--m-{{ s.mobile_layout }}{% if s.c_bg == blank or s.c_bg == 'rgba(0,0,0,0)' %} tbm-bh--clear{% endif %}{% unless s.float %} tbm-bh--still{% endunless %}{% unless s.arrows %} tbm-bh--noarrows{% endunless %}{% if s.glow %} tbm-bh--glow{% endif %}" data-tbm-reveal>
+  <div class="tbm-pdp__wrap tbm-bh__wrap">
+    {%- if s.eyebrow != blank or s.title != blank or s.text != blank -%}
+      <header class="tbm-bh__head">
+        {%- if s.eyebrow != blank -%}<p class="tbm-bh__eyebrow">{{ s.eyebrow | escape }}</p>{%- endif -%}
+        {%- if s.title != blank -%}<h1 class="tbm-bh__title">{{ s.title }}</h1>{%- endif -%}
+        {%- if s.text != blank -%}<p class="tbm-bh__text">{{ s.text | escape }}</p>{%- endif -%}
+      </header>
+    {%- endif -%}
+
+    <div class="tbm-bh__stage">
+      <div class="tbm-bh__media">
+        <div class="tbm-bh__float">
+          {%- if s.image != blank -%}
+            {{ s.image | image_url: width: 1000 | image_tag: class: 'tbm-bh__img', widths: '360, 540, 720, 1000', sizes: '(min-width: 990px) 420px, 60vw', alt: s.image.alt | default: s.title, loading: 'eager' }}
+          {%- else -%}
+            {%- comment -%} placeholder pyramid tea bag until a cut-out PNG is uploaded {%- endcomment -%}
+            <svg class="tbm-bh__img tbm-bh__ph" viewBox="0 0 320 300" role="img" aria-label="Tea bag">
+              <path d="M150 70c0-40 40-60 70-50s40 50 60 70" fill="none" stroke="#cfcac0" stroke-width="2.5"/>
+              <path d="M150 70L40 270h220z" fill="rgba(255,255,255,.55)" stroke="rgba(28,28,28,.18)" stroke-width="2"/>
+              <path d="M150 70L170 270" stroke="rgba(28,28,28,.08)" stroke-width="2"/>
+              <path d="M62 230h176l22 40H40z" fill="#9b6b2f" opacity=".85"/>
+              <g fill="#6f8f2c" opacity=".9"><circle cx="80" cy="245" r="5"/><circle cx="120" cy="238" r="4"/><circle cx="165" cy="250" r="5"/><circle cx="210" cy="240" r="4"/><circle cx="235" cy="255" r="4"/><circle cx="100" cy="258" r="3"/></g>
+              <g fill="#e2a33b" opacity=".9"><circle cx="140" cy="252" r="4"/><circle cx="190" cy="258" r="3"/><circle cx="70" cy="262" r="3"/></g>
+              <g transform="translate(232 150) rotate(-12)"><rect width="62" height="62" rx="8" fill="#fff" stroke="rgba(28,28,28,.12)"/><circle cx="31" cy="31" r="21" fill="#1f7a35"/><text x="31" y="29" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="11" fill="#fff">Daily</text><text x="31" y="41" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="11" fill="#fff">dip</text></g>
+            </svg>
+          {%- endif -%}
+        </div>
+        <span class="tbm-bh__shadow" aria-hidden="true"></span>
+      </div>
+
+      {%- assign idx = 0 -%}
+      {%- for pos in positions -%}
+        {%- capture cell -%}
+          {%- for block in section.blocks -%}
+            {%- if block.settings.position == pos -%}
+              {%- liquid
+                assign b = block.settings
+                assign n = 0
+                for bb in section.blocks
+                  if bb.id == block.id
+                    assign n = forloop.index
+                  endif
+                endfor
+              -%}
+              {%- if s.link_points -%}<a class="tbm-bh__pt" href="#tbm-bx-{{ n }}" style="--i: {{ n | minus: 1 }};" {{ block.shopify_attributes }}>{%- else -%}<div class="tbm-bh__pt" style="--i: {{ n | minus: 1 }};" {{ block.shopify_attributes }}>{%- endif -%}
+                <span class="tbm-bh__icon">
+                  {%- if b.custom_icon != blank -%}
+                    {{ b.custom_icon | image_url: width: 120 | image_tag: alt: '', loading: 'lazy', class: 'tbm-bh__cicon' }}
+                  {%- else -%}
+                    {%- render 'tbm-benefit-icon', icon: b.icon -%}
+                  {%- endif -%}
+                </span>
+                <span class="tbm-bh__label">{{ b.title }}</span>
+                <svg class="tbm-bh__arrow" viewBox="0 0 130 64" aria-hidden="true" focusable="false">
+                  <path pathLength="1" d="M124 58C100 20 62 8 16 18"/>
+                  <path pathLength="1" class="tbm-bh__tip" d="M30 8L14 18l14 11"/>
+                </svg>
+              {%- if s.link_points -%}</a>{%- else -%}</div>{%- endif -%}
+            {%- endif -%}
+          {%- endfor -%}
+        {%- endcapture -%}
+        {%- if cell != blank -%}<div class="tbm-bh__cell tbm-bh__cell--{{ pos }}">{{ cell }}</div>{%- endif -%}
+      {%- endfor -%}
+    </div>
+
+    {%- if section.blocks.size == 0 and request.design_mode -%}
+      <p class="tbm-bh__empty">Add up to 6 “Point” blocks and choose where each sits around the bag.</p>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "TBM · Benefit hero",
+  "tag": "div",
+  "class": "tbm-bh-section",
+  "max_blocks": 6,
+  "enabled_on": {
+    "templates": [
+      "page"
+    ]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Small label",
+      "default": "Inside every dip"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "title",
+      "label": "Title",
+      "default": "Why you'll love <em>Daily Cleanse</em>"
+    },
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Text"
+    },
+    {
+      "type": "header",
+      "content": "Product image"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image (middle)",
+      "info": "A cut-out PNG with a transparent background looks best (e.g. the pyramid tea bag). Until you add one, a drawn tea bag shows."
+    },
+    {
+      "type": "range",
+      "id": "img_w",
+      "label": "Image width: desktop",
+      "min": 200,
+      "max": 520,
+      "step": 10,
+      "unit": "px",
+      "default": 340
+    },
+    {
+      "type": "range",
+      "id": "img_w_mobile",
+      "label": "Image width: phone",
+      "min": 120,
+      "max": 320,
+      "step": 10,
+      "unit": "px",
+      "default": 200
+    },
+    {
+      "type": "checkbox",
+      "id": "float",
+      "label": "Float animation",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "float_speed",
+      "label": "Float speed (one cycle)",
+      "min": 3,
+      "max": 10,
+      "step": 0.5,
+      "unit": "s",
+      "default": 5
+    },
+    {
+      "type": "checkbox",
+      "id": "glow",
+      "label": "Soft glow behind the image",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Points"
+    },
+    {
+      "type": "checkbox",
+      "id": "arrows",
+      "label": "Curved arrows",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "link_points",
+      "label": "Tap a point to jump to its explanation",
+      "default": true,
+      "info": "Jumps to the matching row of “TBM · Benefit details” (1st point → 1st row, and so on)."
+    },
+    {
+      "type": "select",
+      "id": "mobile_layout",
+      "label": "Phone layout",
+      "default": "grid",
+      "options": [
+        {
+          "value": "grid",
+          "label": "Image on top, points in a 2-column grid"
+        },
+        {
+          "value": "orbit",
+          "label": "Points around a smaller image (like desktop)"
+        }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Colours"
+    },
+    {
+      "type": "color",
+      "id": "c_bg",
+      "label": "Background",
+      "info": "Leave empty to show the site texture."
+    },
+    {
+      "type": "color",
+      "id": "c_icon_bg",
+      "label": "Icon circle",
+      "default": "#e4f5c8"
+    },
+    {
+      "type": "color",
+      "id": "c_icon",
+      "label": "Icon",
+      "default": "#1f7a35"
+    },
+    {
+      "type": "color",
+      "id": "c_title",
+      "label": "Point text",
+      "default": "#1b5e2b"
+    },
+    {
+      "type": "color",
+      "id": "c_arrow",
+      "label": "Arrows",
+      "default": "#1f7a35"
+    },
+    {
+      "type": "range",
+      "id": "pt",
+      "label": "Top padding",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "pb",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 56
+    }
+  ],
+  "blocks": [
+    {
+      "type": "point",
+      "name": "Point",
+      "settings": [
+        {
+          "type": "select",
+          "id": "position",
+          "label": "Position around the image",
+          "default": "tl",
+          "options": [
+            {
+              "value": "tl",
+              "label": "Top left"
+            },
+            {
+              "value": "tr",
+              "label": "Top right"
+            },
+            {
+              "value": "ml",
+              "label": "Middle left"
+            },
+            {
+              "value": "mr",
+              "label": "Middle right"
+            },
+            {
+              "value": "bl",
+              "label": "Bottom left"
+            },
+            {
+              "value": "br",
+              "label": "Bottom right"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "default": "leaf",
+          "options": [
+            {
+              "value": "leaf",
+              "label": "Leaf"
+            },
+            {
+              "value": "sprout",
+              "label": "Sprout / natural"
+            },
+            {
+              "value": "no_sugar",
+              "label": "No added sugar"
+            },
+            {
+              "value": "plastic_free",
+              "label": "Plastic-free tea bag"
+            },
+            {
+              "value": "recycle",
+              "label": "Recycle / eco"
+            },
+            {
+              "value": "cup",
+              "label": "Cup of tea"
+            },
+            {
+              "value": "no_caffeine",
+              "label": "Zero caffeine"
+            },
+            {
+              "value": "digestion",
+              "label": "Digestion / gut"
+            },
+            {
+              "value": "drop",
+              "label": "Detox / hydration drop"
+            },
+            {
+              "value": "flame",
+              "label": "Metabolism / flame"
+            },
+            {
+              "value": "moon",
+              "label": "Sleep / moon"
+            },
+            {
+              "value": "heart",
+              "label": "Heart"
+            },
+            {
+              "value": "shield",
+              "label": "Immunity / shield"
+            },
+            {
+              "value": "sparkle",
+              "label": "Glow / skin"
+            },
+            {
+              "value": "bolt",
+              "label": "Energy"
+            },
+            {
+              "value": "focus",
+              "label": "Focus"
+            },
+            {
+              "value": "scale",
+              "label": "Lean / weight"
+            },
+            {
+              "value": "ginger",
+              "label": "Ginger / root"
+            },
+            {
+              "value": "clock",
+              "label": "Time / routine"
+            },
+            {
+              "value": "star",
+              "label": "Star / quality"
+            },
+            {
+              "value": "glass",
+              "label": "Glass of water"
+            },
+            {
+              "value": "sun",
+              "label": "Morning / sun"
+            },
+            {
+              "value": "lotus",
+              "label": "Calm / relax"
+            },
+            {
+              "value": "check",
+              "label": "Check / approved"
+            }
+          ]
+        },
+        {
+          "type": "image_picker",
+          "id": "custom_icon",
+          "label": "Own icon (optional)",
+          "info": "Replaces the icon above. Square PNG/SVG."
+        },
+        {
+          "type": "inline_richtext",
+          "id": "title",
+          "label": "Text",
+          "default": "Bold flavours, natural ingredients"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "TBM · Benefit hero",
+      "blocks": [
+        {
+          "type": "point",
+          "settings": {
+            "position": "tl",
+            "icon": "sprout",
+            "title": "Bold flavours, natural ingredients"
+          }
+        },
+        {
+          "type": "point",
+          "settings": {
+            "position": "tr",
+            "icon": "no_sugar",
+            "title": "Zero added sugar"
+          }
+        },
+        {
+          "type": "point",
+          "settings": {
+            "position": "bl",
+            "icon": "recycle",
+            "title": "Plant based, plastic-free pyramid bags"
+          }
+        },
+        {
+          "type": "point",
+          "settings": {
+            "position": "br",
+            "icon": "cup",
+            "title": "Tastes fresh & bold"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

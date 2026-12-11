@@ -1,0 +1,309 @@
+{%- comment -%}
+  TBM · Benefit details — a short explanation for each benefit point.
+  Rows get anchors tbm-bx-1, tbm-bx-2 … so the points in “TBM · Benefit hero”
+  (same order) jump straight to them.
+{%- endcomment -%}
+{{ 'tbm-benefit.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'tbm-benefit.js' | asset_url }}" defer></script>
+{%- assign s = section.settings -%}
+<style>
+  #shopify-section-{{ section.id }} {
+    --bx-bg: {{ s.c_bg }}; --bx-icon-bg: {{ s.c_icon_bg }}; --bx-icon: {{ s.c_icon }};
+    --bx-pt: {{ s.pt }}px; --bx-pb: {{ s.pb }}px;
+  }
+</style>
+<section class="tbm-pdp tbm-bx tbm-bx--{{ s.layout }}{% if s.c_bg == blank %} tbm-bx--clear{% endif %}">
+  <div class="tbm-pdp__wrap">
+    {%- if s.eyebrow != blank or s.title != blank or s.text != blank -%}
+      <header class="tbm-bx__head" data-tbm-reveal>
+        {%- if s.eyebrow != blank -%}<p class="tbm-bx__eyebrow">{{ s.eyebrow | escape }}</p>{%- endif -%}
+        {%- if s.title != blank -%}<h2 class="tbm-bx__title">{{ s.title }}</h2>{%- endif -%}
+        {%- if s.text != blank -%}<p class="tbm-bx__text">{{ s.text | escape }}</p>{%- endif -%}
+      </header>
+    {%- endif -%}
+    <ol class="tbm-bx__list" role="list">
+      {%- for block in section.blocks -%}
+        {%- assign b = block.settings -%}
+        <li class="tbm-bx__item{% if b.image != blank %} has-img{% endif %}" id="tbm-bx-{{ forloop.index }}" data-tbm-reveal style="--i: {{ forloop.index0 }};" {{ block.shopify_attributes }}>
+          <div class="tbm-bx__card">
+            <div class="tbm-bx__top">
+              <span class="tbm-bx__icon">
+                {%- if b.custom_icon != blank -%}
+                  {{ b.custom_icon | image_url: width: 120 | image_tag: alt: '', loading: 'lazy' }}
+                {%- else -%}
+                  {%- render 'tbm-benefit-icon', icon: b.icon -%}
+                {%- endif -%}
+              </span>
+              {%- if s.numbers -%}<span class="tbm-bx__num">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>{%- endif -%}
+            </div>
+            <h3 class="tbm-bx__name">{{ b.title }}</h3>
+            {%- if b.text != blank -%}<div class="tbm-bx__body">{{ b.text }}</div>{%- endif -%}
+            {%- if b.chips != blank -%}
+              <ul class="tbm-bx__chips" role="list">
+                {%- assign chips = b.chips | split: ',' -%}
+                {%- for c in chips -%}{%- assign c2 = c | strip -%}{%- if c2 != blank -%}<li>{{ c2 | escape }}</li>{%- endif -%}{%- endfor -%}
+              </ul>
+            {%- endif -%}
+          </div>
+          {%- if b.image != blank -%}
+            <div class="tbm-bx__media">{{ b.image | image_url: width: 900 | image_tag: widths: '360, 540, 720, 900', sizes: '(min-width: 990px) 440px, 90vw', loading: 'lazy', alt: b.image.alt | default: '' }}</div>
+          {%- endif -%}
+        </li>
+      {%- endfor -%}
+    </ol>
+    {%- if s.note != blank -%}<p class="tbm-bx__note">{{ s.note | escape }}</p>{%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "TBM · Benefit details",
+  "tag": "div",
+  "class": "tbm-bx-section",
+  "max_blocks": 12,
+  "enabled_on": {
+    "templates": [
+      "page"
+    ]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Small label",
+      "default": "What it means"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "title",
+      "label": "Title",
+      "default": "Every benefit, <em>explained</em>"
+    },
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Text",
+      "default": "Here's what each point means for your daily cup."
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Layout",
+      "default": "cards",
+      "options": [
+        {
+          "value": "cards",
+          "label": "Cards (2 per row on desktop)"
+        },
+        {
+          "value": "rows",
+          "label": "Rows (wide, image alternates left/right)"
+        }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "id": "numbers",
+      "label": "Show numbers (01, 02…)",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "note",
+      "label": "Small print",
+      "default": "These statements describe traditional uses and are not intended to diagnose, treat or cure any condition."
+    },
+    {
+      "type": "color",
+      "id": "c_bg",
+      "label": "Background",
+      "info": "Leave empty to show the site texture."
+    },
+    {
+      "type": "color",
+      "id": "c_icon_bg",
+      "label": "Icon circle",
+      "default": "#e4f5c8"
+    },
+    {
+      "type": "color",
+      "id": "c_icon",
+      "label": "Icon",
+      "default": "#1f7a35"
+    },
+    {
+      "type": "range",
+      "id": "pt",
+      "label": "Top padding",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "pb",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 56
+    }
+  ],
+  "blocks": [
+    {
+      "type": "point",
+      "name": "Benefit",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "default": "leaf",
+          "options": [
+            {
+              "value": "leaf",
+              "label": "Leaf"
+            },
+            {
+              "value": "sprout",
+              "label": "Sprout / natural"
+            },
+            {
+              "value": "no_sugar",
+              "label": "No added sugar"
+            },
+            {
+              "value": "plastic_free",
+              "label": "Plastic-free tea bag"
+            },
+            {
+              "value": "recycle",
+              "label": "Recycle / eco"
+            },
+            {
+              "value": "cup",
+              "label": "Cup of tea"
+            },
+            {
+              "value": "no_caffeine",
+              "label": "Zero caffeine"
+            },
+            {
+              "value": "digestion",
+              "label": "Digestion / gut"
+            },
+            {
+              "value": "drop",
+              "label": "Detox / hydration drop"
+            },
+            {
+              "value": "flame",
+              "label": "Metabolism / flame"
+            },
+            {
+              "value": "moon",
+              "label": "Sleep / moon"
+            },
+            {
+              "value": "heart",
+              "label": "Heart"
+            },
+            {
+              "value": "shield",
+              "label": "Immunity / shield"
+            },
+            {
+              "value": "sparkle",
+              "label": "Glow / skin"
+            },
+            {
+              "value": "bolt",
+              "label": "Energy"
+            },
+            {
+              "value": "focus",
+              "label": "Focus"
+            },
+            {
+              "value": "scale",
+              "label": "Lean / weight"
+            },
+            {
+              "value": "ginger",
+              "label": "Ginger / root"
+            },
+            {
+              "value": "clock",
+              "label": "Time / routine"
+            },
+            {
+              "value": "star",
+              "label": "Star / quality"
+            },
+            {
+              "value": "glass",
+              "label": "Glass of water"
+            },
+            {
+              "value": "sun",
+              "label": "Morning / sun"
+            },
+            {
+              "value": "lotus",
+              "label": "Calm / relax"
+            },
+            {
+              "value": "check",
+              "label": "Check / approved"
+            }
+          ]
+        },
+        {
+          "type": "image_picker",
+          "id": "custom_icon",
+          "label": "Own icon (optional)"
+        },
+        {
+          "type": "inline_richtext",
+          "id": "title",
+          "label": "Title",
+          "default": "Bold flavours, natural ingredients"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Explanation",
+          "default": "<p>A short, friendly explanation of what this point means and why it matters in your daily cup.</p>"
+        },
+        {
+          "type": "text",
+          "id": "chips",
+          "label": "Chips (optional)",
+          "info": "Comma-separated, e.g. Fennel, Ginger, Cinnamon"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Photo (optional)"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "TBM · Benefit details",
+      "blocks": [
+        {
+          "type": "point"
+        },
+        {
+          "type": "point"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
