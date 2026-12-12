@@ -19,7 +19,7 @@
   }
 </style>
 
-<section class="tbm-pdp tbm-bh tbm-bh--m-{{ s.mobile_layout }}{% if s.c_bg == blank or s.c_bg == 'rgba(0,0,0,0)' %} tbm-bh--clear{% endif %}{% unless s.float %} tbm-bh--still{% endunless %}{% unless s.arrows %} tbm-bh--noarrows{% endunless %}{% if s.glow %} tbm-bh--glow{% endif %}{% if s.ring %} tbm-bh--ring{% endif %} tbm-bh--c-{{ s.connector | default: 'dotted' }}" data-tbm-reveal>
+<section class="tbm-pdp tbm-bh tbm-bh--m-{{ s.mobile_layout }}{% if s.c_bg == blank or s.c_bg == 'rgba(0,0,0,0)' %} tbm-bh--clear{% endif %}{% unless s.float %} tbm-bh--still{% endunless %}{% unless s.arrows %} tbm-bh--noarrows{% endunless %}{% if s.glow %} tbm-bh--glow{% endif %}{% if s.ring %} tbm-bh--ring{% endif %} tbm-bh--c-{{ s.connector | default: 'dotted' }}{% if s.media_blend %} tbm-bh--blend{% endif %}{% if s.media_round %} tbm-bh--round{% endif %}" data-tbm-reveal>
   <div class="tbm-pdp__wrap tbm-bh__wrap">
     {%- assign chips = '' -%}
     {%- if s.chip_1 != blank -%}{%- assign chips = chips | append: s.chip_1 | append: '|~|' -%}{%- endif -%}
@@ -45,7 +45,24 @@
       <div class="tbm-bh__media">
         {%- if s.ring -%}<span class="tbm-bh__ring" aria-hidden="true"><i></i><i></i></span>{%- endif -%}
         <div class="tbm-bh__float">
-          {%- if s.image != blank -%}
+          {%- comment -%}
+            MIDDLE MEDIA — shows the first one that is filled in:
+            1. Video (uploaded)  2. Video link (YouTube / Vimeo)  3. GIF  4. Image  5. drawn tea bag
+          {%- endcomment -%}
+          {%- if s.video != blank -%}
+            {{ s.video | video_tag: autoplay: true, loop: true, muted: true, controls: false, playsinline: true, preload: 'auto', image_size: '1000x', class: 'tbm-bh__img tbm-bh__vid', alt: s.video.alt | default: s.title }}
+          {%- elsif s.video_url != blank -%}
+            {%- assign vid = s.video_url.id -%}
+            <div class="tbm-bh__img tbm-bh__vframe">
+              {%- if s.video_url.type == 'youtube' -%}
+                <iframe src="https://www.youtube-nocookie.com/embed/{{ vid }}?autoplay=1&mute=1&loop=1&playlist={{ vid }}&controls=0&playsinline=1&rel=0&modestbranding=1" title="{{ s.title | strip_html | escape }}" allow="autoplay; encrypted-media; picture-in-picture" loading="eager" tabindex="-1"></iframe>
+              {%- else -%}
+                <iframe src="https://player.vimeo.com/video/{{ vid }}?background=1&autoplay=1&muted=1&loop=1" title="{{ s.title | strip_html | escape }}" allow="autoplay; picture-in-picture" loading="eager" tabindex="-1"></iframe>
+              {%- endif -%}
+            </div>
+          {%- elsif s.gif != blank -%}
+            <img class="tbm-bh__img tbm-bh__gif" src="{{ s.gif | image_url }}" width="{{ s.gif.width }}" height="{{ s.gif.height }}" alt="{{ s.gif.alt | default: s.title | strip_html | escape }}" loading="eager">
+          {%- elsif s.image != blank -%}
             {{ s.image | image_url: width: 1000 | image_tag: class: 'tbm-bh__img', widths: '360, 540, 720, 1000', sizes: '(min-width: 990px) 420px, 60vw', alt: s.image.alt | default: s.title, loading: 'eager' }}
           {%- else -%}
             {%- comment -%} placeholder pyramid tea bag until a cut-out PNG is uploaded {%- endcomment -%}
@@ -172,6 +189,42 @@
       "id": "image",
       "label": "Image (middle)",
       "info": "A cut-out PNG with a transparent background looks best (e.g. the pyramid tea bag). Until you add one, a drawn tea bag shows."
+    },
+    {
+      "type": "paragraph",
+      "content": "Video or GIF (optional): add one and it shows in place of the image. Order: uploaded video → video link → GIF → image."
+    },
+    {
+      "type": "video",
+      "id": "video",
+      "label": "Video (upload)",
+      "info": "Plays muted and on loop, like a moving picture. Short clips (5–15 s) load fastest."
+    },
+    {
+      "type": "video_url",
+      "id": "video_url",
+      "label": "Video link",
+      "accept": ["youtube", "vimeo"],
+      "info": "YouTube or Vimeo link. Plays muted and on loop."
+    },
+    {
+      "type": "image_picker",
+      "id": "gif",
+      "label": "GIF (animated)",
+      "info": "Shown at its original size so the animation keeps playing."
+    },
+    {
+      "type": "checkbox",
+      "id": "media_blend",
+      "label": "Hide white background of video / GIF",
+      "info": "Blends a white background into the page so only the bag shows.",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "media_round",
+      "label": "Rounded corners on video / GIF",
+      "default": false
     },
     {
       "type": "range",

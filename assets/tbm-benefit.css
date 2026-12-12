@@ -323,3 +323,14 @@ a.tbm-bh__pt:focus-visible { outline: 2px solid var(--tbm-green, #1f7a35); outli
 /* decorative layers never block taps */
 .tbm-bh__media::before, .tbm-bh__shadow, .tbm-bh__ring { pointer-events: none; }
 .tbm-bh__more-wrap { position: relative; z-index: 3; }
+
+/* ---------- middle media: video / video link / GIF ---------- */
+.tbm-bh__vid, .tbm-bh__gif { object-fit: contain; }
+.tbm-bh__vid { aspect-ratio: auto; background: transparent; }
+.tbm-bh__vid, .tbm-bh__vframe { filter: none; }
+.tbm-bh__vframe { position: relative; aspect-ratio: 16 / 9; overflow: hidden; pointer-events: none; }
+.tbm-bh__vframe iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.tbm-bh--round :is(.tbm-bh__vid, .tbm-bh__gif, .tbm-bh__vframe) { border-radius: var(--tbm-r-lg, 22px); box-shadow: 0 18px 30px -20px rgba(70, 64, 40, .55); }
+/* blend: white backgrounds disappear into the page (needs the blend on the media group) */
+.tbm-bh--blend .tbm-bh__media { mix-blend-mode: multiply; }
+.tbm-bh--blend :is(.tbm-bh__vid, .tbm-bh__gif) { filter: none; }
