@@ -61,7 +61,7 @@
         "image": "shopify://shop_images/Gemini_Generated_Image_4b8syz4b8syz4b8s.png",
         "img_w": 340,
         "img_w_mobile": 200,
-        "float": true,
+        "float": false,
         "float_speed": 5,
         "glow": false,
         "ring": false,
