@@ -59,7 +59,7 @@
         "img_w_mobile": 200,
         "float": true,
         "float_speed": 5,
-        "glow": true,
+        "glow": false,
         "arrows": true,
         "link_points": true,
         "mobile_layout": "grid",
@@ -68,7 +68,9 @@
         "c_title": "#1b5e2b",
         "c_arrow": "#1f7a35",
         "pt": 40,
-        "pb": 56
+        "pb": 56,
+        "image": "shopify://shop_images/Gemini_Generated_Image_omkad7omkad7omka.png",
+        "ring": false
       }
     },
     "details": {
